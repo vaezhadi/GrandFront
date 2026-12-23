@@ -9,6 +9,9 @@
  * once, at the start, and never again.
  */
 
+import type { CombatRules, DivisionTemplate } from "../regions/RegionSchemas";
+import type { TileRef } from "./GameMap";
+
 /** One country's start: the scenario's fields the engine acts on. */
 export interface ScenarioNationStart {
   /** The scenario's country code, e.g. "GER", for logs and the HUD. */
@@ -24,6 +27,12 @@ export interface ScenarioNationStart {
   cities: { x: number; y: number; level: number }[];
   /** Troops at tick 0. */
   troops: number;
+  /**
+   * The army it starts with, as division groups: how many divisions of which
+   * template, standing on which tile. The mod deploys them by region; the
+   * client turns each region into a tile of its own before handing them over.
+   */
+  divisions: { template: string; count: number; tile: TileRef }[];
 }
 
 /**
@@ -38,10 +47,22 @@ export interface ScenarioTiles {
   owners: Uint16Array;
 }
 
+/**
+ * How the scenario's divisions fight: the mod's templates, and the constants
+ * that turn templates, ground and fatigue into a battle. The engine reads
+ * them from here and never from a file of its own.
+ */
+export interface ScenarioDivisionRules {
+  templates: DivisionTemplate[];
+  rules: CombatRules;
+}
+
 export interface ScenarioStart {
   /** Index in `nations` of the country the player commands. */
   playAs: number;
   /** Every country of the scenario, in the order the tiles refer to them. */
   nations: ScenarioNationStart[];
   tiles: ScenarioTiles;
+  /** Absent in a scenario without divisions: the game then has none. */
+  divisionRules?: ScenarioDivisionRules;
 }

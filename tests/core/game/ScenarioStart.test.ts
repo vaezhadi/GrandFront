@@ -68,6 +68,8 @@ async function scenarioStart(): Promise<ScenarioStart> {
     nations: ["Redland", "Blueland", "Greenland"].map((name, i) => ({
       code: ["RED", "BLU", "GRN"][i],
       name,
+      // No armies in this fixture: the division system has its own suite.
+      divisions: [],
       capital: {
         x: capitals[i] % width,
         y: Math.floor(capitals[i] / width),

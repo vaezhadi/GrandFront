@@ -83,6 +83,10 @@ const UPDATE_TYPE_ROUTING: Record<
   GamePaused: "misc",
   DonateEvent: "misc",
   NukeLaunchBlocked: "dropped",
+  // A 1936 scenario's divisions are live state, not history: replays do not
+  // carry them yet, and a replay of a scenario game shows its territory as the
+  // pixels recorded it.
+  Division: "dropped",
 };
 
 /**

@@ -128,6 +128,18 @@ export type UnitParams<T extends UnitType> = UnitParamsMap[T];
 
 export type AllUnitParams = UnitParamsMap[keyof UnitParamsMap];
 
+/**
+ * The scenario's divisions, as an intent applies to them. A game without a
+ * scenario start has none (`Game.divisions()` returns null) and the intents
+ * that would use them do nothing.
+ */
+export interface DivisionSystem {
+  /** Sends groups to a tile: a march, or an offensive at someone's ground. */
+  order(player: Player, divisionIDs: readonly number[], tile: TileRef): void;
+  /** Raises a division from a city's manpower; false when it cannot. */
+  recruit(player: Player, templateID: string, tile: TileRef): boolean;
+}
+
 export interface Execution {
   isActive(): boolean;
   activeDuringSpawnPhase(): boolean;
@@ -587,6 +599,10 @@ export interface Game extends GameLike {
   isSpawnImmunityActive(): boolean;
   isNationSpawnImmunityActive(): boolean;
   elapsedGameSeconds(): number;
+
+  // Divisions (a scenario start's armies)
+  divisions(): DivisionSystem | null;
+  setDivisions(divisions: DivisionSystem | null): void;
 
   // Game State
   ticks(): Tick;

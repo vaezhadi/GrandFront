@@ -3,6 +3,7 @@ import { PlayerActions } from "@openfront/engine-api/game/GameTypes";
 import { assetUrl } from "@openfront/shared/AssetUrls";
 import { EventBus } from "@openfront/shared/EventBus";
 import { Controller } from "../../Controller";
+import { hasDivisionSelection } from "../../grandfront/DivisionOrders";
 import { TransformHandler } from "../../TransformHandler";
 import { UIState } from "../../UIState";
 import { GameView, PlayerView } from "../../view";
@@ -105,6 +106,9 @@ export class MainRadialMenu implements Controller {
       this.pendingDonations.clear();
     });
     this.eventBus.on(ContextMenuEvent, (event) => {
+      // With divisions selected, a right-click is an order for them and not a
+      // menu: the armies own the click while they are picked.
+      if (hasDivisionSelection()) return;
       const request = {};
       this.menuRequest = request;
       this.pendingDonations.clear();

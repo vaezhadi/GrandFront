@@ -52,6 +52,10 @@ import { LobbyConfig } from "./ClientGameRunner";
 import { clientDevice, clientPlatform } from "./ClientPlatform";
 import { broadcastFreshUserMe } from "./Cosmetics";
 import { isDesktopShell } from "./DesktopShell";
+import {
+  DivisionOrderEvent,
+  RecruitDivisionEvent,
+} from "./grandfront/DivisionOrders";
 import { showInGameConfirm } from "./InGameModal";
 import {
   SendKickPlayerIntentEvent,
@@ -343,6 +347,20 @@ export class Transport {
     this.subscribe(SendAttackIntentEvent, (e) => this.onSendAttackIntent(e));
     this.subscribe(SendUpgradeStructureIntentEvent, (e) =>
       this.onSendUpgradeStructureIntent(e),
+    );
+    this.subscribe(DivisionOrderEvent, (e) =>
+      this.sendIntent({
+        type: "division_order",
+        divisionIDs: [...e.divisionIDs],
+        tile: e.tile,
+      }),
+    );
+    this.subscribe(RecruitDivisionEvent, (e) =>
+      this.sendIntent({
+        type: "recruit_division",
+        template: e.template,
+        tile: e.tile,
+      }),
     );
     this.subscribe(SendBoatAttackIntentEvent, (e) =>
       this.onSendBoatAttackIntent(e),

@@ -50,7 +50,9 @@ export type Intent =
   | ToggleGameStartTimer
   | SetLobbyScenarioIntent
   | CrowdControlIntent
-  | SetLobbyMapIntent;
+  | SetLobbyMapIntent
+  | DivisionOrderIntent
+  | RecruitDivisionIntent;
 
 export type AttackIntent = z.infer<typeof AttackIntentSchema>;
 export type CancelAttackIntent = z.infer<typeof CancelAttackIntentSchema>;
@@ -58,6 +60,8 @@ export type SpawnIntent = z.infer<typeof SpawnIntentSchema>;
 export type BoatAttackIntent = z.infer<typeof BoatAttackIntentSchema>;
 export type EmbargoAllIntent = z.infer<typeof EmbargoAllIntentSchema>;
 export type CancelBoatIntent = z.infer<typeof CancelBoatIntentSchema>;
+export type DivisionOrderIntent = z.infer<typeof DivisionOrderIntentSchema>;
+export type RecruitDivisionIntent = z.infer<typeof RecruitDivisionIntentSchema>;
 export type AllianceRequestIntent = z.infer<typeof AllianceRequestIntentSchema>;
 export type AllianceRejectIntent = z.infer<typeof AllianceRejectIntentSchema>;
 export type BreakAllianceIntent = z.infer<typeof BreakAllianceIntentSchema>;
@@ -581,6 +585,28 @@ export const KickPlayerIntentSchema = z.object({
   targetPublicID: MappedID.optional(),
 });
 
+/**
+ * A scenario player's division order: the groups to move, and the tile they
+ * are to move on. The engine decides what the order means — a march for a
+ * group told to go somewhere behind its own line, an offensive for one sent
+ * at an enemy's ground.
+ */
+export const DivisionOrderIntentSchema = z.object({
+  type: z.literal("division_order"),
+  divisionIDs: z.array(zb.uint({ max: 0xffff_ffff })).nonempty(),
+  tile: zb.uint(),
+});
+
+/**
+ * Raising a new division of a template from a city's manpower: it stands at
+ * the tile the order names, which must be the player's own ground.
+ */
+export const RecruitDivisionIntentSchema = z.object({
+  type: z.literal("recruit_division"),
+  template: z.string().min(1).max(32),
+  tile: zb.uint(),
+});
+
 export const TogglePauseIntentSchema = z.object({
   type: z.literal("toggle_pause"),
   paused: z.boolean().default(false),
@@ -751,6 +777,8 @@ export const IntentSchema = z.compile(
     SetLobbyScenarioIntentSchema,
     CrowdControlIntentSchema,
     SetLobbyMapIntentSchema,
+    DivisionOrderIntentSchema,
+    RecruitDivisionIntentSchema,
   ]),
 );
 
