@@ -46,8 +46,10 @@ void main() {
     return;
   }
 
+  // A thin ink line: states are metadata on the map, so their outlines sit
+  // under the country borders rather than competing with them.
   if (border) {
-    fragColor = vec4(0.04, 0.04, 0.07, 0.55);
+    fragColor = vec4(0.03, 0.035, 0.045, 0.42);
     return;
   }
 

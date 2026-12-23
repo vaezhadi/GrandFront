@@ -28,6 +28,16 @@ npx vitest NationAllianceBehavior --run # match by name pattern
 
 While working, run `npm run test:changed` or the files you touched rather than the full suite: a few long simulation tests take most of its time and only matter when the engine changes. CI runs everything. `test:changed` follows imports, so a change to a file that tests read with `fs` (maps in `tests/testdata/`, `resources/`) can be missed; run those tests by name. A change to `package.json` or the Vitest config runs the whole suite.
 
+## GrandFront UI work
+
+GrandFront's 1936 HUD — the country menu, its tabs, the clock and the map
+styling — follows the look of `docs/ui-reference/`: dark steel surfaces with a
+brass hairline, small caps headers, flat single-colour SVG icons and a muted
+political map. Those screenshots are from another game and are inspiration
+only: their mechanics (stability, political power, air/navy theatres, …) are
+out of scope unless a prompt asks for them. The folder is dev material and is
+never copied into `public/`, `resources/` or a build.
+
 ## Architecture
 
 OpenFront.io is a real-time multiplayer territorial strategy game. There are four components:

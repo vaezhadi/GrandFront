@@ -44,6 +44,7 @@ import { crowdControl } from "./crowdcontrol/CrowdControlService";
 import { isDesktopShell } from "./DesktopShell";
 import { GameHealth } from "./GameHealth";
 import { GameMetrics } from "./GameMetrics";
+import { applyGrandFrontMapStyle } from "./grandfront/MapStyle";
 import { setScenarioGame } from "./grandfront/ScenarioMode";
 import { GraphicsMonitor } from "./GraphicsMonitor";
 import { migrateLegacyGraphicsSettings } from "./GraphicsPresets";
@@ -1004,6 +1005,9 @@ async function createClientGame(
   // Every client game passes through here, so this is where the input layer
   // learns a 1936 scenario's Space pauses instead of holding the view.
   setScenarioGame(scenarioStart !== undefined);
+  // The HUD's steel-and-brass language is scoped to <body class="gf-1936">:
+  // a stock OpenFront game keeps its own panels.
+  document.body.classList.toggle("gf-1936", scenarioStart !== undefined);
   const config = new Config(
     lobbyConfig.gameStartInfo.config,
     lobbyConfig.gameRecord !== undefined,
@@ -1050,6 +1054,8 @@ async function createClientGame(
   }
   // Games share the page, and browsers allow only a few WebGL contexts.
   const cleanups: Cleanup[] = [];
+  // The HUD's 1936 language goes with the game that wore it.
+  cleanups.push(() => document.body.classList.remove("gf-1936"));
   // The runner's own teardown releases these once it exists.
   const runnerOwned: Cleanup[] = [() => worker.cleanup()];
   try {
@@ -1104,6 +1110,9 @@ async function createClientGame(
     const resolveRenderSettings = (): RenderSettings => {
       const settings = createRenderSettings();
       applyGraphicsOverrides(settings, userSettings.graphicsOverrides());
+      // A 1936 game's map has its own palette and generous country names; a
+      // stock game, a replay and the editor keep the shipped look.
+      if (scenarioStart !== undefined) applyGrandFrontMapStyle(settings);
       return settings;
     };
 

@@ -1,0 +1,456 @@
+/*
+ * The 1936 HUD's own language: dark steel surfaces, a brass hairline and
+ * small-caps headings, as in docs/ui-reference/. Everything here is plain CSS
+ * on purpose — the tokens are Tailwind theme variables, so components can use
+ * `text-gf-brass` and friends, and the classes below are what the GrandFront
+ * panels are built from.
+ *
+ * Scoping: the classes are prefixed `gf-` and the stock-HUD overrides only
+ * apply while <body> carries `gf-1936`, which ClientGameRunner sets for a
+ * scenario game. A stock OpenFront game, a replay and the editor keep the
+ * shipped look.
+ */
+
+@theme {
+  /* Surfaces, darkest first. */
+  --color-gf-void: #070a0d;
+  --color-gf-steel: #12161b;
+  --color-gf-steel-2: #191f26;
+  --color-gf-steel-3: #212932;
+  --color-gf-slate: #2c3540;
+
+  /* The metal the frames are made of. */
+  --color-gf-brass: #c9a961;
+  --color-gf-brass-2: #a98a4c;
+  --color-gf-brass-dim: #6d5a34;
+  --color-gf-ink: #05070a;
+
+  /* Text. */
+  --color-gf-text: #e7e1d3;
+  --color-gf-text-dim: #9a958a;
+  --color-gf-text-faint: #6d6a63;
+
+  /* States. */
+  --color-gf-war: #a8433a;
+  --color-gf-war-2: #c45a4d;
+  --color-gf-peace: #5d8a6b;
+  --color-gf-ally: #6f8fa8;
+  --color-gf-gold: #d8b45f;
+
+  --radius-gf: 3px;
+}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────── */
+
+.gf-panel {
+  color: var(--color-gf-text);
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.045) 0%,
+      rgb(255 255 255 / 0) 42%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-gf-steel-2) 0%,
+      var(--color-gf-steel) 100%
+    );
+  border: 1px solid var(--color-gf-brass-dim);
+  border-radius: var(--radius-gf);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 0 1px rgb(0 0 0 / 0.5),
+    0 10px 28px rgb(0 0 0 / 0.55);
+}
+
+.gf-panel-inset {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.35) 0%,
+    rgb(0 0 0 / 0.18) 100%
+  );
+  border: 1px solid rgb(0 0 0 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  border-radius: var(--radius-gf);
+}
+
+/* A section title: small caps, letter-spaced, with a brass rule under it. */
+.gf-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gf-text-dim);
+}
+
+.gf-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-gf-brass-dim) 12%,
+    var(--color-gf-brass-dim) 88%,
+    transparent 100%
+  );
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────── */
+
+.gf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gf-text);
+  background: linear-gradient(
+    180deg,
+    var(--color-gf-steel-3) 0%,
+    var(--color-gf-steel) 100%
+  );
+  border: 1px solid rgb(0 0 0 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 1px 2px rgb(0 0 0 / 0.5);
+  border-radius: var(--radius-gf);
+  transition:
+    background-color 100ms ease-out,
+    border-color 100ms ease-out,
+    color 100ms ease-out;
+}
+
+.gf-btn:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--color-gf-brass-dim);
+  background: linear-gradient(
+    180deg,
+    var(--color-gf-slate) 0%,
+    var(--color-gf-steel-2) 100%
+  );
+}
+
+.gf-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gf-btn--brass {
+  color: #1a1409;
+  background: linear-gradient(
+    180deg,
+    var(--color-gf-brass) 0%,
+    var(--color-gf-brass-2) 100%
+  );
+  border-color: var(--color-gf-brass-dim);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.gf-btn--brass:hover:not(:disabled) {
+  color: #100b04;
+  background: linear-gradient(180deg, #e0c07a 0%, var(--color-gf-brass) 100%);
+}
+
+.gf-btn--war {
+  color: #f6e9e5;
+  background: linear-gradient(
+    180deg,
+    var(--color-gf-war-2) 0%,
+    var(--color-gf-war) 100%
+  );
+  border-color: #5d2119;
+}
+
+.gf-btn--war:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d86b5c 0%, var(--color-gf-war-2) 100%);
+}
+
+.gf-btn--active {
+  border-color: var(--color-gf-brass);
+  box-shadow:
+    inset 0 0 0 1px rgb(201 169 97 / 0.35),
+    0 0 8px rgb(201 169 97 / 0.18);
+}
+
+/* ── Tabs and chips ───────────────────────────────────────────────────── */
+
+.gf-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  color: var(--color-gf-text-dim);
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.04) 0%,
+    rgb(0 0 0 / 0.25) 100%
+  );
+  border: 1px solid rgb(0 0 0 / 0.6);
+  border-radius: var(--radius-gf);
+  transition:
+    color 100ms ease-out,
+    border-color 100ms ease-out,
+    background-color 100ms ease-out;
+}
+
+.gf-tab:hover {
+  color: var(--color-gf-text);
+  border-color: var(--color-gf-brass-dim);
+}
+
+.gf-tab--active {
+  color: var(--color-gf-brass);
+  border-color: var(--color-gf-brass);
+  background: linear-gradient(
+    180deg,
+    rgb(201 169 97 / 0.16) 0%,
+    rgb(201 169 97 / 0.04) 100%
+  );
+  box-shadow: inset 0 -2px 0 var(--color-gf-brass);
+}
+
+.gf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid rgb(0 0 0 / 0.5);
+  background: rgb(255 255 255 / 0.07);
+  color: var(--color-gf-text-dim);
+}
+
+.gf-chip--brass {
+  color: #1a1409;
+  background: var(--color-gf-brass);
+}
+
+.gf-chip--war {
+  color: #f7e6e1;
+  background: var(--color-gf-war);
+}
+
+.gf-chip--peace {
+  color: #e6f0e8;
+  background: var(--color-gf-peace);
+}
+
+/* ── Stat cells: a label above a tabular number. ───────────────────────── */
+
+.gf-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gf-stat-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gf-text-faint);
+}
+
+.gf-stat-value {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-gf-text);
+  white-space: nowrap;
+}
+
+/* ── Drawers ──────────────────────────────────────────────────────────── */
+
+.gf-drawer {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gf-drawer-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gf-brass-dim) transparent;
+}
+
+.gf-drawer-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.gf-drawer-body::-webkit-scrollbar-thumb {
+  background: var(--color-gf-brass-dim);
+  border-radius: 4px;
+}
+
+/* A row that can be clicked: hover lights its brass edge. */
+.gf-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.gf-row:hover {
+  border-color: rgb(201 169 97 / 0.35);
+  background: rgb(255 255 255 / 0.035);
+}
+
+.gf-input {
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  font-size: 11px;
+  color: var(--color-gf-text);
+  background: rgb(0 0 0 / 0.45);
+  border: 1px solid rgb(0 0 0 / 0.65);
+  border-radius: 2px;
+  outline: none;
+}
+
+.gf-input:focus {
+  border-color: var(--color-gf-brass-dim);
+}
+
+.gf-input::placeholder {
+  color: var(--color-gf-text-faint);
+}
+
+/* ── The stock HUD, restyled while a 1936 game is running ─────────────── */
+
+body.gf-1936 .hud-panel {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.045) 0%,
+      rgb(255 255 255 / 0) 40%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-gf-steel-2) 0%,
+      var(--color-gf-steel) 100%
+    );
+  border: 1px solid var(--color-gf-brass-dim);
+  border-radius: var(--radius-gf);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 8px 22px rgb(0 0 0 / 0.5);
+}
+
+/* The bottom action bar's chrome: same steel, brass edges, squared corners. */
+body.gf-1936 #game-bottom-hud .hud-panel {
+  border-color: var(--color-gf-brass-dim);
+}
+
+body.gf-1936 #game-bottom-hud .hud-panel button {
+  border-radius: 2px;
+}
+
+/* ── The 1936 layout ──────────────────────────────────────────────────── */
+
+/*
+ * The top HUD is a three-column grid: the country header and, under it, the
+ * leaderboard and chat on the left; the player card in the middle; the clock
+ * and the right sidebar. Only the left column needs arranging — the other two
+ * keep OpenFront's placement.
+ */
+body.gf-1936 #game-top-hud {
+  grid-template-rows: auto auto;
+}
+
+body.gf-1936 country-menu {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  z-index: 1200;
+  /* The drawer hangs off the bottom of the header, over the map. */
+  position: relative;
+}
+
+/* The panel lets the drawer out of its frame instead of clipping it. */
+body.gf-1936 country-menu .gf-panel {
+  overflow: visible;
+}
+
+body.gf-1936 country-menu .gf-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.035) 0%,
+      rgb(255 255 255 / 0) 40%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-gf-steel-2) 0%,
+      var(--color-gf-steel) 100%
+    );
+  border: 1px solid var(--color-gf-brass-dim);
+  border-radius: var(--radius-gf);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 14px 34px rgb(0 0 0 / 0.6);
+}
+
+/* Under the header, the leaderboard and chat, with no second top-bar offset. */
+body.gf-1936 game-left-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+body.gf-1936 game-left-sidebar .hud-panel {
+  margin-top: 0.35rem;
+  max-height: calc(100vh / var(--hud-zoom, 1) - 12rem);
+}
+
+/* ── Desktop only ─────────────────────────────────────────────────────── */
+
+/*
+ * GrandFront is a desktop game: the HUD is laid out for 1280×720 and up, and
+ * the small-screen drawers, touch bars and portrait unit column are not part
+ * of it. Below the minimum, DesktopNotice covers a 1936 game and this hides
+ * the chrome behind it, so nothing of the desktop HUD peeks around the notice.
+ * A stock OpenFront game is untouched: it keeps its own layouts.
+ */
+body.gf-1936.gf-too-small #game-top-hud,
+body.gf-1936.gf-too-small #game-bottom-hud,
+body.gf-1936.gf-too-small country-menu,
+body.gf-1936.gf-too-small region-panel,
+body.gf-1936.gf-too-small player-panel,
+body.gf-1936.gf-too-small unit-display,
+body.gf-1936.gf-too-small controls-indicator,
+body.gf-1936.gf-too-small build-menu {
+  display: none !important;
+}
+
+.gf-desktop-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--color-gf-text);
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      rgb(28 36 45 / 0.95) 0%,
+      rgb(7 10 13 / 0.98) 70%
+    ),
+    var(--color-gf-void);
+}

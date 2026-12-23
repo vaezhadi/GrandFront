@@ -31,6 +31,8 @@ import { BuildMenu } from "./layers/BuildMenu";
 import { ChatDisplay } from "./layers/ChatDisplay";
 import { ChatModal } from "./layers/ChatModal";
 import { ControlPanel } from "./layers/ControlPanel";
+import { CountryMenu } from "./layers/CountryMenu";
+import { DesktopNotice } from "./layers/DesktopNotice";
 import { EmojiTable } from "./layers/EmojiTable";
 import { EventsDisplay } from "./layers/EventsDisplay";
 import { GameLeftSidebar } from "./layers/GameLeftSidebar";
@@ -303,6 +305,20 @@ export function createRenderer(
   worldClock.game = game;
   worldClock.eventBus = eventBus;
 
+  const countryMenu = document.querySelector("country-menu") as CountryMenu;
+  if (!(countryMenu instanceof CountryMenu)) {
+    console.error("country menu not found");
+  }
+  countryMenu.game = game;
+  countryMenu.eventBus = eventBus;
+
+  const desktopNotice = document.querySelector(
+    "desktop-notice",
+  ) as DesktopNotice;
+  if (!(desktopNotice instanceof DesktopNotice)) {
+    console.error("desktop notice not found");
+  }
+
   const regionPanel = document.querySelector("region-panel") as RegionPanel;
   if (!(regionPanel instanceof RegionPanel)) {
     console.error("region panel not found");
@@ -384,6 +400,8 @@ export function createRenderer(
     immunityTimer,
     worldClock,
     regionPanel,
+    countryMenu,
+    desktopNotice,
     gameLeftSidebar,
     unitDisplay,
     gameRightSidebar,
@@ -414,6 +432,8 @@ export function createRenderer(
     immunityTimer,
     worldClock,
     regionPanel,
+    countryMenu,
+    desktopNotice,
     gameLeftSidebar,
     unitDisplay,
     gameRightSidebar,

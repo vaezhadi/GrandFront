@@ -11,7 +11,8 @@
  * on and ask the game for its owner, then issue the same orders clicking a
  * player's territory does (target them, ally, or break the alliance). That
  * keeps 1936 a normal OpenFront war: attacks are made by clicking, and these
- * orders set who the war is with.
+ * orders set who the war is with. A war is shown, not declared off: OpenFront
+ * has a target intent and no peace intent, so peace is not offered here.
  *
  * Opened by RegionController's ShowRegionPanelEvent, closed by its close
  * button, Escape (CloseViewEvent) or a click outside every region.
@@ -39,6 +40,7 @@ import {
 } from "../../regions/BaseMod";
 import { GameView } from "../../view";
 import type { PlayerView } from "../../view/PlayerView";
+import { icon } from "../grandfront/Icons";
 
 @customElement("region-panel")
 export class RegionPanel extends LitElement implements Controller {
@@ -116,51 +118,54 @@ export class RegionPanel extends LitElement implements Controller {
     const me = this.game?.myPlayer() ?? null;
     const mine = player !== null && me !== null && player.id() === me.id();
     const allied = me !== null && player !== null && me.isAlliedWith(player);
+    // OpenFront has a "target" intent and no "peace" one, so a war shows as a
+    // state here; the buttons are the two orders the engine does have.
+    const atWar =
+      me !== null &&
+      player !== null &&
+      (me.targets().some((target) => target.id() === player.id()) ||
+        player.targets().some((target) => target.id() === me.id()));
     const isCapital =
       scenarioCountry !== null && scenarioCountry.capitalRegionId === region.id;
     const links = region.neighbors.length + region.seaCrossings.length;
 
     return html`
-      <div
-        class="hud-panel pointer-events-auto w-64 overflow-hidden rounded-xl text-white"
-      >
+      <div class="gf-panel pointer-events-auto w-68 overflow-hidden">
         <div class="flex items-start gap-2 px-3 pt-2.5 pb-2">
           <div class="min-w-0 flex-1">
-            <div class="text-[10px] uppercase tracking-[0.16em] text-white/50">
-              State
-            </div>
-            <div class="truncate text-base font-semibold leading-tight">
+            <div class="gf-title">State</div>
+            <div class="truncate text-[15px] font-semibold leading-tight">
               ${region.name}
             </div>
           </div>
           <button
-            class="pointer-events-auto -mr-1 rounded px-1.5 text-white/50 hover:text-white"
+            class="pointer-events-auto -mr-1 p-1 text-gf-text-faint hover:text-gf-text"
             title="Close"
+            aria-label="Close"
             @click=${() => this.close()}
           >
-            ✕
+            ${icon("close", 12)}
           </button>
         </div>
 
-        <div class="flex items-center gap-2 border-t border-white/10 px-3 py-2">
+        <div class="gf-rule mx-3"></div>
+
+        <div class="flex items-center gap-2 px-3 py-2">
           <span
-            class="h-3 w-3 shrink-0 rounded-full border border-white/30"
+            class="size-3 shrink-0 rounded-[2px] border border-black/60"
             style="background-color: ${
               player !== null
                 ? player.territoryColor().toHex()
                 : (scenarioCountry?.color ?? "#666")
             }"
           ></span>
-          <span class="min-w-0 flex-1 truncate text-sm font-medium">
+          <span class="min-w-0 flex-1 truncate text-[13px] font-medium">
             ${player?.displayName() ?? "Unclaimed"}
           </span>
           ${
             scenarioCountry === null
               ? nothing
-              : html`<span
-                  class="text-[10px] uppercase tracking-wider text-white/45"
-                  >1936: ${scenarioCountry.code}</span
-                >`
+              : html`<span class="gf-chip">${scenarioCountry.code}</span>`
           }
         </div>
 
@@ -173,9 +178,11 @@ export class RegionPanel extends LitElement implements Controller {
           ${this.row("Borders", String(links))}
         </dl>
 
-        ${this.renderDiplomacy(tile, player, mine, allied)}
+        ${this.renderDiplomacy(tile, player, mine, allied, atWar)}
 
-        <div class="px-3 pb-2.5 pt-1.5 text-[10px] leading-tight text-white/35">
+        <div
+          class="border-t border-black/50 px-3 pb-2.5 pt-1.5 text-[10px] leading-tight text-gf-text-faint"
+        >
           The state's borders are the scenario's; the ground inside them is
           taken tile by tile.
         </div>
@@ -189,27 +196,38 @@ export class RegionPanel extends LitElement implements Controller {
     player: PlayerView | null,
     mine: boolean,
     allied: boolean,
+    atWar: boolean,
   ) {
     if (player === null || tile === 0) return nothing;
     if (mine) {
       return html`
         <div
-          class="border-t border-white/10 px-3 py-2 text-[11px] text-white/50"
+          class="border-t border-black/50 px-3 py-2 text-[11px] text-gf-text-dim"
         >
           Your own ground.
         </div>
       `;
     }
     return html`
-      <div class="flex flex-col gap-1.5 border-t border-white/10 px-3 py-2">
+      <div class="flex flex-col gap-1.5 border-t border-black/50 px-3 py-2">
+        ${
+          atWar
+            ? html`<div
+                class="gf-chip gf-chip--war w-full justify-center py-1"
+                title="OpenFront has no peace order: a target stays until the war is fought out."
+              >
+                ${icon("war", 11)} At War
+              </div>`
+            : html`<button
+                class="gf-btn gf-btn--war pointer-events-auto w-full"
+                @click=${() =>
+                  this.order(new DoTargetPlayerEvent(tile, player.id()))}
+              >
+                ${icon("war", 12)} Declare War
+              </button>`
+        }
         <button
-          class="pointer-events-auto rounded-md bg-red-600/85 px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-red-500"
-          @click=${() => this.order(new DoTargetPlayerEvent(tile, player.id()))}
-        >
-          Declare War
-        </button>
-        <button
-          class="pointer-events-auto rounded-md bg-white/10 px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 hover:bg-white/15"
+          class="gf-btn pointer-events-auto w-full"
           @click=${() =>
             this.order(
               allied
@@ -217,7 +235,8 @@ export class RegionPanel extends LitElement implements Controller {
                 : new DoRequestAllianceEvent(tile, player.id()),
             )}
         >
-          ${allied ? "Make Peace" : "Offer Alliance"}
+          ${icon(allied ? "peace" : "diplomacy", 12)}
+          ${allied ? "Break Alliance" : "Offer Alliance"}
         </button>
       </div>
     `;
@@ -232,10 +251,8 @@ export class RegionPanel extends LitElement implements Controller {
   private row(label: string, value: string) {
     return html`
       <div class="flex flex-col">
-        <dt class="text-[10px] uppercase tracking-wider text-white/45">
-          ${label}
-        </dt>
-        <dd class="truncate capitalize text-white/90">${value}</dd>
+        <dt class="gf-stat-label">${label}</dt>
+        <dd class="truncate capitalize text-gf-text">${value}</dd>
       </div>
     `;
   }

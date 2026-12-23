@@ -48,6 +48,8 @@ const HUD_TAGS = [
   "immunity-timer",
   "world-clock",
   "region-panel",
+  "country-menu",
+  "desktop-notice",
   "in-game-promo",
   "tutorial-panel",
   "onboarding-overlay",

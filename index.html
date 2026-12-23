@@ -700,6 +700,10 @@
       </div>
     </div>
 
+    <!-- GrandFront is a desktop game: below the layout's minimum this covers
+         the game and says so, instead of squeezing the 1936 HUD onto a phone. -->
+    <desktop-notice></desktop-notice>
+
     <!-- Game modals and overlays -->
     <emoji-table class="hud-zoom"></emoji-table>
     <build-menu class="hud-zoom"></build-menu>
@@ -723,8 +727,13 @@
          sidebar: the card is centered when it fits and shifts right or narrows
          to clear the open leaderboard instead of covering it. -->
     <div
+      id="game-top-hud"
       class="[body:not(.in-game)_&]:hidden! contents lg:fixed lg:top-0 lg:inset-x-0 lg:z-1000 lg:grid lg:grid-cols-[minmax(max-content,1fr)_minmax(0,max-content)_minmax(max-content,1fr)] lg:items-start lg:pointer-events-none"
     >
+      <!-- The 1936 country header: the first cell of the top HUD, with the
+           leaderboard and chat in the cell below it. It renders nothing in a
+           stock game, a replay or the editor. -->
+      <country-menu class="hud-zoom"></country-menu>
       <game-left-sidebar
         class="hud-zoom lg:col-start-1 lg:justify-self-start"
       ></game-left-sidebar>

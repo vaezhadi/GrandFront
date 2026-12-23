@@ -6,8 +6,10 @@
  * scenario that starts in 1936 shows 1936: advancing the clock is the
  * scenario's job (`scenario.ticksPerDay`), not this component's.
  *
- * It is also where the clock's speed shows, because the simulation's speed is
- * a keyboard control with no other readout in a singleplayer game.
+ * It is also the clock's controls, because the simulation's speed is otherwise
+ * a keyboard control with no readout in a singleplayer game: a pause button
+ * (Space's own event) and two speed steps (`,` and `.`), with four pips showing
+ * which of the four speeds is running.
  */
 
 import {
@@ -18,12 +20,26 @@ import { EventBus } from "@openfront/shared/EventBus";
 import { LitElement, html } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { Controller } from "../../Controller";
-import { ReplaySpeedChangeEvent } from "../../InputHandler";
+import {
+  GameSpeedDownIntentEvent,
+  GameSpeedUpIntentEvent,
+  ReplaySpeedChangeEvent,
+  TogglePauseIntentEvent,
+} from "../../InputHandler";
 import { type BaseMod, onBaseModLoaded } from "../../regions/BaseMod";
 import { ReplaySpeedMultiplier } from "../../utilities/ReplaySpeedMultiplier";
 import { GameView } from "../../view";
+import { icon } from "../grandfront/Icons";
 
-/** The four steps `,` and `.` walk through, as the clock shows them. */
+/** The four steps `,` and `.` walk through, slowest first. */
+const SPEED_STEPS = [
+  ReplaySpeedMultiplier.slow,
+  ReplaySpeedMultiplier.normal,
+  ReplaySpeedMultiplier.fast,
+  ReplaySpeedMultiplier.fastest,
+] as const;
+
+/** The four steps, as the clock shows them. */
 const SPEED_LABELS: Record<ReplaySpeedMultiplier, string> = {
   [ReplaySpeedMultiplier.slow]: "½×",
   [ReplaySpeedMultiplier.normal]: "1×",
@@ -42,7 +58,9 @@ export class WorldClockBar extends LitElement implements Controller {
   @state() private date = "";
   @state() private hour = "";
   @state() private scenarioName = "";
-  @state() private speed = SPEED_LABELS[ReplaySpeedMultiplier.normal];
+  @state() private speedStep = SPEED_STEPS.indexOf(
+    ReplaySpeedMultiplier.normal,
+  );
   @state() private paused = false;
 
   createRenderRoot() {
@@ -52,7 +70,8 @@ export class WorldClockBar extends LitElement implements Controller {
   init(): () => void {
     if (this.eventBus !== undefined) {
       this.eventBus.on(ReplaySpeedChangeEvent, (event) => {
-        this.speed = SPEED_LABELS[event.replaySpeedMultiplier] ?? this.speed;
+        const step = SPEED_STEPS.indexOf(event.replaySpeedMultiplier);
+        if (step >= 0) this.speedStep = step;
       });
     }
     this.stopWaiting = onBaseModLoaded((mod) => {
@@ -96,25 +115,66 @@ export class WorldClockBar extends LitElement implements Controller {
 
   render() {
     if (this.mod === null || this.date === "") return html``;
+    const speed = SPEED_LABELS[SPEED_STEPS[this.speedStep]];
     return html`
       <div class="flex justify-end">
         <div
-          class="hud-panel pointer-events-none flex items-baseline gap-2 rounded-lg px-2.5 py-1 text-white"
+          class="gf-panel pointer-events-auto flex items-center gap-2 px-2 py-1"
         >
-          <span class="text-[11px] uppercase tracking-[0.16em] text-white/55"
-            >${this.scenarioName}</span
+          <button
+            class="gf-tab h-6.5 w-6.5 ${this.paused ? "gf-tab--active" : ""}"
+            title=${this.paused ? "Resume (Space)" : "Pause (Space)"}
+            aria-label=${this.paused ? "Resume" : "Pause"}
+            @click=${() => this.eventBus?.emit(new TogglePauseIntentEvent())}
           >
-          <span class="text-sm font-semibold tabular-nums">${this.date}</span>
-          <span class="text-sm font-medium tabular-nums text-white/80"
-            >${this.hour}</span
+            ${icon(this.paused ? "play" : "pause", 11)}
+          </button>
+
+          <div class="flex flex-col leading-none">
+            <span class="gf-stat-label">${this.scenarioName}</span>
+            <span class="mt-0.5 text-[13px] font-semibold tabular-nums">
+              ${this.date}
+              <span class="text-gf-brass">${this.hour}</span>
+            </span>
+          </div>
+
+          <div class="h-6 w-px bg-black/60"></div>
+
+          <div
+            class="flex items-center gap-0.5"
+            title="Simulation speed (, / .)"
           >
-          <span
-            class="rounded px-1 text-[11px] font-semibold tabular-nums ${
-              this.paused
-                ? "bg-amber-400/20 text-amber-200"
-                : "bg-white/10 text-white/70"
-            }"
-            >${this.paused ? "PAUSED" : this.speed}</span
+            <button
+              class="gf-tab h-5 w-5"
+              aria-label="Slower"
+              ?disabled=${this.speedStep === 0}
+              @click=${() => this.eventBus?.emit(new GameSpeedDownIntentEvent())}
+            >
+              <span class="text-[11px]">‹</span>
+            </button>
+            <div class="flex flex-col gap-0.5 px-0.5">
+              ${SPEED_STEPS.map(
+                (_, step) => html`
+                  <span
+                    class="h-[3px] w-3 rounded-[1px] ${
+                      step <= this.speedStep ? "bg-gf-brass" : "bg-white/12"
+                    }"
+                  ></span>
+                `,
+              )}
+            </div>
+            <button
+              class="gf-tab h-5 w-5"
+              aria-label="Faster"
+              ?disabled=${this.speedStep === SPEED_STEPS.length - 1}
+              @click=${() => this.eventBus?.emit(new GameSpeedUpIntentEvent())}
+            >
+              <span class="text-[11px]">›</span>
+            </button>
+          </div>
+
+          <span class="gf-stat-label w-6 text-right tabular-nums"
+            >${this.paused ? "PAUSE" : speed}</span
           >
         </div>
       </div>
