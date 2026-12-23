@@ -197,6 +197,11 @@
     background-color 100ms ease-out;
 }
 
+.gf-tab svg {
+  display: block;
+  flex: none;
+}
+
 .gf-tab:hover {
   color: var(--color-gf-text);
   border-color: var(--color-gf-brass-dim);
@@ -416,6 +421,40 @@ body.gf-1936 game-left-sidebar {
 body.gf-1936 game-left-sidebar .hud-panel {
   margin-top: 0.35rem;
   max-height: calc(100vh / var(--hud-zoom, 1) - 12rem);
+}
+
+/* ── The picker owns the screen ───────────────────────────────────────── */
+
+/*
+ * While the 1936 country picker is open (body.gf-picker, set by Main when it
+ * mounts the picker and cleared when it goes away), no in-game HUD shows at
+ * all: the top HUD (country header, stock player bar, world clock, stock
+ * right bar), the bottom build bar and the floating panels stay hidden, so
+ * the coloured 1936 map and the picker panel are the whole screen. The live
+ * game only starts on "Begin as …", which removes the picker (and this class).
+ */
+body.gf-picker #game-top-hud,
+body.gf-picker #game-bottom-hud,
+body.gf-picker player-panel,
+body.gf-picker region-panel,
+body.gf-picker player-info-overlay,
+body.gf-picker game-right-sidebar,
+body.gf-picker build-menu,
+body.gf-picker emoji-table {
+  display: none !important;
+}
+
+/*
+ * In a running 1936 game the stock top-centre player card and the stock
+ * top-right bar (elapsed timer, settings/fullscreen/exit) are duplicates of
+ * the country header and the world clock bar, which now carry those controls.
+ * Suppress the stock widgets themselves; their controllers keep running, so
+ * pause-by-Space and speed-by-keyboard behave exactly as before.
+ */
+body.gf-1936 player-info-overlay,
+body.gf-1936 game-right-sidebar,
+body.gf-1936 replay-panel {
+  display: none !important;
 }
 
 /* ── Desktop only ─────────────────────────────────────────────────────── */

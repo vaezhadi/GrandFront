@@ -386,6 +386,8 @@ class Client {
   private replayViewerID: string | null = null;
   /** The GrandFront game, once it has replaced the menu. */
   private grandFront: { remove(): void } | null = null;
+  /** An open is in flight (its chunk is loading); a second must not open. */
+  private grandFrontOpening = false;
   /**
    * The scenario editor once it has replaced the menu: the element, or the
    * draft it opens while its chunk loads.
@@ -1659,25 +1661,38 @@ class Client {
    */
   private async openGrandFront(): Promise<void> {
     // Opening fires both popstate and hashchange; only the first opens it.
-    if (this.grandFront !== null) return;
-    let GrandFront1936: typeof import("./grandfront/GrandFront1936").GrandFront1936;
+    // The flag is set before the await: `grandFront` is only assigned after
+    // the chunk loads, so without it the second event opens a second picker
+    // — and the join that begins the game removes only the latest one,
+    // leaving the orphan picker on screen over the running game.
+    if (this.grandFront !== null || this.grandFrontOpening) return;
+    this.grandFrontOpening = true;
     try {
-      ({ GrandFront1936 } = await import("./grandfront/GrandFront1936"));
-    } catch (err) {
-      console.error("grandfront failed to load:", err);
-      window.location.href = homeHref();
-      return;
+      let GrandFront1936: typeof import("./grandfront/GrandFront1936").GrandFront1936;
+      try {
+        ({ GrandFront1936 } = await import("./grandfront/GrandFront1936"));
+      } catch (err) {
+        console.error("grandfront failed to load:", err);
+        window.location.href = homeHref();
+        return;
+      }
+      // A join may have started while the chunk loaded.
+      if (this.gameUnderway()) {
+        console.warn("grandfront: ignored, a game started");
+        return;
+      }
+      this.replaceMenu();
+      setInGameSignal(true);
+      // The picker is a choosing screen, not a game: no in-game HUD shows
+      // behind it (grandfront.css). The class goes when the picker does —
+      // at "Begin as …" (the join teardown below) or when it disconnects.
+      document.body.classList.add("gf-picker");
+      const game = new GrandFront1936();
+      this.grandFront = game;
+      document.body.appendChild(game);
+    } finally {
+      this.grandFrontOpening = false;
     }
-    // A join may have started while the chunk loaded.
-    if (this.gameUnderway()) {
-      console.warn("grandfront: ignored, a game started");
-      return;
-    }
-    this.replaceMenu();
-    setInGameSignal(true);
-    const game = new GrandFront1936();
-    this.grandFront = game;
-    document.body.appendChild(game);
   }
 
   /** The URL changed under the game: anything but its own route goes home. */
@@ -2366,6 +2381,7 @@ class Client {
       this.menuGoneForJoin = true;
       this.grandFront.remove();
       this.grandFront = null;
+      document.body.classList.remove("gf-picker");
       if (parseGrandFrontHash(window.location.hash)) {
         history.replaceState(
           null,

@@ -181,14 +181,50 @@ export class CountryMenu extends LitElement implements Controller {
     return this.game?.myPlayer() ?? null;
   }
 
+  /**
+   * The scenario country a player is playing. A player's shown name is not
+   * a reliable identity in a scenario game: it can be an anonymized alias
+   * ("Anon…") or carry a clan/staff prefix, while the country keeps its own
+   * name. So resolve by the engine's real name first, then by the ground:
+   * whoever holds a country's capital centroid, and failing that whoever
+   * holds most of its states' centroids.
+   */
   private countryOf(player: PlayerView) {
     const mod = this.mod;
     if (mod === null) return null;
-    const name = player.displayName();
-    const country =
-      mod.scenario.countries.find((candidate) => candidate.name === name) ??
-      null;
-    return country;
+    const countries = mod.scenario.countries;
+    const names = [player.displayName(), player.name(), player.static.name];
+    for (const name of names) {
+      const byName = countries.find((candidate) => candidate.name === name);
+      if (byName !== undefined) return byName;
+    }
+    const game = this.game;
+    if (game === undefined) return null;
+    const holdsCentroid = (regionId: string): boolean => {
+      const region = mod.regions[mod.world.regionNumber(regionId) - 1];
+      if (region === undefined) return false;
+      const tile = game.ref(region.centroid.x, region.centroid.y);
+      if (!game.isValidRef(tile)) return false;
+      const owner = game.owner(tile);
+      return owner.isPlayer() && owner.id() === player.id();
+    };
+    const capital = countries.find((candidate) =>
+      holdsCentroid(candidate.capitalRegionId),
+    );
+    if (capital !== undefined) return capital;
+    let best: (typeof countries)[number] | null = null;
+    let bestScore = 0;
+    for (const candidate of countries) {
+      let score = 0;
+      for (const id of candidate.ownedRegionIds) {
+        if (holdsCentroid(id)) score++;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = candidate;
+      }
+    }
+    return best;
   }
 
   /** The scenario code of a player's country, or "" if the mod lacks it. */
@@ -240,7 +276,7 @@ export class CountryMenu extends LitElement implements Controller {
         return {
           id: player.id(),
           name: player.displayName(),
-          color: player.territoryColor().toHex(),
+          color: country?.color ?? player.territoryColor().toHex(),
           tiles: player.numTilesOwned(),
           me: player.id() === me.id(),
           allied: player.id() === me.id() || me.isAlliedWith(player),
@@ -298,7 +334,9 @@ export class CountryMenu extends LitElement implements Controller {
     const rows = this.rows();
     this.entries = rows;
     const wars = warsOf(rows);
-    const color = me.territoryColor().toHex();
+    // The scenario's own name and colour: the picked country as the picker
+    // showed it, not whatever alias the player wears in the stock HUD.
+    const color = country?.color ?? me.territoryColor().toHex();
     const atWar = wars.length > 0;
 
     return html`
@@ -315,7 +353,7 @@ export class CountryMenu extends LitElement implements Controller {
             </div>
             <div class="min-w-0 flex-1">
               <div class="truncate text-[13px] font-semibold tracking-wide">
-                ${me.displayName()}
+                ${country?.name ?? me.displayName()}
               </div>
               <div class="mt-0.5 flex items-center gap-1.5">
                 <span class="gf-chip">${country?.ideology ?? "unaligned"}</span>

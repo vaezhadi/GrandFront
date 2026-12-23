@@ -10,7 +10,7 @@
  * template for the same name, and `ICON_NAMES` lists them for tests.
  */
 
-import { html, type TemplateResult } from "lit";
+import { svg, type TemplateResult } from "lit";
 import { isScenarioGame } from "../../grandfront/ScenarioMode";
 
 export const ICON_NAMES = [
@@ -41,6 +41,9 @@ export const ICON_NAMES = [
   "bomb",
   "hydrogen",
   "mirv",
+  "settings",
+  "fullscreen",
+  "exit",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
@@ -48,7 +51,7 @@ export type IconName = (typeof ICON_NAMES)[number];
 /** The glyph bodies: 24×24, `currentColor` strokes or fills. */
 const PATHS: Record<IconName, TemplateResult> = {
   // A laurel-wreathed star: the country's political life.
-  politics: html`
+  politics: svg`
     <path
       d="M12 3.2l2.2 4.6 5 .7-3.6 3.6.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.5l5-.7z"
     />
@@ -61,7 +64,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A branching tree of national focuses.
-  focus: html`
+  focus: svg`
     <path
       d="M12 3v4M12 7H7v3M12 7h5v3M7 10v2.5M17 10v2.5"
       fill="none"
@@ -83,7 +86,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // Three factory chimneys and their smoke.
-  production: html`
+  production: svg`
     <path
       d="M3.5 20.5V11l5.5 2.6V11l5.5 2.6V8.5h5.5v12z"
       fill="none"
@@ -100,7 +103,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A barrel beside a stack of ore: trade and resources.
-  trade: html`
+  trade: svg`
     <path
       d="M4 7.5h6.5v9H4z"
       fill="none"
@@ -129,7 +132,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A flask, with the bubbles of a reaction.
-  research: html`
+  research: svg`
     <path
       d="M9.4 3.5h5.2M10.4 3.5v5.2L5.2 18.2A2 2 0 006.9 21h10.2a2 2 0 001.7-2.8L13.6 8.7V3.5"
       fill="none"
@@ -147,7 +150,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A shield behind two crossed sabres: the army's headquarters.
-  army: html`
+  army: svg`
     <path
       d="M12 21c3.6-1.6 6-4.8 6-9V6.2L12 3.4 6 6.2V12c0 4.2 2.4 7.4 6 9z"
       fill="none"
@@ -164,7 +167,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A globe with a handshake's arm across it: diplomacy.
-  diplomacy: html`
+  diplomacy: svg`
     <path
       d="M12 21.4a9.4 9.4 0 100-18.8 9.4 9.4 0 000 18.8z"
       fill="none"
@@ -187,7 +190,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A coin with a milled edge: gold.
-  gold: html`
+  gold: svg`
     <path
       d="M12 21a9 9 0 100-18 9 9 0 000 18z"
       fill="none"
@@ -209,7 +212,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // Shoulders and a head: the manpower pool.
-  manpower: html`
+  manpower: svg`
     <path
       d="M12 11.2a3.4 3.4 0 100-6.8 3.4 3.4 0 000 6.8z"
       fill="none"
@@ -225,7 +228,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A factory hall with its saw-tooth roof: industry.
-  factory: html`
+  factory: svg`
     <path
       d="M3.5 20.5V9.6l5 2.4V9.6l5 2.4V6.4h6.5v14.1z"
       fill="none"
@@ -242,7 +245,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // Two sabres crossed: at war.
-  war: html`
+  war: svg`
     <path
       d="M4.4 4.4l7.2 9.4M19.6 4.4l-7.2 9.4"
       fill="none"
@@ -266,7 +269,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // An olive branch: peace.
-  peace: html`
+  peace: svg`
     <path
       d="M5 19.5c4.2-1 8-4.4 10.6-9"
       fill="none"
@@ -283,7 +286,7 @@ const PATHS: Record<IconName, TemplateResult> = {
       stroke-linejoin="round"
     />
   `,
-  search: html`
+  search: svg`
     <path
       d="M10.6 17.2a6.6 6.6 0 100-13.2 6.6 6.6 0 000 13.2zM15.4 15.4L20 20"
       fill="none"
@@ -292,7 +295,7 @@ const PATHS: Record<IconName, TemplateResult> = {
       stroke-linecap="round"
     />
   `,
-  close: html`
+  close: svg`
     <path
       d="M6 6l12 12M18 6L6 18"
       fill="none"
@@ -301,7 +304,7 @@ const PATHS: Record<IconName, TemplateResult> = {
       stroke-linecap="round"
     />
   `,
-  clock: html`
+  clock: svg`
     <path
       d="M12 21a9 9 0 100-18 9 9 0 000 18z"
       fill="none"
@@ -317,10 +320,10 @@ const PATHS: Record<IconName, TemplateResult> = {
       stroke-linejoin="round"
     />
   `,
-  play: html` <path d="M7.5 4.8l11 7.2-11 7.2z" /> `,
-  pause: html` <path d="M7 4.6h3.4v14.8H7zM13.6 4.6H17v14.8h-3.4z" /> `,
+  play: svg` <path d="M7.5 4.8l11 7.2-11 7.2z" /> `,
+  pause: svg` <path d="M7 4.6h3.4v14.8H7zM13.6 4.6H17v14.8h-3.4z" /> `,
   // A block of buildings: a city.
-  city: html`
+  city: svg`
     <path
       d="M3.6 20.4V10.6h5v4.2h4.2V6.2h5v14.2z"
       fill="none"
@@ -344,7 +347,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // An anchor: a harbour.
-  port: html`
+  port: svg`
     <path
       d="M12 3.4v16.8"
       fill="none"
@@ -374,7 +377,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A shield: a defence post.
-  defense: html`
+  defense: svg`
     <path
       d="M12 3.4l7.2 2.6v6c0 4-3 7-7.2 8.6-4.2-1.6-7.2-4.6-7.2-8.6v-6z"
       fill="none"
@@ -391,7 +394,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A missile standing in its silo hatch.
-  silo: html`
+  silo: svg`
     <path
       d="M12 3.2c1.9 2 2.8 4.4 2.8 7.2v3.4H9.2v-3.4c0-2.8.9-5.2 2.8-7.2z"
       fill="none"
@@ -415,7 +418,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A launcher with its radar sweep: a SAM site.
-  sam: html`
+  sam: svg`
     <path
       d="M13.4 4.6l4.2 4.2-6.4 6.4-4.2-4.2z"
       fill="none"
@@ -446,7 +449,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A hull with its mast: a warship.
-  warship: html`
+  warship: svg`
     <path
       d="M3.6 13.6h16.8l-2.2 5.2H5.8z"
       fill="none"
@@ -477,7 +480,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // A rising mushroom cloud: an atom bomb.
-  bomb: html`
+  bomb: svg`
     <path
       d="M8.4 8.6a4.2 4.2 0 018.4 0c0 1.6-.8 2.6-1.8 3.6-.8.8-1.2 1.6-1.2 2.8h-2.4c0-1.2-.4-2-1.2-2.8-1-1-1.8-2-1.8-3.6z"
       fill="none"
@@ -501,7 +504,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // Two warheads over the cloud: a hydrogen bomb.
-  hydrogen: html`
+  hydrogen: svg`
     <path
       d="M12 4.2c1.7 1.8 2.5 3.8 2.5 6.2v2.6h-5v-2.6c0-2.4.8-4.4 2.5-6.2z"
       fill="none"
@@ -525,7 +528,7 @@ const PATHS: Record<IconName, TemplateResult> = {
     />
   `,
   // Three warheads on one flight: a MIRV.
-  mirv: html`
+  mirv: svg`
     <path
       d="M12 3.6c1.5 1.6 2.2 3.3 2.2 5.4v3.2h-4.4V9c0-2.1.7-3.8 2.2-5.4z"
       fill="none"
@@ -548,8 +551,53 @@ const PATHS: Record<IconName, TemplateResult> = {
       stroke-linecap="round"
     />
   `,
+  // A gear: the settings the stock right bar used to carry.
+  settings: svg`
+    <path
+      d="M12 8.4a3.6 3.6 0 100 7.2 3.6 3.6 0 000-7.2z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+    />
+    <path
+      d="M12 3.4v3M12 17.6v3M3.4 12h3M17.6 12h3M5.9 5.9l2.1 2.1M16 16l2.1 2.1M18.1 5.9L16 8M8 16l-2.1 2.1"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
+  `,
+  // Four corners opening out: fullscreen.
+  fullscreen: svg`
+    <path
+      d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  `,
+  // A door with an arrow leaving it: exit to the menu.
+  exit: svg`
+    <path
+      d="M14 4h5v16h-5M3.5 8.5L9 12l-5.5 3.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M9 12H3.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
+  `,
   // A speedometer needle: the game's speed steps.
-  speed: html`
+  speed: svg`
     <path
       d="M3.6 17.6a9 9 0 1116.8 0"
       fill="none"
@@ -572,7 +620,7 @@ const PATHS: Record<IconName, TemplateResult> = {
  * beside it is the accessible name.
  */
 export function icon(name: IconName, size = 16): TemplateResult {
-  return html`
+  return svg`
     <svg
       width=${size}
       height=${size}
@@ -580,7 +628,7 @@ export function icon(name: IconName, size = 16): TemplateResult {
       fill="currentColor"
       aria-hidden="true"
       focusable="false"
-      style="display:block"
+      style="display:block;flex:none"
     >
       ${PATHS[name]}
     </svg>

@@ -9,7 +9,9 @@
  * It is also the clock's controls, because the simulation's speed is otherwise
  * a keyboard control with no readout in a singleplayer game: a pause button
  * (Space's own event) and two speed steps (`,` and `.`), with four pips showing
- * which of the four speeds is running.
+ * which of the four speeds is running. The stock right sidebar's settings,
+ * fullscreen and exit buttons live here too: in a scenario game this bar is
+ * the only top-right widget (see the `body.gf-1936` rules in grandfront.css).
  */
 
 import {
@@ -17,19 +19,25 @@ import {
   formatWorldHour,
 } from "@openfront/engine-lib/regions/WorldClock";
 import { EventBus } from "@openfront/shared/EventBus";
-import { LitElement, html } from "lit";
+import { LitElement, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { Controller } from "../../Controller";
+import { isDesktopShell } from "../../DesktopShell";
+import { gamePortal } from "../../GamePortal";
+import { showInGameConfirm } from "../../InGameModal";
 import {
   GameSpeedDownIntentEvent,
   GameSpeedUpIntentEvent,
   ReplaySpeedChangeEvent,
   TogglePauseIntentEvent,
 } from "../../InputHandler";
+import { on, whileConnected } from "../../Lifecycle";
 import { type BaseMod, onBaseModLoaded } from "../../regions/BaseMod";
 import { ReplaySpeedMultiplier } from "../../utilities/ReplaySpeedMultiplier";
+import { exitGame, translateText } from "../../Utils";
 import { GameView } from "../../view";
 import { icon } from "../grandfront/Icons";
+import { ShowSettingsModalEvent } from "./SettingsModal";
 
 /** The four steps `,` and `.` walk through, slowest first. */
 const SPEED_STEPS = [
@@ -62,9 +70,32 @@ export class WorldClockBar extends LitElement implements Controller {
     ReplaySpeedMultiplier.normal,
   );
   @state() private paused = false;
+  @state() private isFullscreen = false;
+
+  // Portals provide their own fullscreen control around the game frame, and
+  // the desktop shell owns its window mode, so hide the button on both (as
+  // the stock right sidebar does).
+  private readonly hideFullscreenButton =
+    gamePortal.isOnGamePortal() || isDesktopShell();
 
   createRenderRoot() {
     return this;
+  }
+
+  private onFullscreenChange = () => {
+    this.isFullscreen = !!document.fullscreenElement;
+  };
+
+  constructor() {
+    super();
+    whileConnected(this, () =>
+      on(document, "fullscreenchange", this.onFullscreenChange),
+    );
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.onFullscreenChange();
   }
 
   init(): () => void {
@@ -111,6 +142,35 @@ export class WorldClockBar extends LitElement implements Controller {
     this.date = formatWorldDate(time);
     this.hour = formatWorldHour(time);
     this.paused = this.game?.isPaused() ?? false;
+  }
+
+  private onSettingsClick(): void {
+    this.eventBus?.emit(new ShowSettingsModalEvent(true, true, this.paused));
+  }
+
+  private onFullscreenClick(): void {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.warn("Failed to enter fullscreen:", err);
+      });
+    } else {
+      document.exitFullscreen().catch((err) => {
+        console.warn("Failed to exit fullscreen:", err);
+      });
+    }
+  }
+
+  private async onExitClick(): Promise<void> {
+    const isAlive = this.game?.myPlayer()?.isAlive();
+    if (isAlive) {
+      const isConfirmed = await showInGameConfirm(
+        translateText("help_modal.exit_confirmation"),
+      );
+      if (!isConfirmed) return;
+    }
+    await gamePortal.requestMidgameAd();
+    await gamePortal.gameplayStop();
+    exitGame();
   }
 
   render() {
@@ -176,6 +236,45 @@ export class WorldClockBar extends LitElement implements Controller {
           <span class="gf-stat-label w-6 text-right tabular-nums"
             >${this.paused ? "PAUSE" : speed}</span
           >
+
+          <div class="h-6 w-px bg-black/60"></div>
+
+          <button
+            class="gf-tab h-6.5 w-6.5"
+            title="Settings"
+            aria-label="Settings"
+            @click=${() => this.onSettingsClick()}
+          >
+            ${icon("settings", 13)}
+          </button>
+          ${
+            document.fullscreenEnabled && !this.hideFullscreenButton
+              ? html`<button
+                  class="gf-tab h-6.5 w-6.5"
+                  title=${
+                    this.isFullscreen
+                      ? translateText("fullscreen.exit")
+                      : translateText("fullscreen.enter")
+                  }
+                  aria-label=${
+                    this.isFullscreen
+                      ? translateText("fullscreen.exit")
+                      : translateText("fullscreen.enter")
+                  }
+                  @click=${() => this.onFullscreenClick()}
+                >
+                  ${icon("fullscreen", 13)}
+                </button>`
+              : nothing
+          }
+          <button
+            class="gf-tab h-6.5 w-6.5"
+            title="Exit to menu"
+            aria-label="Exit to menu"
+            @click=${() => void this.onExitClick()}
+          >
+            ${icon("exit", 13)}
+          </button>
         </div>
       </div>
     `;

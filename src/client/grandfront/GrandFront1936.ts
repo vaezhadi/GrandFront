@@ -45,7 +45,9 @@ export class GrandFront1936 extends LitElement {
   createRenderRoot() {
     this.style.position = "fixed";
     this.style.inset = "0";
-    this.style.zIndex = "900";
+    // Above the in-game HUD (top HUD is z-1000): the picker owns the screen
+    // until "Begin as …" removes it and the game starts cleanly at tick 0.
+    this.style.zIndex = "3000";
     this.style.background = "#07090c";
     return this;
   }
@@ -57,6 +59,9 @@ export class GrandFront1936 extends LitElement {
 
   disconnectedCallback(): void {
     this.disposed = true;
+    // Safety net for every removal path (join teardown included): the
+    // gf-picker HUD hiding goes with the picker element.
+    document.body.classList.remove("gf-picker");
     for (const fn of this.unbind.splice(0)) fn();
     this.preview?.dispose();
     this.preview = null;
