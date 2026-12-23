@@ -9,7 +9,6 @@
 //
 // The same inputs always give the same files. See mods/README.md.
 import {
-  DivisionsFileSchema,
   type Region,
   RegionsFileSchema,
   type RegionTerrain,
@@ -121,11 +120,7 @@ const regions = RegionsFileSchema.parse(
     basePopulation: draft.basePopulation,
   })),
 );
-const scenario = buildScenario(
-  SCENARIO,
-  regionsOf,
-  new Map(regions.map((region) => [region.id, region])),
-);
+const scenario = buildScenario(SCENARIO, regionsOf);
 if (scenario.map !== rules.map) {
   throw new Error(`${SCENARIO} is for the map ${scenario.map}`);
 }
@@ -135,21 +130,8 @@ const grid = {
   regionCount: regions.length,
   cells,
 };
-// The scenario deploys divisions by template id, so the mod's army list has to
-// have them: a typo here would silently field an army of nothing.
-const divisions = DivisionsFileSchema.parse(
-  JSON.parse(readFileSync(join(baseModDir, "divisions.json"), "utf8")),
-);
-const templateIds = new Set(divisions.templates.map((template) => template.id));
-const unknownTemplates = scenario.countries.flatMap((country) =>
-  country.divisions
-    .map((deployment) => deployment.template)
-    .filter((template) => !templateIds.has(template))
-    .map((template) => `country ${country.code}: unknown template ${template}`),
-);
 const problems = [
   ...worldProblems(regions, scenario, grid),
-  ...unknownTemplates,
   ...orphanLand(terrain, territories, cells),
 ];
 if (problems.length > 0) throw new Error(problems.join("\n"));
@@ -177,7 +159,6 @@ const tiles = regions.map((region) => region.tileCount).sort((a, b) => a - b);
 const total = (list: number[]) => list.reduce((sum, n) => sum + n, 0);
 console.log(
   `${regions.length} regions in ${scenario.countries.length} countries, ` +
-    `${scenario.countries.reduce((sum, country) => sum + country.divisions.reduce((n, deployment) => n + deployment.count, 0), 0)} divisions, ` +
     `${total(tiles)} land tiles: ${tiles[0]} to ${tiles[tiles.length - 1]} each, ` +
     `median ${tiles[tiles.length >> 1]}; ` +
     `${total(regions.map((r) => r.neighbors.length)) / 2} land borders, ` +

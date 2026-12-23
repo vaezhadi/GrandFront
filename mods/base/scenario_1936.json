@@ -4,7 +4,6 @@
   "map": "giantworldmap",
   "startDate": "1936-01-01",
   "ticksPerDay": 4,
-  "manpowerPerDivision": 1000,
   "countries": [
     {
       "code": "GER",
@@ -27,63 +26,6 @@
         "east_prussia",
         "wurttemberg",
         "bavaria"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "bavaria"
-        },
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "brandenburg"
-        },
-        {
-          "template": "infantry",
-          "count": 8,
-          "regionId": "brandenburg"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "east_prussia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "hanover"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "pomerania"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "rhineland"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "saxony"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "schleswig_holstein"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "silesia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "westphalia"
-        }
       ]
     },
     {
@@ -139,108 +81,6 @@
         "south_georgia",
         "solomon_islands",
         "fiji"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "aden"
-        },
-        {
-          "template": "armor",
-          "count": 5,
-          "regionId": "bechuanaland"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "bechuanaland"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "british_borneo"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "british_guiana"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "british_honduras"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "british_somaliland"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "darfur"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "gambia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "gold_coast"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "kenya"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "khartoum"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "kuwait"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "labrador"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "lower_burma"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "malaya"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "northern_ireland"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "northern_nigeria"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "northern_rhodesia"
-        },
-        {
-          "template": "infantry",
-          "count": 13,
-          "regionId": "southern_england"
-        }
       ]
     },
     {
@@ -292,103 +132,6 @@
         "french_guiana",
         "new_caledonia",
         "new_hebrides"
-      ],
-      "divisions": [
-        {
-          "template": "armor",
-          "count": 5,
-          "regionId": "aquitaine"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "aquitaine"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "cambodia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "cameroon"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "chad"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "dahomey"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "french_congo"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "french_guiana"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "french_guinea"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "french_somaliland"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "hoggar"
-        },
-        {
-          "template": "infantry",
-          "count": 12,
-          "regionId": "ile_de_france"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "ivory_coast"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "languedoc"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "laos"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "lorraine"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "mauritania"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "morocco"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "niger"
-        }
       ]
     },
     {
@@ -448,108 +191,6 @@
         "turkmenistan",
         "kirghizia",
         "tajikistan"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "amur"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "armenia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "azerbaijan"
-        },
-        {
-          "template": "armor",
-          "count": 6,
-          "regionId": "byelorussia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "byelorussia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "georgia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "irkutsk"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "kiev"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "kirghizia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "kola"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "krasnoyarsk"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "leningrad"
-        },
-        {
-          "template": "infantry",
-          "count": 14,
-          "regionId": "moscow"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "north_sakhalin"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "novosibirsk"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "odessa"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "primorye"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "semipalatinsk"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "tajikistan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "transbaikal"
-        }
       ]
     },
     {
@@ -574,53 +215,6 @@
         "cyrenaica",
         "eritrea",
         "benadir"
-      ],
-      "divisions": [
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "benadir"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "benadir"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "cyrenaica"
-        },
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "eritrea"
-        },
-        {
-          "template": "infantry",
-          "count": 8,
-          "regionId": "latium"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "lombardy"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "piedmont"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "tripolitania"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "venetia"
-        }
       ]
     },
     {
@@ -658,73 +252,6 @@
         "alaska",
         "hawaii",
         "puerto_rico"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "alaska"
-        },
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "dakota"
-        },
-        {
-          "template": "armor",
-          "count": 4,
-          "regionId": "michigan"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "michigan"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "minnesota"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "montana"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "new_england"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "new_mexico"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "new_york"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "pacific_northwest"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "southern_california"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "texas"
-        },
-        {
-          "template": "infantry",
-          "count": 10,
-          "regionId": "virginia"
-        }
       ]
     },
     {
@@ -746,28 +273,6 @@
         "southern_korea",
         "formosa",
         "karafuto"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 7,
-          "regionId": "kanto"
-        },
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "karafuto"
-        },
-        {
-          "template": "infantry",
-          "count": 5,
-          "regionId": "karafuto"
-        },
-        {
-          "template": "mountaineer",
-          "count": 4,
-          "regionId": "northern_korea"
-        }
       ]
     },
     {
@@ -795,63 +300,6 @@
         "shaanxi",
         "suiyuan",
         "hainan"
-      ],
-      "divisions": [
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "guangdong"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "guangdong"
-        },
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "guizhou"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "hebei"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "henan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "hunan"
-        },
-        {
-          "template": "infantry",
-          "count": 8,
-          "regionId": "jiangsu"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "shaanxi"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "sichuan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "suiyuan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "xikang"
-        }
       ]
     },
     {
@@ -870,48 +318,6 @@
         "eastern_galicia",
         "volhynia",
         "wilno"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "eastern_galicia"
-        },
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "greater_poland"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "greater_poland"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "lesser_poland"
-        },
-        {
-          "template": "infantry",
-          "count": 8,
-          "regionId": "mazovia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "pomerelia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "volhynia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "wilno"
-        }
       ]
     },
     {
@@ -921,14 +327,7 @@
       "color": "#93352f",
       "ideology": "fascist",
       "capitalRegionId": "danzig",
-      "ownedRegionIds": ["danzig"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "danzig"
-        }
-      ]
+      "ownedRegionIds": ["danzig"]
     },
     {
       "code": "SPA",
@@ -949,23 +348,6 @@
         "spanish_morocco",
         "spanish_sahara",
         "spanish_guinea"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "andalusia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "catalonia"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "new_castile"
-        }
       ]
     },
     {
@@ -984,23 +366,6 @@
         "lourenco_marques",
         "portuguese_guinea",
         "portuguese_timor"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "benguela"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "cabinda"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "portugal"
-        }
       ]
     },
     {
@@ -1016,13 +381,6 @@
         "stanleyville",
         "katanga",
         "ruanda_urundi"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 3,
-          "regionId": "belgium"
-        }
       ]
     },
     {
@@ -1032,19 +390,7 @@
       "color": "#f0862e",
       "ideology": "democratic",
       "capitalRegionId": "netherlands",
-      "ownedRegionIds": ["netherlands", "dutch_guiana"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "dutch_guiana"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "netherlands"
-        }
-      ]
+      "ownedRegionIds": ["netherlands", "dutch_guiana"]
     },
     {
       "code": "LUX",
@@ -1053,19 +399,7 @@
       "color": "#6fb7d6",
       "ideology": "democratic",
       "capitalRegionId": "luxembourg",
-      "ownedRegionIds": ["luxembourg"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "luxembourg"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "luxembourg"
-        }
-      ]
+      "ownedRegionIds": ["luxembourg"]
     },
     {
       "code": "CHE",
@@ -1074,19 +408,7 @@
       "color": "#b8433c",
       "ideology": "democratic",
       "capitalRegionId": "switzerland",
-      "ownedRegionIds": ["switzerland"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "switzerland"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "switzerland"
-        }
-      ]
+      "ownedRegionIds": ["switzerland"]
     },
     {
       "code": "AUT",
@@ -1095,19 +417,7 @@
       "color": "#dfe3e6",
       "ideology": "neutral",
       "capitalRegionId": "austria",
-      "ownedRegionIds": ["austria"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "austria"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "austria"
-        }
-      ]
+      "ownedRegionIds": ["austria"]
     },
     {
       "code": "CZE",
@@ -1121,18 +431,6 @@
         "moravia",
         "slovakia",
         "carpathian_ruthenia"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "bohemia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "bohemia"
-        }
       ]
     },
     {
@@ -1142,14 +440,7 @@
       "color": "#c0694a",
       "ideology": "neutral",
       "capitalRegionId": "hungary",
-      "ownedRegionIds": ["hungary"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "hungary"
-        }
-      ]
+      "ownedRegionIds": ["hungary"]
     },
     {
       "code": "ROU",
@@ -1164,18 +455,6 @@
         "moldavia",
         "bessarabia",
         "dobruja"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "bessarabia"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "wallachia"
-        }
       ]
     },
     {
@@ -1185,25 +464,7 @@
       "color": "#4a5fa8",
       "ideology": "neutral",
       "capitalRegionId": "serbia",
-      "ownedRegionIds": [
-        "slovenia",
-        "croatia",
-        "bosnia",
-        "serbia",
-        "macedonia"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "bosnia"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "serbia"
-        }
-      ]
+      "ownedRegionIds": ["slovenia", "croatia", "bosnia", "serbia", "macedonia"]
     },
     {
       "code": "BGR",
@@ -1212,19 +473,7 @@
       "color": "#6b9a3a",
       "ideology": "neutral",
       "capitalRegionId": "bulgaria",
-      "ownedRegionIds": ["bulgaria"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "bulgaria"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "bulgaria"
-        }
-      ]
+      "ownedRegionIds": ["bulgaria"]
     },
     {
       "code": "GRC",
@@ -1238,18 +487,6 @@
         "central_greece",
         "peloponnese",
         "crete"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "central_greece"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "central_greece"
-        }
       ]
     },
     {
@@ -1259,19 +496,7 @@
       "color": "#7a2f45",
       "ideology": "neutral",
       "capitalRegionId": "albania",
-      "ownedRegionIds": ["albania"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "albania"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "albania"
-        }
-      ]
+      "ownedRegionIds": ["albania"]
     },
     {
       "code": "IRL",
@@ -1280,14 +505,7 @@
       "color": "#3fae66",
       "ideology": "democratic",
       "capitalRegionId": "ireland",
-      "ownedRegionIds": ["ireland"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "ireland"
-        }
-      ]
+      "ownedRegionIds": ["ireland"]
     },
     {
       "code": "DNK",
@@ -1296,19 +514,7 @@
       "color": "#b05566",
       "ideology": "democratic",
       "capitalRegionId": "zealand",
-      "ownedRegionIds": ["jutland", "zealand", "greenland"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "jutland"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "zealand"
-        }
-      ]
+      "ownedRegionIds": ["jutland", "zealand", "greenland"]
     },
     {
       "code": "ISL",
@@ -1318,19 +524,7 @@
       "ideology": "democratic",
       "overlord": "DNK",
       "capitalRegionId": "iceland",
-      "ownedRegionIds": ["iceland"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "iceland"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "iceland"
-        }
-      ]
+      "ownedRegionIds": ["iceland"]
     },
     {
       "code": "NOR",
@@ -1339,19 +533,7 @@
       "color": "#8e6fb0",
       "ideology": "democratic",
       "capitalRegionId": "southern_norway",
-      "ownedRegionIds": ["southern_norway", "northern_norway", "svalbard"],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "northern_norway"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "southern_norway"
-        }
-      ]
+      "ownedRegionIds": ["southern_norway", "northern_norway", "svalbard"]
     },
     {
       "code": "SWE",
@@ -1360,14 +542,7 @@
       "color": "#3a86c8",
       "ideology": "democratic",
       "capitalRegionId": "gotaland",
-      "ownedRegionIds": ["gotaland", "norrland"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "gotaland"
-        }
-      ]
+      "ownedRegionIds": ["gotaland", "norrland"]
     },
     {
       "code": "FIN",
@@ -1376,19 +551,7 @@
       "color": "#a9c7de",
       "ideology": "democratic",
       "capitalRegionId": "southern_finland",
-      "ownedRegionIds": ["southern_finland", "karelia", "lapland"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "karelia"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "southern_finland"
-        }
-      ]
+      "ownedRegionIds": ["southern_finland", "karelia", "lapland"]
     },
     {
       "code": "EST",
@@ -1397,14 +560,7 @@
       "color": "#3c9fb8",
       "ideology": "neutral",
       "capitalRegionId": "estonia",
-      "ownedRegionIds": ["estonia"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "estonia"
-        }
-      ]
+      "ownedRegionIds": ["estonia"]
     },
     {
       "code": "LVA",
@@ -1413,14 +569,7 @@
       "color": "#8c4a55",
       "ideology": "neutral",
       "capitalRegionId": "latvia",
-      "ownedRegionIds": ["latvia"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "latvia"
-        }
-      ]
+      "ownedRegionIds": ["latvia"]
     },
     {
       "code": "LTU",
@@ -1429,14 +578,7 @@
       "color": "#c7b650",
       "ideology": "neutral",
       "capitalRegionId": "lithuania",
-      "ownedRegionIds": ["lithuania", "memel"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "lithuania"
-        }
-      ]
+      "ownedRegionIds": ["lithuania", "memel"]
     },
     {
       "code": "TUR",
@@ -1452,33 +594,6 @@
         "central_anatolia",
         "eastern_anatolia",
         "east_thrace"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 6,
-          "regionId": "central_anatolia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 3,
-          "regionId": "central_anatolia"
-        },
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "east_thrace"
-        },
-        {
-          "template": "infantry",
-          "count": 3,
-          "regionId": "east_thrace"
-        },
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "eastern_anatolia"
-        }
       ]
     },
     {
@@ -1496,43 +611,6 @@
         "fars",
         "khorasan",
         "kerman"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "kerman"
-        },
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "khorasan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 2,
-          "regionId": "khuzestan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "tabriz"
-        },
-        {
-          "template": "armor",
-          "count": 3,
-          "regionId": "tehran"
-        },
-        {
-          "template": "infantry",
-          "count": 6,
-          "regionId": "tehran"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "tehran"
-        }
       ]
     },
     {
@@ -1542,14 +620,7 @@
       "color": "#a88f5a",
       "ideology": "neutral",
       "capitalRegionId": "baghdad",
-      "ownedRegionIds": ["mosul", "baghdad"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "baghdad"
-        }
-      ]
+      "ownedRegionIds": ["mosul", "baghdad"]
     },
     {
       "code": "SAU",
@@ -1558,19 +629,7 @@
       "color": "#2f7d4f",
       "ideology": "neutral",
       "capitalRegionId": "nejd",
-      "ownedRegionIds": ["hejaz", "nejd", "asir"],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "asir"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "nejd"
-        }
-      ]
+      "ownedRegionIds": ["hejaz", "nejd", "asir"]
     },
     {
       "code": "YEM",
@@ -1579,19 +638,7 @@
       "color": "#9b4d3a",
       "ideology": "neutral",
       "capitalRegionId": "yemen",
-      "ownedRegionIds": ["yemen"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "yemen"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "yemen"
-        }
-      ]
+      "ownedRegionIds": ["yemen"]
     },
     {
       "code": "OMN",
@@ -1601,14 +648,7 @@
       "ideology": "neutral",
       "overlord": "GBR",
       "capitalRegionId": "oman",
-      "ownedRegionIds": ["oman"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "oman"
-        }
-      ]
+      "ownedRegionIds": ["oman"]
     },
     {
       "code": "AFG",
@@ -1617,19 +657,7 @@
       "color": "#4b8f86",
       "ideology": "neutral",
       "capitalRegionId": "afghanistan",
-      "ownedRegionIds": ["afghanistan"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "afghanistan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "afghanistan"
-        }
-      ]
+      "ownedRegionIds": ["afghanistan"]
     },
     {
       "code": "EGY",
@@ -1639,14 +667,7 @@
       "ideology": "neutral",
       "overlord": "GBR",
       "capitalRegionId": "lower_egypt",
-      "ownedRegionIds": ["lower_egypt", "upper_egypt", "sinai"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "lower_egypt"
-        }
-      ]
+      "ownedRegionIds": ["lower_egypt", "upper_egypt", "sinai"]
     },
     {
       "code": "ETH",
@@ -1655,19 +676,7 @@
       "color": "#8fae3c",
       "ideology": "neutral",
       "capitalRegionId": "shewa",
-      "ownedRegionIds": ["shewa", "gondar", "harar"],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "gondar"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "shewa"
-        }
-      ]
+      "ownedRegionIds": ["shewa", "gondar", "harar"]
     },
     {
       "code": "LBR",
@@ -1676,14 +685,7 @@
       "color": "#7f8fc9",
       "ideology": "neutral",
       "capitalRegionId": "liberia",
-      "ownedRegionIds": ["liberia"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "liberia"
-        }
-      ]
+      "ownedRegionIds": ["liberia"]
     },
     {
       "code": "ZAF",
@@ -1698,18 +700,6 @@
         "orange_free_state",
         "transvaal",
         "south_west_africa"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "orange_free_state"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "transvaal"
-        }
       ]
     },
     {
@@ -1735,28 +725,6 @@
         "bombay",
         "hyderabad",
         "madras"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "assam"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "baluchistan"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "bengal"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "united_provinces"
-        }
       ]
     },
     {
@@ -1766,19 +734,7 @@
       "color": "#a34f7c",
       "ideology": "neutral",
       "capitalRegionId": "nepal",
-      "ownedRegionIds": ["nepal"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "nepal"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "nepal"
-        }
-      ]
+      "ownedRegionIds": ["nepal"]
     },
     {
       "code": "TIB",
@@ -1787,19 +743,7 @@
       "color": "#b7a48a",
       "ideology": "neutral",
       "capitalRegionId": "tibet",
-      "ownedRegionIds": ["tibet"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "tibet"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "tibet"
-        }
-      ]
+      "ownedRegionIds": ["tibet"]
     },
     {
       "code": "SIA",
@@ -1808,14 +752,7 @@
       "color": "#7d6bc0",
       "ideology": "neutral",
       "capitalRegionId": "bangkok",
-      "ownedRegionIds": ["bangkok", "kra"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "bangkok"
-        }
-      ]
+      "ownedRegionIds": ["bangkok", "kra"]
     },
     {
       "code": "DEI",
@@ -1834,23 +771,6 @@
         "lesser_sundas",
         "moluccas",
         "dutch_new_guinea"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "dutch_borneo"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "dutch_new_guinea"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "java"
-        }
       ]
     },
     {
@@ -1861,14 +781,7 @@
       "ideology": "democratic",
       "overlord": "USA",
       "capitalRegionId": "luzon",
-      "ownedRegionIds": ["luzon", "visayas", "mindanao"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "luzon"
-        }
-      ]
+      "ownedRegionIds": ["luzon", "visayas", "mindanao"]
     },
     {
       "code": "AUS",
@@ -1889,18 +802,6 @@
         "tasmania",
         "papua",
         "new_britain"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "new_south_wales"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "papua"
-        }
       ]
     },
     {
@@ -1911,14 +812,7 @@
       "ideology": "democratic",
       "overlord": "GBR",
       "capitalRegionId": "north_island",
-      "ownedRegionIds": ["north_island", "south_island"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "north_island"
-        }
-      ]
+      "ownedRegionIds": ["north_island", "south_island"]
     },
     {
       "code": "MAN",
@@ -1934,18 +828,6 @@
         "heilungkiang",
         "hsingan",
         "jehol"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "fengtian"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "kirin"
-        }
       ]
     },
     {
@@ -1956,19 +838,7 @@
       "ideology": "fascist",
       "overlord": "JPN",
       "capitalRegionId": "chahar",
-      "ownedRegionIds": ["chahar"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "chahar"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "chahar"
-        }
-      ]
+      "ownedRegionIds": ["chahar"]
     },
     {
       "code": "PRC",
@@ -1977,19 +847,7 @@
       "color": "#c2332b",
       "ideology": "communist",
       "capitalRegionId": "yanan",
-      "ownedRegionIds": ["yanan"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "yanan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "yanan"
-        }
-      ]
+      "ownedRegionIds": ["yanan"]
     },
     {
       "code": "SHX",
@@ -1998,19 +856,7 @@
       "color": "#9fb84a",
       "ideology": "neutral",
       "capitalRegionId": "shanxi",
-      "ownedRegionIds": ["shanxi"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "shanxi"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "shanxi"
-        }
-      ]
+      "ownedRegionIds": ["shanxi"]
     },
     {
       "code": "XSM",
@@ -2019,19 +865,7 @@
       "color": "#6fa36f",
       "ideology": "neutral",
       "capitalRegionId": "gansu",
-      "ownedRegionIds": ["gansu", "qinghai"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "gansu"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "gansu"
-        }
-      ]
+      "ownedRegionIds": ["gansu", "qinghai"]
     },
     {
       "code": "GXC",
@@ -2040,19 +874,7 @@
       "color": "#5f94b8",
       "ideology": "neutral",
       "capitalRegionId": "guangxi",
-      "ownedRegionIds": ["guangxi"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "guangxi"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "guangxi"
-        }
-      ]
+      "ownedRegionIds": ["guangxi"]
     },
     {
       "code": "YUN",
@@ -2061,19 +883,7 @@
       "color": "#b0728f",
       "ideology": "neutral",
       "capitalRegionId": "yunnan",
-      "ownedRegionIds": ["yunnan"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "yunnan"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "yunnan"
-        }
-      ]
+      "ownedRegionIds": ["yunnan"]
     },
     {
       "code": "SIN",
@@ -2082,19 +892,7 @@
       "color": "#8fb0a0",
       "ideology": "neutral",
       "capitalRegionId": "dzungaria",
-      "ownedRegionIds": ["dzungaria", "kashgaria"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "dzungaria"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "dzungaria"
-        }
-      ]
+      "ownedRegionIds": ["dzungaria", "kashgaria"]
     },
     {
       "code": "MNG",
@@ -2104,19 +902,7 @@
       "ideology": "communist",
       "overlord": "SOV",
       "capitalRegionId": "ulaanbaatar",
-      "ownedRegionIds": ["ulaanbaatar", "khovd"],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "khovd"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "ulaanbaatar"
-        }
-      ]
+      "ownedRegionIds": ["ulaanbaatar", "khovd"]
     },
     {
       "code": "TUV",
@@ -2126,19 +912,7 @@
       "ideology": "communist",
       "overlord": "SOV",
       "capitalRegionId": "tannu_tuva",
-      "ownedRegionIds": ["tannu_tuva"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "tannu_tuva"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "tannu_tuva"
-        }
-      ]
+      "ownedRegionIds": ["tannu_tuva"]
     },
     {
       "code": "CAN",
@@ -2163,28 +937,6 @@
         "baffin_island",
         "victoria_island",
         "ellesmere_island"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "alberta"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "british_columbia"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "manitoba"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "southern_ontario"
-        }
       ]
     },
     {
@@ -2200,18 +952,6 @@
         "jalisco",
         "mexico_city",
         "yucatan"
-      ],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "baja_california"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "mexico_city"
-        }
       ]
     },
     {
@@ -2221,19 +961,7 @@
       "color": "#6fb0dd",
       "ideology": "neutral",
       "capitalRegionId": "guatemala",
-      "ownedRegionIds": ["guatemala"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "guatemala"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "guatemala"
-        }
-      ]
+      "ownedRegionIds": ["guatemala"]
     },
     {
       "code": "HND",
@@ -2242,19 +970,7 @@
       "color": "#4f86b5",
       "ideology": "neutral",
       "capitalRegionId": "honduras",
-      "ownedRegionIds": ["honduras"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "honduras"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "honduras"
-        }
-      ]
+      "ownedRegionIds": ["honduras"]
     },
     {
       "code": "SLV",
@@ -2263,19 +979,7 @@
       "color": "#8f9fd9",
       "ideology": "neutral",
       "capitalRegionId": "el_salvador",
-      "ownedRegionIds": ["el_salvador"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "el_salvador"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "el_salvador"
-        }
-      ]
+      "ownedRegionIds": ["el_salvador"]
     },
     {
       "code": "NIC",
@@ -2284,14 +988,7 @@
       "color": "#5fb0a5",
       "ideology": "neutral",
       "capitalRegionId": "nicaragua",
-      "ownedRegionIds": ["nicaragua"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "nicaragua"
-        }
-      ]
+      "ownedRegionIds": ["nicaragua"]
     },
     {
       "code": "CRI",
@@ -2300,19 +997,7 @@
       "color": "#c06a7f",
       "ideology": "democratic",
       "capitalRegionId": "costa_rica",
-      "ownedRegionIds": ["costa_rica"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "costa_rica"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "costa_rica"
-        }
-      ]
+      "ownedRegionIds": ["costa_rica"]
     },
     {
       "code": "PAN",
@@ -2321,14 +1006,7 @@
       "color": "#d9907a",
       "ideology": "democratic",
       "capitalRegionId": "panama",
-      "ownedRegionIds": ["panama"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "panama"
-        }
-      ]
+      "ownedRegionIds": ["panama"]
     },
     {
       "code": "CUB",
@@ -2337,14 +1015,7 @@
       "color": "#a878c8",
       "ideology": "neutral",
       "capitalRegionId": "cuba",
-      "ownedRegionIds": ["cuba"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "cuba"
-        }
-      ]
+      "ownedRegionIds": ["cuba"]
     },
     {
       "code": "HTI",
@@ -2353,19 +1024,7 @@
       "color": "#7a5fae",
       "ideology": "neutral",
       "capitalRegionId": "haiti",
-      "ownedRegionIds": ["haiti"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "haiti"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "haiti"
-        }
-      ]
+      "ownedRegionIds": ["haiti"]
     },
     {
       "code": "DOM",
@@ -2374,14 +1033,7 @@
       "color": "#cf7f4f",
       "ideology": "neutral",
       "capitalRegionId": "dominican_republic",
-      "ownedRegionIds": ["dominican_republic"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "dominican_republic"
-        }
-      ]
+      "ownedRegionIds": ["dominican_republic"]
     },
     {
       "code": "COL",
@@ -2390,14 +1042,7 @@
       "color": "#e3cb52",
       "ideology": "democratic",
       "capitalRegionId": "bogota",
-      "ownedRegionIds": ["bogota"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "bogota"
-        }
-      ]
+      "ownedRegionIds": ["bogota"]
     },
     {
       "code": "VEN",
@@ -2406,14 +1051,7 @@
       "color": "#b5704a",
       "ideology": "neutral",
       "capitalRegionId": "caracas",
-      "ownedRegionIds": ["caracas", "guayana"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "caracas"
-        }
-      ]
+      "ownedRegionIds": ["caracas", "guayana"]
     },
     {
       "code": "ECU",
@@ -2422,19 +1060,7 @@
       "color": "#e0a070",
       "ideology": "neutral",
       "capitalRegionId": "ecuador",
-      "ownedRegionIds": ["ecuador"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "ecuador"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "ecuador"
-        }
-      ]
+      "ownedRegionIds": ["ecuador"]
     },
     {
       "code": "PER",
@@ -2443,19 +1069,7 @@
       "color": "#c9596a",
       "ideology": "neutral",
       "capitalRegionId": "lima",
-      "ownedRegionIds": ["lima", "iquitos", "cuzco"],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "cuzco"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "lima"
-        }
-      ]
+      "ownedRegionIds": ["lima", "iquitos", "cuzco"]
     },
     {
       "code": "BOL",
@@ -2464,19 +1078,7 @@
       "color": "#7fae4f",
       "ideology": "neutral",
       "capitalRegionId": "la_paz",
-      "ownedRegionIds": ["la_paz", "santa_cruz"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "la_paz"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "la_paz"
-        }
-      ]
+      "ownedRegionIds": ["la_paz", "santa_cruz"]
     },
     {
       "code": "PRY",
@@ -2485,14 +1087,7 @@
       "color": "#5a78b8",
       "ideology": "neutral",
       "capitalRegionId": "paraguay",
-      "ownedRegionIds": ["paraguay"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "paraguay"
-        }
-      ]
+      "ownedRegionIds": ["paraguay"]
     },
     {
       "code": "URY",
@@ -2501,14 +1096,7 @@
       "color": "#8fc4e6",
       "ideology": "neutral",
       "capitalRegionId": "uruguay",
-      "ownedRegionIds": ["uruguay"],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "uruguay"
-        }
-      ]
+      "ownedRegionIds": ["uruguay"]
     },
     {
       "code": "ARG",
@@ -2523,18 +1111,6 @@
         "tucuman",
         "mendoza",
         "patagonia"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "buenos_aires"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "cordoba"
-        }
       ]
     },
     {
@@ -2544,19 +1120,7 @@
       "color": "#a85a78",
       "ideology": "democratic",
       "capitalRegionId": "santiago",
-      "ownedRegionIds": ["antofagasta", "santiago", "magallanes"],
-      "divisions": [
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "antofagasta"
-        },
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "santiago"
-        }
-      ]
+      "ownedRegionIds": ["antofagasta", "santiago", "magallanes"]
     },
     {
       "code": "BRA",
@@ -2577,23 +1141,6 @@
         "rio_de_janeiro",
         "sao_paulo",
         "rio_grande_do_sul"
-      ],
-      "divisions": [
-        {
-          "template": "infantry",
-          "count": 1,
-          "regionId": "amazonas"
-        },
-        {
-          "template": "mountaineer",
-          "count": 1,
-          "regionId": "mato_grosso"
-        },
-        {
-          "template": "infantry",
-          "count": 2,
-          "regionId": "rio_de_janeiro"
-        }
       ]
     }
   ]

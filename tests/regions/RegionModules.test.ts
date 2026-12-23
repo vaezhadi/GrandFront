@@ -41,7 +41,6 @@ const scenario = (overrides: Partial<Scenario> = {}): Scenario => ({
   map: "giantworldmap",
   startDate: "1936-01-01",
   ticksPerDay: 4,
-  manpowerPerDivision: 1000,
   countries: [
     {
       code: "AAA",
@@ -51,7 +50,6 @@ const scenario = (overrides: Partial<Scenario> = {}): Scenario => ({
       ideology: "democratic",
       capitalRegionId: "a",
       ownedRegionIds: ["a", "b"],
-      divisions: [],
     },
   ],
   ...overrides,
@@ -132,7 +130,6 @@ describe("region world", () => {
           ideology: "neutral",
           capitalRegionId: "c",
           ownedRegionIds: ["a", "b"],
-          divisions: [],
         },
       ],
     });
@@ -205,7 +202,6 @@ describe("base mod files", () => {
     expect(modScenario.countries).toHaveLength(83);
     expect(modScenario.startDate).toBe("1936-01-01");
     expect(modScenario.ticksPerDay).toBe(4);
-    expect(modScenario.manpowerPerDivision).toBe(1000);
     expect(modGrid.regionCount).toBe(regions.length);
     expect(worldProblems(regions, modScenario, modGrid)).toEqual([]);
   });

@@ -6,7 +6,6 @@ import {
 } from "@openfront/engine-api/Schemas";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
 import { simpleHash } from "@openfront/engine-lib/Util";
-import { DivisionOrderExecution } from "../divisions/DivisionOrderExecution";
 import { Execution, Game } from "../game/Game";
 import { AllianceExtensionExecution } from "./alliance/AllianceExtensionExecution";
 import { AllianceRejectExecution } from "./alliance/AllianceRejectExecution";
@@ -147,18 +146,6 @@ export class Executor {
         return new MarkDisconnectedExecution(player, intent.isDisconnected);
       case "toggle_pause":
         return new PauseExecution(player, intent.paused);
-      case "division_order":
-        return new DivisionOrderExecution(player, {
-          kind: "order",
-          divisionIDs: intent.divisionIDs,
-          tile: intent.tile,
-        });
-      case "recruit_division":
-        return new DivisionOrderExecution(player, {
-          kind: "recruit",
-          template: intent.template,
-          tile: intent.tile,
-        });
       case "crowd_control":
         return new CrowdControlExecution(
           this.gameID_,

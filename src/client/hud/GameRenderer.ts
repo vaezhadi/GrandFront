@@ -31,7 +31,6 @@ import { BuildMenu } from "./layers/BuildMenu";
 import { ChatDisplay } from "./layers/ChatDisplay";
 import { ChatModal } from "./layers/ChatModal";
 import { ControlPanel } from "./layers/ControlPanel";
-import { DivisionsOverlay } from "./layers/DivisionsOverlay";
 import { EmojiTable } from "./layers/EmojiTable";
 import { EventsDisplay } from "./layers/EventsDisplay";
 import { GameLeftSidebar } from "./layers/GameLeftSidebar";
@@ -311,16 +310,6 @@ export function createRenderer(
   regionPanel.game = game;
   regionPanel.eventBus = eventBus;
 
-  const divisionsOverlay = document.querySelector(
-    "divisions-overlay",
-  ) as DivisionsOverlay;
-  if (!(divisionsOverlay instanceof DivisionsOverlay)) {
-    console.error("divisions overlay not found");
-  }
-  divisionsOverlay.game = game;
-  divisionsOverlay.eventBus = eventBus;
-  divisionsOverlay.transformHandler = transformHandler;
-
   const immunityTimer = document.querySelector(
     "immunity-timer",
   ) as ImmunityTimer;
@@ -395,7 +384,6 @@ export function createRenderer(
     immunityTimer,
     worldClock,
     regionPanel,
-    divisionsOverlay,
     gameLeftSidebar,
     unitDisplay,
     gameRightSidebar,
@@ -426,7 +414,6 @@ export function createRenderer(
     immunityTimer,
     worldClock,
     regionPanel,
-    divisionsOverlay,
     gameLeftSidebar,
     unitDisplay,
     gameRightSidebar,

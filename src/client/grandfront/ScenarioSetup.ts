@@ -8,7 +8,6 @@
  * tile → country grid, and the pixel engine takes the map from there.
  */
 
-import type { TileRef } from "@openfront/engine-api/game/GameMap";
 import {
   Difficulty,
   GameMapSize,
@@ -29,15 +28,32 @@ import { coversMap, type BaseMod } from "../regions/BaseMod";
 /** More cities than this, and the country's start is not about its cities. */
 const MAX_START_CITIES = 3;
 
-/** Tiles kept per region to stand its divisions on: enough to spread a stack. */
-const TILES_PER_REGION = 32;
+/**
+ * Starting troops, in men, per head of the population the country held in the
+ * mod's 1936 map. The engine clamps the result, so the extremes take care of
+ * themselves: a great power starts with what it can hold, a minor state with
+ * enough to defend itself.
+ */
+const POPULATION_PER_START_TROOP = 500;
 
-/** How many divisions the scenario gives a country. */
-export function armySize(country: ScenarioCountry): number {
-  return country.divisions.reduce(
-    (sum, deployment) => sum + deployment.count,
-    0,
-  );
+/** A capital becomes a second- and third-level city at this population. */
+const CITY_LEVEL_AT = [
+  { population: 100_000_000, level: 3 },
+  { population: 30_000_000, level: 2 },
+] as const;
+
+/** The population of the regions the country holds, from the mod's own data. */
+export function countryPopulation(
+  mod: BaseMod,
+  country: ScenarioCountry,
+): number {
+  let population = 0;
+  for (const id of country.ownedRegionIds) {
+    const number = mod.world.regionNumber(id);
+    if (number === 0) continue;
+    population += mod.regions[number - 1]?.basePopulation ?? 0;
+  }
+  return population;
 }
 
 /** What the picker hands to `join-lobby` to begin a 1936 game. */
@@ -47,20 +63,16 @@ export interface ScenarioLaunch {
 }
 
 /**
- * A country's start: its capital, a city or three, and the army the scenario
- * gives it. The engine's own troops are per-division.
+ * A country's start: its capital, a city or three, and the troops it can raise
+ * from the population it holds.
  */
-function nationStart(
-  mod: BaseMod,
-  country: ScenarioCountry,
-  regionTiles: ReadonlyMap<number, TileRef[]>,
-) {
+function nationStart(mod: BaseMod, country: ScenarioCountry) {
   const capitalRegion = mod.world.regionNumber(country.capitalRegionId);
   const capital = mod.regions[capitalRegion - 1]?.centroid;
   if (capital === undefined) {
     throw new Error(`${country.name} has no capital region`);
   }
-  const divisions = armySize(country);
+  const population = countryPopulation(mod, country);
   // The capital first, then the country's most populous regions: a country
   // with the industry for it starts with a second and third city.
   const others = country.ownedRegionIds
@@ -69,7 +81,8 @@ function nationStart(
     .map((number) => mod.regions[number - 1])
     .sort((a, b) => b.basePopulation - a.basePopulation)
     .slice(0, MAX_START_CITIES - 1);
-  const level = divisions >= 30 ? 3 : divisions >= 15 ? 2 : 1;
+  const level =
+    CITY_LEVEL_AT.find((step) => population >= step.population)?.level ?? 1;
   return {
     code: country.code,
     name: country.name,
@@ -82,48 +95,8 @@ function nationStart(
         level: 1,
       })),
     ],
-    troops: Math.max(1, divisions),
-    // The mod deploys by region; the engine stands divisions on tiles, so each
-    // deployment takes the next tile of its region — a stack of five divisions
-    // covers five tiles of the front it is meant to hold.
-    divisions: country.divisions.map((deployment, index) => {
-      const region = mod.world.regionNumber(deployment.regionId);
-      const tiles = regionTiles.get(region) ?? [];
-      const tile = tiles.length === 0 ? undefined : tiles[index % tiles.length];
-      return {
-        template: deployment.template,
-        count: deployment.count,
-        tile: tile ?? mod.grid.cells.findIndex((cell) => cell === region),
-      };
-    }),
+    troops: Math.round(population / POPULATION_PER_START_TROOP),
   };
-}
-
-/**
- * A few land tiles for each region a country deploys divisions in, in one pass
- * over the grid: enough to spread a country's army along its own ground, and
- * small enough to hand to the engine with the rest of the start.
- */
-function divisionTiles(mod: BaseMod): Map<number, TileRef[]> {
-  const wanted = new Set<number>();
-  for (const country of mod.scenario.countries) {
-    for (const deployment of country.divisions) {
-      wanted.add(mod.world.regionNumber(deployment.regionId));
-    }
-  }
-  const tiles = new Map<number, TileRef[]>();
-  const cells = mod.grid.cells;
-  for (let tile = 0; tile < cells.length; tile++) {
-    const region = cells[tile];
-    if (region === 0 || !wanted.has(region)) continue;
-    const list = tiles.get(region);
-    if (list === undefined) {
-      tiles.set(region, [tile]);
-    } else if (list.length < TILES_PER_REGION) {
-      list.push(tile);
-    }
-  }
-  return tiles;
 }
 
 /**
@@ -180,7 +153,6 @@ export function scenarioLaunch(
     nations: "default",
     disabledUnits: [],
   };
-  const regionTiles = divisionTiles(mod);
   return {
     gameStartInfo: {
       gameID,
@@ -198,13 +170,9 @@ export function scenarioLaunch(
     scenarioStart: {
       playAs,
       nations: mod.scenario.countries.map((country) =>
-        nationStart(mod, country, regionTiles),
+        nationStart(mod, country),
       ),
       tiles: tilesOf(mod),
-      divisionRules: {
-        templates: [...mod.templates],
-        rules: mod.divisions.rules,
-      },
     },
   };
 }

@@ -68,8 +68,6 @@ async function scenarioStart(): Promise<ScenarioStart> {
     nations: ["Redland", "Blueland", "Greenland"].map((name, i) => ({
       code: ["RED", "BLU", "GRN"][i],
       name,
-      // No armies in this fixture: the division system has its own suite.
-      divisions: [],
       capital: {
         x: capitals[i] % width,
         y: Math.floor(capitals[i] / width),
@@ -81,7 +79,9 @@ async function scenarioStart(): Promise<ScenarioStart> {
           level: i === 0 ? 3 : 1,
         },
       ],
-      troops: i === 0 ? 20 : 4,
+      // Men, as the scenario start hands them over: the first country is a
+      // power, the others sit under the engine's floor.
+      troops: i === 0 ? 20_000 : 4_000,
     })),
     tiles: { width, height, owners },
   };
@@ -129,7 +129,7 @@ test("the scenario's tiles are the game's territory at tick 0", async () => {
   }
 });
 
-test("every country starts with its capital, its army and its city", async () => {
+test("every country starts with its capital, its troops and its city", async () => {
   const scenario = await scenarioStart();
   const game = (await start(scenario)).game;
   const players = game.players();
@@ -140,7 +140,7 @@ test("every country starts with its capital, its army and its city", async () =>
     expect(player.hasSpawned()).toBe(true);
     expect(player.spawnTile()).toBe(capital);
     expect(player.isAlive()).toBe(true);
-    // Twenty divisions is 20,000 men; the floor is the engine's own minimum.
+    // The strong one keeps its 20,000; the floor is the engine's own minimum.
     expect(player.troops()).toBe(i === 0 ? 20_000 : 5_000);
     const cities = player
       .units(UnitType.City)

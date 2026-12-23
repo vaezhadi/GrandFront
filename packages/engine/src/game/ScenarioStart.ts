@@ -21,13 +21,10 @@ import {
 } from "@openfront/engine-api/game/GameTypes";
 import type { ScenarioStart } from "@openfront/engine-api/game/ScenarioStart";
 import { PseudoRandom } from "@openfront/engine-lib/PseudoRandom";
-import { DivisionExecution } from "../divisions/DivisionExecution";
 import { structureExecution } from "../execution/ConstructionExecution";
 import { PlayerExecution } from "../execution/PlayerExecution";
 import type { Game, Player } from "./Game";
 
-/** One country's army, as the scenario counts it: men, not divisions. */
-const TROOPS_PER_DIVISION = 1_000;
 /** Nobody starts with less than a country can attack with. */
 const MIN_TROOPS = 5_000;
 const MAX_TROOPS = 200_000;
@@ -140,10 +137,7 @@ export function applyScenarioStart(
       );
     }
     player.setSpawnTile(capital);
-    const troops = Math.max(
-      MIN_TROOPS,
-      Math.min(MAX_TROOPS, country.troops * TROOPS_PER_DIVISION),
-    );
+    const troops = Math.max(MIN_TROOPS, Math.min(MAX_TROOPS, country.troops));
     player.setTroops(troops);
     for (const city of country.cities) {
       const tile = game.ref(city.x, city.y);
@@ -165,23 +159,7 @@ export function applyScenarioStart(
     game.addExecution(new PlayerExecution(player));
   }
 
-  // 3. The armies. Each country's divisions go where the scenario put them,
-  // and the division system takes the land war from here: it is an ordinary
-  // execution, so it starts with the first tick and every tile it takes is a
-  // tile update like any other.
-  if (start.divisionRules !== undefined) {
-    const divisions = new DivisionExecution(start.divisionRules);
-    for (const [i, country] of start.nations.entries()) {
-      divisions.seed(game, players[i], country.divisions);
-    }
-    // Initialized here as well as by the execution queue, so the army is
-    // ticked on the very first tick instead of the second.
-    divisions.init(game, game.ticks());
-    game.addExecution(divisions);
-    game.setDivisions(divisions);
-  }
-
-  // 4. The world starts now: no spawn phase, and the first tick carries the
+  // 3. The world starts now: no spawn phase, and the first tick carries the
   // whole map to a view that has never seen a tile.
   game.endSpawnPhase();
   game.queueViewResync();

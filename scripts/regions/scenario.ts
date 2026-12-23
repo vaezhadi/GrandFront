@@ -2,7 +2,6 @@
 // into the scenario file the game reads, where they own regions.
 import {
   CountryCodeSchema,
-  type Region,
   type Scenario,
   ScenarioCountrySchema,
   ScenarioSchema,
@@ -10,15 +9,11 @@ import {
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { startingDivisions } from "./armies";
 import { readJson, repoRoot, sourceDir } from "./files";
 
 const ScenarioSourceSchema = ScenarioSchema.omit({ countries: true }).extend({
   countries: z.array(
-    ScenarioCountrySchema.omit({
-      ownedRegionIds: true,
-      divisions: true,
-    }).extend({
+    ScenarioCountrySchema.omit({ ownedRegionIds: true }).extend({
       code: CountryCodeSchema,
       territories: z.array(z.string()).min(1),
     }),
@@ -27,12 +22,10 @@ const ScenarioSourceSchema = ScenarioSchema.omit({ countries: true }).extend({
 
 /**
  * @param regionsOf the region ids of each playable territory
- * @param byId the regions themselves, for the armies the countries start with
  */
 export function buildScenario(
   id: string,
   regionsOf: ReadonlyMap<string, readonly string[]>,
-  byId: ReadonlyMap<string, Region>,
 ): Scenario {
   const { countries, ...rest } = ScenarioSourceSchema.parse(
     readJson(join(sourceDir, `${id}.json`)),
@@ -55,8 +48,7 @@ export function buildScenario(
         holder.set(territory, country.code);
         return regions;
       });
-      const full = { ...country, ownedRegionIds, divisions: [] };
-      return { ...full, divisions: startingDivisions(full, byId) };
+      return { ...country, ownedRegionIds };
     }),
   };
   const unclaimed = [...regionsOf.keys()].filter((name) => !holder.has(name));

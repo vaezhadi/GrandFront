@@ -10,7 +10,6 @@
 import type { ScenarioCountry } from "@openfront/engine-api/regions/RegionSchemas";
 import { LitElement, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { armySize } from "./ScenarioSetup";
 
 @customElement("grandfront-picker")
 export class GrandFrontPicker extends LitElement {
@@ -103,7 +102,7 @@ export class GrandFrontPicker extends LitElement {
                       >${this.preview.name}</span
                     >
                     <span class="text-[11px] text-white/55"
-                      >${armySize(this.preview)} divisions</span
+                      >${this.preview.ownedRegionIds.length} states</span
                     >
                   </div>
                   <button
@@ -145,7 +144,7 @@ export class GrandFrontPicker extends LitElement {
         }
         <span
           class="w-14 shrink-0 text-right text-[11px] tabular-nums text-white/50"
-          >${armySize(country)} div</span
+          >${country.ownedRegionIds.length} st</span
         >
       </button>
     `;

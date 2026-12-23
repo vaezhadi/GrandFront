@@ -11,9 +11,6 @@
  */
 
 import {
-  type DivisionTemplate,
-  type DivisionsFile,
-  DivisionsFileSchema,
   type Region,
   RegionsFileSchema,
   type Scenario,
@@ -37,9 +34,6 @@ export interface BaseMod {
   regions: readonly Region[];
   scenario: Scenario;
   grid: RegionGrid;
-  /** The templates and combat rules the scenario's divisions use. */
-  divisions: DivisionsFile;
-  templates: readonly DivisionTemplate[];
   /** Regions, scenario and grid joined up; also holds the mutable owners. */
   world: RegionWorld;
   /** Game time, advanced by the caller as ticks pass. */
@@ -101,18 +95,15 @@ export function resetBaseMod(): void {
 }
 
 async function fetchBaseMod(): Promise<BaseMod> {
-  const [regionsJson, scenarioJson, gridBytes, divisionsJson] =
-    await Promise.all([
-      fetchJson(`mods/${BASE_MOD_ID}/regions.json`),
-      fetchJson(`mods/${BASE_MOD_ID}/scenario_1936.json`),
-      fetchBytes(`mods/${BASE_MOD_ID}/region-grid.bin`),
-      fetchJson(`mods/${BASE_MOD_ID}/divisions.json`),
-    ]);
+  const [regionsJson, scenarioJson, gridBytes] = await Promise.all([
+    fetchJson(`mods/${BASE_MOD_ID}/regions.json`),
+    fetchJson(`mods/${BASE_MOD_ID}/scenario_1936.json`),
+    fetchBytes(`mods/${BASE_MOD_ID}/region-grid.bin`),
+  ]);
 
   const regions = RegionsFileSchema.parse(regionsJson);
   const scenario = ScenarioSchema.parse(scenarioJson);
   const grid = decodeRegionGrid(gridBytes);
-  const divisions = DivisionsFileSchema.parse(divisionsJson);
   const world = new RegionWorld(regions, scenario, grid);
   const clock = new WorldClock(scenario.startDate, scenario.ticksPerDay);
 
@@ -122,8 +113,6 @@ async function fetchBaseMod(): Promise<BaseMod> {
     regions,
     scenario,
     grid,
-    divisions,
-    templates: divisions.templates,
     world,
     clock,
   };

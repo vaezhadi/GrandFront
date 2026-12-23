@@ -328,12 +328,7 @@ export function sanitizeLobbyLabel(raw: string): string {
 }
 
 // A pause drops gameplay intents, but a Crowd Control effect has been paid
-// for by then, so it waits for the resume instead — and so do division
-// orders, because pausing to move an army is what a 1936 pause is for.
+// for by then, so it waits for the resume instead.
 export function keptWhilePaused(intent: Intent): boolean {
-  return (
-    intent.type === "crowd_control" ||
-    intent.type === "division_order" ||
-    intent.type === "recruit_division"
-  );
+  return intent.type === "crowd_control";
 }

@@ -29,7 +29,6 @@ const HASHED_MOD_ASSET_GLOBS = [
   "mods/*/regions.json",
   "mods/*/region-grid.bin",
   "mods/*/scenario_*.json",
-  "mods/*/divisions.json",
 ] as const;
 
 const manifestCache = new Map<string, AssetManifest>();

@@ -1,5 +1,4 @@
 import { AllPlayersStats, ClientID, Winner } from "../Schemas";
-import { BattleView, DivisionView } from "./Divisions";
 import { TileRef } from "./GameMap";
 import {
   EmojiMessage,
@@ -126,12 +125,6 @@ export enum GameUpdateType {
   GamePaused,
   DonateEvent,
   NukeLaunchBlocked,
-  /**
-   * A scenario's divisions and the battles they are fighting, sent whole each
-   * tick: only a scenario game with a division system ever fills it, so a
-   * normal game pays nothing for the type.
-   */
-  Division,
 }
 
 export type GameUpdate =
@@ -158,16 +151,7 @@ export type GameUpdate =
   | SpawnPhaseEndUpdate
   | GamePausedUpdate
   | DonateEventUpdate
-  | NukeLaunchBlockedUpdate
-  | DivisionUpdate;
-
-export interface DivisionUpdate {
-  type: GameUpdateType.Division;
-  /** Every division group on the map. */
-  divisions: DivisionView[];
-  /** Every engagement being fought this tick. */
-  battles: BattleView[];
-}
+  | NukeLaunchBlockedUpdate;
 
 export interface BonusEventUpdate {
   type: GameUpdateType.BonusEvent;

@@ -5,7 +5,6 @@
   "map": "giantworldmap",
   "startDate": "1936-01-01",
   "ticksPerDay": 4,
-  "manpowerPerDivision": 1000,
   "countries": [
     {
       "code": "GER",

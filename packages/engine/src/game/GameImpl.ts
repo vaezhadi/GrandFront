@@ -63,7 +63,6 @@ import {
 import { simpleHash } from "@openfront/engine-lib/Util";
 import { z } from "zod";
 import { EngineConfig } from "../configuration/EngineConfig";
-import { DivisionExecution } from "../divisions/DivisionExecution";
 import {
   SharedWaterCache,
   SharedWaterCacheSnapshot,
@@ -90,7 +89,6 @@ import { AllianceRequestImpl } from "./AllianceRequestImpl";
 import {
   Alliance,
   AllianceRequest,
-  DivisionSystem,
   EngineUnitInfo,
   Execution,
   Game,
@@ -176,8 +174,6 @@ export class GameImpl implements Game {
   private _nationMirvTargets = new Map<PlayerID, Tick>();
 
   private _isPaused: boolean = false;
-  /** A scenario's land war, or null in a game that has no divisions. */
-  private _divisions: DivisionSystem | null = null;
   private _winner: Player | Team | null = null;
   private _waterManager: WaterManager;
   private _sharedWaterCache: SharedWaterCache;
@@ -580,14 +576,6 @@ export class GameImpl implements Game {
 
   isPaused(): boolean {
     return this._isPaused;
-  }
-
-  divisions(): DivisionSystem | null {
-    return this._divisions;
-  }
-
-  setDivisions(divisions: DivisionSystem | null): void {
-    this._divisions = divisions;
   }
 
   setPaused(paused: boolean): void {
@@ -1879,12 +1867,6 @@ export class GameImpl implements Game {
     this.startTick = s.startTick;
     this.execs = s.execs.map((i) => r.exec(i));
     this.unInitExecs = s.unInitExecs.map((i) => r.exec(i));
-    // A scenario's armies live in the division execution, which the snapshot
-    // carries like any other; a plain game has none of it and keeps playing.
-    const divisions = this.execs.find(
-      (exec) => exec instanceof DivisionExecution,
-    );
-    this._divisions = divisions instanceof DivisionExecution ? divisions : null;
     this.allianceRequests = s.allianceRequests.map((i) =>
       r.allianceRequest<AllianceRequestImpl>(i),
     );

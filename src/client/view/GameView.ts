@@ -1,7 +1,3 @@
-import type {
-  BattleView,
-  DivisionView,
-} from "@openfront/engine-api/game/Divisions";
 import { GameMap, TileRef } from "@openfront/engine-api/game/GameMap";
 import {
   Cell,
@@ -74,10 +70,6 @@ function readCosmeticVisibility(): CosmeticVisibility {
 
 export class GameView implements GameLike {
   private lastUpdate: GameUpdateViewData | null;
-  // A scenario game sends its whole army every tick; a normal game never
-  // fills these, so they stay empty and the overlay draws nothing.
-  private _divisions: DivisionView[] = [];
-  private _battles: BattleView[] = [];
   private startTick: Tick | null = null;
   private smallIDToID = new Map<number, PlayerID>();
   private _players = new Map<PlayerID, PlayerView>();
@@ -241,16 +233,6 @@ export class GameView implements GameLike {
     return this._map.isOnEdgeOfMap(ref);
   }
 
-  /** The scenario's divisions, as the engine last sent them. */
-  public divisions(): readonly DivisionView[] {
-    return this._divisions;
-  }
-
-  /** The battles being fought this tick: one bubble each. */
-  public battles(): readonly BattleView[] {
-    return this._battles;
-  }
-
   public updatesSinceLastTick(): GameUpdates | null {
     return this.lastUpdate?.updates ?? null;
   }
@@ -307,12 +289,6 @@ export class GameView implements GameLike {
 
     if (gu.updates === null) {
       throw new Error("lastUpdate.updates not initialized");
-    }
-
-    const divisionUpdate = gu.updates[GameUpdateType.Division][0];
-    if (divisionUpdate !== undefined) {
-      this._divisions = divisionUpdate.divisions;
-      this._battles = divisionUpdate.battles;
     }
 
     const spawnPhaseEndUpdate = gu.updates[GameUpdateType.SpawnPhaseEnd][0] as

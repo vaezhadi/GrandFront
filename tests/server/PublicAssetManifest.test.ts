@@ -492,7 +492,6 @@ describe("PublicAssetManifest", () => {
       Buffer.from("GFRG"),
     );
     await fs.writeFile(path.join(modBase, "scenario_1936.json"), "{}\n");
-    await fs.writeFile(path.join(modBase, "divisions.json"), "{}\n");
     await fs.writeFile(path.join(modBase, "source", "regions.json"), "[]\n");
 
     const assetManifest = buildPublicAssetManifest([resourcesDir], {
@@ -507,9 +506,6 @@ describe("PublicAssetManifest", () => {
     );
     expect(assetManifest["mods/base/scenario_1936.json"]).toMatch(
       /^\/_assets\/mods\/base\/scenario_1936\.[0-9a-f]+\.json$/,
-    );
-    expect(assetManifest["mods/base/divisions.json"]).toMatch(
-      /^\/_assets\/mods\/base\/divisions\.[0-9a-f]+\.json$/,
     );
     // Generator inputs stay off the CDN.
     expect(assetManifest["mods/base/source/regions.json"]).toBeUndefined();

@@ -129,16 +129,6 @@ export function worldProblems(
         `country ${country.code}: doesn't own its capital ${country.capitalRegionId}`,
       );
     }
-    for (const deployment of country.divisions) {
-      const where = `country ${country.code}: deploys ${deployment.template}s`;
-      if (!byId.has(deployment.regionId)) {
-        problems.push(`${where} into unknown region ${deployment.regionId}`);
-      } else if (!country.ownedRegionIds.includes(deployment.regionId)) {
-        problems.push(
-          `${where} outside its own regions, in ${deployment.regionId}`,
-        );
-      }
-    }
     if (
       country.overlord !== undefined &&
       (!codes.has(country.overlord) || country.overlord === country.code)

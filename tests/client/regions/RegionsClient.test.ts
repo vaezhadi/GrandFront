@@ -48,7 +48,6 @@ describe("base mod loader", () => {
     expect(mod.name).toBe("1936");
     expect(mod.regions.length).toBeGreaterThan(400);
     expect(mod.grid.regionCount).toBe(mod.regions.length);
-    expect(mod.templates.map((template) => template.id)).toContain("infantry");
     expect(mod.world.region(1)?.id).toBe(mod.regions[0].id);
     // Every region has a scenario owner, so no region is unclaimed.
     for (let n = 1; n <= mod.regions.length; n++) {
@@ -62,8 +61,8 @@ describe("base mod loader", () => {
     const first = await loadBaseMod();
     const second = await loadBaseMod();
     expect(second).toBe(first);
-    // regions.json, region-grid.bin, the scenario and divisions.json.
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    // regions.json, region-grid.bin and the scenario.
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it("only covers a map of the same size", async () => {

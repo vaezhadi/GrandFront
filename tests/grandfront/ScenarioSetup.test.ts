@@ -8,7 +8,6 @@
 
 import { GameMapType, GameType } from "@openfront/engine-api/game/GameTypes";
 import {
-  DivisionsFileSchema,
   RegionsFileSchema,
   ScenarioSchema,
   type Scenario,
@@ -19,7 +18,7 @@ import { WorldClock } from "@openfront/engine-lib/regions/WorldClock";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  armySize,
+  countryPopulation,
   scenarioLaunch,
 } from "../../src/client/grandfront/ScenarioSetup";
 import type { BaseMod } from "../../src/client/regions/BaseMod";
@@ -35,17 +34,12 @@ function baseMod(): BaseMod {
     JSON.parse(read("scenario_1936.json").toString()),
   );
   const grid = decodeRegionGrid(new Uint8Array(read("region-grid.bin")));
-  const divisions = DivisionsFileSchema.parse(
-    JSON.parse(read("divisions.json").toString()),
-  );
   return {
     id: "base",
     name: scenario.name,
     regions,
     scenario,
     grid,
-    divisions,
-    templates: divisions.templates,
     world: new RegionWorld(regions, scenario, grid),
     clock: new WorldClock(scenario.startDate, scenario.ticksPerDay),
   };
@@ -161,15 +155,21 @@ describe("the 1936 country picker's game start", () => {
     expect(land).toBeLessThan(expected * 1.2);
   });
 
-  it("turns the scenario's divisions into troops and city levels", () => {
+  it("turns a country's population into troops and city levels", () => {
     const { scenarioStart } = scenarioLaunch(mod, "GER", {
       username: "Tester",
       cosmetics: {},
     });
     for (const [i, country] of mod.scenario.countries.entries()) {
-      expect(scenarioStart.nations[i].troops).toBe(armySize(country));
+      const start = scenarioStart.nations[i];
+      const population = countryPopulation(mod, country);
+      // Troops scale with the people the country held in 1936...
+      expect(start.troops).toBe(Math.round(population / 500));
+      // ...and a great power's capital is a bigger city than a minor's.
+      expect(start.cities[0].level).toBe(
+        population >= 100_000_000 ? 3 : population >= 30_000_000 ? 2 : 1,
+      );
     }
-    // The major powers are the ones with cities above level one.
     const major = scenarioStart.nations.find((n) => n.code === "SOV");
     expect(major?.cities[0].level).toBe(3);
   });

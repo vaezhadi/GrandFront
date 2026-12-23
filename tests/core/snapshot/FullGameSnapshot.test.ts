@@ -197,17 +197,9 @@ describe.each(VARIANTS)("full game snapshots: %s", (_, overrides) => {
       // Runs during the spawn phase and finishes inside init, so it is never
       // alive at a tick boundary. BasicExecutions.test.ts covers it directly.
       // CrowdControl needs a crowdControl game; CrowdControlExecution.test.ts.
-      // Division and DivisionOrder exist only in a scenario game, and this is
-      // a free-for-all; DivisionExecution.test.ts round-trips their snapshot.
-      const notInAFreeForAll = new Set([
-        "Pause",
-        "CrowdControl",
-        "Division",
-        "DivisionOrder",
-      ]);
+      const neverStored = new Set(["Pause", "CrowdControl"]);
       const missing = EXECUTION_SNAPSHOT_TYPES.map((t) => t.name).filter(
-        (name) =>
-          !reference.execTypes.has(name) && !notInAFreeForAll.has(name),
+        (name) => !reference.execTypes.has(name) && !neverStored.has(name),
       );
       expect(missing).toEqual([]);
     },
