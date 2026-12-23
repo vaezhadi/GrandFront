@@ -1,7 +1,7 @@
 /**
- * PreviewMap — the cosmetic preview plays out on the real Australia map
- * (medium / 4x resolution), owned entirely by one preview player, with a few
- * fixed scene locations picked on its terrain.
+ * PreviewMap — the cosmetic preview plays out on Australia, cut out of the
+ * world map, owned entirely by one preview player, with a few fixed scene
+ * locations picked on its terrain.
  *
  * Terrain bytes use the engine's layout: bit 7 land, bit 6 shoreline, bit 5
  * ocean, bits 0-4 magnitude — the same bytes TerrainPass and RailroadPass
@@ -10,9 +10,28 @@
 
 import { computeRailTiles } from "../frame/RailroadCache";
 
-/** Dimensions of resources/maps/australia/map4x.bin (checked at load). */
 export const PREVIEW_MAP_W = 1000;
 export const PREVIEW_MAP_H = 750;
+
+/** Where the preview map lies in resources/maps/giantworldmap/map.bin. */
+const WORLD_MAP_ORIGIN = { x: 2945, y: 907 };
+
+/** Cuts the preview map's terrain out of the world map's. */
+export function cropPreviewTerrain(
+  worldTerrain: Uint8Array,
+  worldWidth: number,
+): Uint8Array {
+  const { x, y } = WORLD_MAP_ORIGIN;
+  const terrain = new Uint8Array(PREVIEW_MAP_W * PREVIEW_MAP_H);
+  for (let row = 0; row < PREVIEW_MAP_H; row++) {
+    const start = (y + row) * worldWidth + x;
+    terrain.set(
+      worldTerrain.subarray(start, start + PREVIEW_MAP_W),
+      row * PREVIEW_MAP_W,
+    );
+  }
+  return terrain;
+}
 
 /** Scene anchors on the map (tile coords). */
 export const PREVIEW_SCENE = {

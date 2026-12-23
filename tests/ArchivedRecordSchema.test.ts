@@ -1,3 +1,4 @@
+import { GameMapType } from "@openfront/engine-api/game/Maps.gen";
 import {
   AnalyticsRecordSchema,
   ArchivedAnalyticsRecordSchema,
@@ -77,7 +78,11 @@ describe("ArchivedAnalyticsRecordSchema", () => {
       ...base,
       info: {
         ...base.info,
-        config: { ...base.info.config, nations: "disabled" },
+        config: {
+          ...base.info.config,
+          gameMap: GameMapType.GiantWorldMap,
+          nations: "disabled",
+        },
         players: [
           {
             ...base.info.players[0],
@@ -117,7 +122,11 @@ describe("ArchivedAnalyticsRecordSchema", () => {
       gitCommit: base.gitCommit,
       info: {
         ...base.info,
-        config: { ...base.info.config, nations: "disabled" },
+        config: {
+          ...base.info.config,
+          gameMap: GameMapType.GiantWorldMap,
+          nations: "disabled",
+        },
         players: [
           {
             ...base.info.players[0],

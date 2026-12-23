@@ -1,0 +1,123 @@
+/**
+ * WorldClockBar — the scenario's date and time, in the top-right HUD column
+ * (above the menu buttons, clear of the player card in the centre).
+ *
+ * The game's tick count is mapped one-to-one onto the mod's world clock, so a
+ * scenario that starts in 1936 shows 1936: advancing the clock is the
+ * scenario's job (`scenario.ticksPerDay`), not this component's.
+ *
+ * It is also where the clock's speed shows, because the simulation's speed is
+ * a keyboard control with no other readout in a singleplayer game.
+ */
+
+import {
+  formatWorldDate,
+  formatWorldHour,
+} from "@openfront/engine-lib/regions/WorldClock";
+import { EventBus } from "@openfront/shared/EventBus";
+import { LitElement, html } from "lit";
+import { customElement, state } from "lit/decorators.js";
+import { Controller } from "../../Controller";
+import { ReplaySpeedChangeEvent } from "../../InputHandler";
+import { type BaseMod, onBaseModLoaded } from "../../regions/BaseMod";
+import { ReplaySpeedMultiplier } from "../../utilities/ReplaySpeedMultiplier";
+import { GameView } from "../../view";
+
+/** The four steps `,` and `.` walk through, as the clock shows them. */
+const SPEED_LABELS: Record<ReplaySpeedMultiplier, string> = {
+  [ReplaySpeedMultiplier.slow]: "½×",
+  [ReplaySpeedMultiplier.normal]: "1×",
+  [ReplaySpeedMultiplier.fast]: "2×",
+  [ReplaySpeedMultiplier.fastest]: "MAX",
+};
+
+@customElement("world-clock")
+export class WorldClockBar extends LitElement implements Controller {
+  public game: GameView;
+  public eventBus: EventBus;
+
+  private mod: BaseMod | null = null;
+  private stopWaiting: (() => void) | null = null;
+
+  @state() private date = "";
+  @state() private hour = "";
+  @state() private scenarioName = "";
+  @state() private speed = SPEED_LABELS[ReplaySpeedMultiplier.normal];
+  @state() private paused = false;
+
+  createRenderRoot() {
+    return this;
+  }
+
+  init(): () => void {
+    if (this.eventBus !== undefined) {
+      this.eventBus.on(ReplaySpeedChangeEvent, (event) => {
+        this.speed = SPEED_LABELS[event.replaySpeedMultiplier] ?? this.speed;
+      });
+    }
+    this.stopWaiting = onBaseModLoaded((mod) => {
+      this.mod = mod;
+      this.scenarioName = mod.name;
+      this.sync();
+    });
+    return () => {
+      this.stopWaiting?.();
+      this.stopWaiting = null;
+      this.mod = null;
+      this.date = "";
+      this.hour = "";
+      this.scenarioName = "";
+    };
+  }
+
+  // Four updates a second is enough for a clock whose smallest step is an
+  // hour, and it keeps the HUD's 10 Hz tick loop cheap.
+  getTickIntervalMs(): number {
+    return 250;
+  }
+
+  tick(): void {
+    this.sync();
+  }
+
+  private sync(): void {
+    const clock = this.mod?.clock;
+    if (clock === undefined) return;
+    const ticks = this.game?.ticks();
+    if (ticks === undefined) return;
+    // The clock only moves forward; a fresh game resets tick to 0, and the
+    // smallest tick wins so the clock never runs backwards.
+    if (ticks > clock.tick) clock.advance(ticks - clock.tick);
+    const time = clock.time();
+    this.date = formatWorldDate(time);
+    this.hour = formatWorldHour(time);
+    this.paused = this.game?.isPaused() ?? false;
+  }
+
+  render() {
+    if (this.mod === null || this.date === "") return html``;
+    return html`
+      <div class="flex justify-end">
+        <div
+          class="hud-panel pointer-events-none flex items-baseline gap-2 rounded-lg px-2.5 py-1 text-white"
+        >
+          <span class="text-[11px] uppercase tracking-[0.16em] text-white/55"
+            >${this.scenarioName}</span
+          >
+          <span class="text-sm font-semibold tabular-nums">${this.date}</span>
+          <span class="text-sm font-medium tabular-nums text-white/80"
+            >${this.hour}</span
+          >
+          <span
+            class="rounded px-1 text-[11px] font-semibold tabular-nums ${
+              this.paused
+                ? "bg-amber-400/20 text-amber-200"
+                : "bg-white/10 text-white/70"
+            }"
+            >${this.paused ? "PAUSED" : this.speed}</span
+          >
+        </div>
+      </div>
+    `;
+  }
+}

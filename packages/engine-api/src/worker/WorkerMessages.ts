@@ -13,6 +13,7 @@ import {
 } from "../game/GameTypes";
 import { ErrorUpdate, GameUpdateViewData } from "../game/GameUpdates";
 import { MapFiles } from "../game/MapFiles";
+import { ScenarioStart } from "../game/ScenarioStart";
 import { SnapshotHeader } from "../game/SnapshotHeader";
 import { ClientID, GameStartInfo, Turn } from "../Schemas";
 
@@ -69,6 +70,12 @@ export interface InitMessage extends BaseWorkerMessage {
   map: MapFiles;
   /** Resume from this game snapshot instead of starting a new game. */
   snapshot?: Uint8Array;
+  /**
+   * A scenario's starting position: its countries and the tiles they own at
+   * tick 0. A game is started from it, not resumed, so it is never set
+   * together with a snapshot.
+   */
+  scenario?: ScenarioStart;
   /**
    * The scenario editor's engine: takes editor_command messages, which any
    * other worker rejects, and starts with no executions, since it never

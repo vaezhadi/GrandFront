@@ -80,7 +80,7 @@ function publicLobby(gameID: string): PublicGameInfo {
     numClients: 3,
     publicGameType: "ffa",
     gameConfig: {
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMode: GameMode.FFA,
       maxPlayers: 8,
     } as unknown as GameConfig,
@@ -315,22 +315,17 @@ describe("the multiplayer entry points while the backend is unreachable", () => 
     expect(hostOpen).toHaveBeenCalled();
   });
 
-  it("leaves single-player alone", async () => {
+  it("leaves the play card alone", async () => {
     selector = await mountSelector();
-    const soloOpen = vi.fn();
-    (
-      document.querySelector("single-player-modal") as unknown as {
-        open: () => void;
-      }
-    ).open = soloOpen;
+    window.location.hash = "";
     await announce(false, true);
 
     clickEveryButton();
 
-    // Bot games run entirely in-client: an unreachable backend is no reason
-    // to refuse one, and refusing would break the desktop build's core
+    // The 1936 game runs entirely in-client: an unreachable backend is no
+    // reason to refuse it, and refusing would break the desktop build's core
     // offline promise.
-    expect(soloOpen).toHaveBeenCalled();
+    expect(window.location.hash).toBe("#grandfront");
   });
 
   it("gates a selector that mounted after the outage was already confirmed", async () => {

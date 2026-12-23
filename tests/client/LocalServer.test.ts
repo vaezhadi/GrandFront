@@ -35,7 +35,7 @@ function makeGameStartInfo(): GameStartInfo {
     gameID: "gameID12",
     lobbyCreatedAt: 1000,
     config: {
-      gameMap: "Africa",
+      gameMap: "Giant World Map",
       difficulty: "Medium",
       donateGold: false,
       donateTroops: false,

@@ -57,7 +57,7 @@ const mockFfaLobby: PublicGameInfo = {
   startsAt: Date.now() + 60000,
   publicGameType: "ffa",
   gameConfig: {
-    gameMap: GameMapType.World,
+    gameMap: GameMapType.GiantWorldMap,
     gameMode: GameMode.FFA,
     gameType: GameType.Public,
     maxPlayers: 50,
@@ -331,7 +331,6 @@ describe("GameModeSelector Click-Lock & In-Lobby State", () => {
   });
 
   it.each([
-    ["single-player-modal", en.main.solo],
     ["host-lobby-modal", en.main.create],
     ["join-lobby-modal", en.main.join],
   ] as const)(

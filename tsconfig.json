@@ -18,6 +18,8 @@
     "scripts/replay",
     "scripts/split-packages",
     "scripts/gen-maps",
+    "scripts/regions",
+    "scripts/generate-regions.ts",
     "vite.config.ts",
     "vite.cosmetic-preview.config.ts",
     "scripts/buildCosmeticPreview.ts",

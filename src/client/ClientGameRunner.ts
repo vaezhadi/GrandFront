@@ -13,6 +13,7 @@ import {
   GameUpdateViewData,
   HashUpdate,
 } from "@openfront/engine-api/game/GameUpdates";
+import { ScenarioStart } from "@openfront/engine-api/game/ScenarioStart";
 import { ClientID, GameID } from "@openfront/engine-api/Schemas";
 import { Config } from "@openfront/engine-lib/configuration/Config";
 import { TerrainMapData } from "@openfront/engine-lib/game/TerrainMapLoader";
@@ -43,6 +44,7 @@ import { crowdControl } from "./crowdcontrol/CrowdControlService";
 import { isDesktopShell } from "./DesktopShell";
 import { GameHealth } from "./GameHealth";
 import { GameMetrics } from "./GameMetrics";
+import { setScenarioGame } from "./grandfront/ScenarioMode";
 import { GraphicsMonitor } from "./GraphicsMonitor";
 import { migrateLegacyGraphicsSettings } from "./GraphicsPresets";
 import { createRenderer, GameRenderer } from "./hud/GameRenderer";
@@ -149,6 +151,9 @@ export interface LobbyConfig {
   gameRecord?: GameRecord;
   // Set when resuming a saved singleplayer game: the snapshot to restore.
   snapshot?: Uint8Array;
+  // Set by a scenario start (the 1936 map): the positions the engine starts
+  // the game from. Unlike a snapshot, the game is created, not resumed.
+  scenarioStart?: ScenarioStart;
   // Watch without playing.
   spectator?: boolean;
   // Host only: the play token the lobby was created under, used for the
@@ -485,6 +490,7 @@ export function joinLobby(
             terrainMapFileLoader,
             () => lobbyStopped,
             snapshot,
+            lobbyConfig.scenarioStart,
           ),
         )
         .then((r) => {
@@ -989,10 +995,15 @@ async function createClientGame(
   isStopped?: () => boolean,
   // A scenario lobby's snapshot: restored like a save, but not one.
   scenarioSnapshot?: Uint8Array,
+  // A scenario's starting position: the game is created from it.
+  scenarioStart?: ScenarioStart,
 ): Promise<ClientGameRunner | undefined> {
   if (lobbyConfig.gameStartInfo === undefined) {
     throw new Error("missing gameStartInfo");
   }
+  // Every client game passes through here, so this is where the input layer
+  // learns a 1936 scenario's Space pauses instead of holding the view.
+  setScenarioGame(scenarioStart !== undefined);
   const config = new Config(
     lobbyConfig.gameStartInfo.config,
     lobbyConfig.gameRecord !== undefined,
@@ -1017,6 +1028,8 @@ async function createClientGame(
     lobbyConfig.gameStartInfo,
     clientID,
     lobbyConfig.snapshot ?? scenarioSnapshot,
+    undefined,
+    scenarioStart,
   );
   try {
     await worker.initialize();

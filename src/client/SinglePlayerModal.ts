@@ -141,17 +141,8 @@ type StartPreparation = {
   cosmetics: PlayerCosmetics;
 };
 
-const TUTORIAL_DISABLED_UNITS: UnitType[] = [
-  UnitType.City,
-  UnitType.DefensePost,
-  UnitType.Factory,
-  UnitType.SAMLauncher,
-  UnitType.HydrogenBomb,
-  UnitType.MIRV,
-];
-
 const DEFAULT_OPTIONS = {
-  selectedMap: GameMapType.World,
+  selectedMap: GameMapType.GiantWorldMap,
   selectedDifficulty: Difficulty.Easy,
   bots: 400,
   infiniteGold: false,
@@ -815,62 +806,8 @@ export class SinglePlayerModal extends BaseModal {
   }
 
   /**
-   * Starts the onboarding tutorial (docs/OnboardingTutorial.md) without
-   * opening the modal: the Tutorial map, with OnboardingOverlay guiding the
-   * player through spawning, attacking and boats.
-   */
-  public async startTutorial(): Promise<void> {
-    // The modal never opens on this path, so onOpen's prewarm never runs.
-    void prewarmCosmetics();
-    if (this.starting) return;
-    await this.launch(async ({ resolvedName, cosmetics }, usernameInput) => {
-      const gameID = generateSingleplayerGameID();
-      return {
-        gameID,
-        gameStartInfo: {
-          gameID,
-          players: [
-            {
-              clientID: generateID(),
-              username: resolvedName.name,
-              clanTag: this.resolveClanTag(usernameInput, GameMode.FFA),
-              cosmetics,
-            },
-          ],
-          config: {
-            gameMap: GameMapType.Tutorial,
-            gameMapSize: GameMapSize.Normal,
-            gameType: GameType.Singleplayer,
-            gameMode: GameMode.FFA,
-            difficulty: Difficulty.Easy,
-            // Just the map's two positioned nations.
-            bots: 0,
-            nations: "default",
-            infiniteGold: false,
-            donateGold: false,
-            donateTroops: false,
-            infiniteTroops: false,
-            instantBuild: false,
-            randomSpawn: false,
-            disableAlliances: true,
-            // The only things built are the nation's silo, port and warship,
-            // and the atom bomb the player fires from the silo once captured;
-            // the gold is that one bomb's.
-            disabledUnits: TUTORIAL_DISABLED_UNITS,
-            startingGold: 750_000,
-            tutorial: true,
-          },
-          lobbyCreatedAt: Date.now(),
-        },
-        source: "singleplayer",
-      };
-    });
-  }
-
-  /**
    * Starts a solo game on the default settings without opening the modal,
-   * with the in-game guide switched back on (where the onboarding
-   * tutorial's "Play a solo game" leads).
+   * with the in-game guide switched back on.
    */
   public async startSoloWithGuide(): Promise<void> {
     // The modal never opens on this path, so onOpen's prewarm never runs.
@@ -1519,7 +1456,7 @@ export class SinglePlayerModal extends BaseModal {
     await this.launch(async ({ resolvedName, cosmetics }, usernameInput) => {
       console.log(
         custom === null
-          ? `Starting single player game with map: ${GameMapType[this.selectedMap as keyof typeof GameMapType]}${this.useRandomMap ? " (Randomly selected)" : ""}`
+          ? `Starting single player game with map: ${this.selectedMap}${this.useRandomMap ? " (Randomly selected)" : ""}`
           : `Starting single player game on custom map ${custom.customMap.id} v${custom.customMap.version}`,
       );
       const clientID = generateID();

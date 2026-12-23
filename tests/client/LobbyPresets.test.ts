@@ -61,7 +61,7 @@ import { SinglePlayerModal } from "../../src/client/SinglePlayerModal";
 
 describe("LobbyPresets logic and schema", () => {
   const sampleConfig: LobbyPresetConfig = {
-    gameMap: GameMapType.World,
+    gameMap: GameMapType.GiantWorldMap,
     useRandomMap: false,
     compactMap: true,
     difficulty: Difficulty.Medium,
@@ -116,7 +116,7 @@ describe("LobbyPresets logic and schema", () => {
     expect(parsed).toHaveLength(1);
     expect(parsed[0].name).toBe("My Favorite FFA");
     expect(parsed[0].createdAt).toBe(123456789);
-    expect(parsed[0].config.gameMap).toBe(GameMapType.World);
+    expect(parsed[0].config.gameMap).toBe(GameMapType.GiantWorldMap);
     expect(parsed[0].config.difficulty).toBe(Difficulty.Medium);
     expect(parsed[0].config.disabledUnits).toEqual([
       UnitType.AtomBomb,
@@ -138,7 +138,7 @@ describe("LobbyPresets logic and schema", () => {
         name: "Valid",
         createdAt: 100,
         config: {
-          gameMap: GameMapType.World,
+          gameMap: GameMapType.GiantWorldMap,
           difficulty: Difficulty.Easy,
           gameMode: GameMode.FFA,
           teamCount: 2,
@@ -149,7 +149,7 @@ describe("LobbyPresets logic and schema", () => {
         name: "Invalid missing difficulty",
         createdAt: 101,
         config: {
-          gameMap: GameMapType.World,
+          gameMap: GameMapType.GiantWorldMap,
           gameMode: GameMode.FFA,
           teamCount: 2,
           bots: 5,
@@ -616,7 +616,7 @@ describe("<lobby-preset-controls> component", () => {
       name: "Default Pro",
       createdAt: 1000,
       config: {
-        gameMap: GameMapType.World,
+        gameMap: GameMapType.GiantWorldMap,
         difficulty: Difficulty.Hard,
         gameMode: GameMode.FFA,
         teamCount: 2,
@@ -627,7 +627,7 @@ describe("<lobby-preset-controls> component", () => {
       name: "Casual Team",
       createdAt: 2000,
       config: {
-        gameMap: GameMapType.Europe,
+        gameMap: GameMapType.GiantWorldMap,
         difficulty: Difficulty.Easy,
         gameMode: GameMode.Team,
         teamCount: 4,
@@ -972,7 +972,7 @@ describe("HostLobbyModal preset integration", () => {
   });
 
   it("exports valid preset config and imports it accurately", async () => {
-    modal.selectedMap = GameMapType.Europe;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.gameMode = GameMode.Team;
     modal.selectedDifficulty = Difficulty.Hard;
     modal.teamCount = 4;
@@ -993,7 +993,7 @@ describe("HostLobbyModal preset integration", () => {
     targetModal.putGameConfig = vi.fn();
     await targetModal.importPresetConfig(exported);
 
-    expect(targetModal.selectedMap).toBe(GameMapType.Europe);
+    expect(targetModal.selectedMap).toBe(GameMapType.GiantWorldMap);
     expect(targetModal.gameMode).toBe(GameMode.Team);
     expect(targetModal.selectedDifficulty).toBe(Difficulty.Hard);
     expect(targetModal.teamCount).toBe(4);
@@ -1038,7 +1038,7 @@ describe("HostLobbyModal preset integration", () => {
   });
 
   it("handles preset save, load, and delete events", async () => {
-    modal.selectedMap = GameMapType.World;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.bots = 40;
 
     modal.handlePresetSave(
@@ -1050,13 +1050,13 @@ describe("HostLobbyModal preset integration", () => {
     expect(modal.selectedPresetName).toBe("World 40 Bots");
 
     // Change map and reload preset
-    modal.selectedMap = GameMapType.Europe;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.bots = 5;
     await modal.handlePresetLoad(
       new CustomEvent("preset-load", { detail: "World 40 Bots" }),
     );
 
-    expect(modal.selectedMap).toBe(GameMapType.World);
+    expect(modal.selectedMap).toBe(GameMapType.GiantWorldMap);
     expect(modal.bots).toBe(40);
 
     // Delete preset
@@ -1069,7 +1069,7 @@ describe("HostLobbyModal preset integration", () => {
 
   it("does not load preset when lobby is publicly listed", async () => {
     modal.publiclyListed = true;
-    modal.selectedMap = GameMapType.Europe;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.bots = 5;
 
     modal.lobbyPresets = [
@@ -1078,7 +1078,7 @@ describe("HostLobbyModal preset integration", () => {
         config: {
           ...modal.exportPresetConfig(),
           bots: 40,
-          gameMap: GameMapType.World,
+          gameMap: GameMapType.GiantWorldMap,
         },
       },
     ];
@@ -1087,7 +1087,7 @@ describe("HostLobbyModal preset integration", () => {
       new CustomEvent("preset-load", { detail: "World 40 Bots" }),
     );
 
-    expect(modal.selectedMap).toBe(GameMapType.Europe);
+    expect(modal.selectedMap).toBe(GameMapType.GiantWorldMap);
     expect(modal.bots).toBe(5);
   });
 
@@ -1183,7 +1183,7 @@ describe("SinglePlayerModal preset integration", () => {
   });
 
   it("exports valid preset config and imports it accurately", async () => {
-    modal.selectedMap = GameMapType.World;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.gameMode = GameMode.FFA;
     modal.selectedDifficulty = Difficulty.Medium;
     modal.bots = 15;
@@ -1199,7 +1199,7 @@ describe("SinglePlayerModal preset integration", () => {
     const targetModal: any = new SinglePlayerModal();
     await targetModal.importPresetConfig(exported);
 
-    expect(targetModal.selectedMap).toBe(GameMapType.World);
+    expect(targetModal.selectedMap).toBe(GameMapType.GiantWorldMap);
     expect(targetModal.gameMode).toBe(GameMode.FFA);
     expect(targetModal.selectedDifficulty).toBe(Difficulty.Medium);
     expect(targetModal.bots).toBe(15);
@@ -1237,7 +1237,7 @@ describe("SinglePlayerModal preset integration", () => {
   });
 
   it("handles preset save, load, and delete events", async () => {
-    modal.selectedMap = GameMapType.World;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.bots = 12;
 
     modal.handlePresetSave(
@@ -1248,13 +1248,13 @@ describe("SinglePlayerModal preset integration", () => {
     expect(modal.lobbyPresets[0].name).toBe("SP FFA 12");
     expect(modal.selectedPresetName).toBe("SP FFA 12");
 
-    modal.selectedMap = GameMapType.Europe;
+    modal.selectedMap = GameMapType.GiantWorldMap;
     modal.bots = 2;
     await modal.handlePresetLoad(
       new CustomEvent("preset-load", { detail: "SP FFA 12" }),
     );
 
-    expect(modal.selectedMap).toBe(GameMapType.World);
+    expect(modal.selectedMap).toBe(GameMapType.GiantWorldMap);
     expect(modal.bots).toBe(12);
 
     modal.handlePresetDelete(

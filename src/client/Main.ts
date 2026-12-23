@@ -1,5 +1,6 @@
 // First: before any component module fetches the catalog.
 import "./ExpectExperiments";
+import type { ScenarioStart } from "@openfront/engine-api/game/ScenarioStart";
 import { GAME_ID_REGEX } from "@openfront/engine-api/Schemas";
 import {
   clientAuth,
@@ -131,7 +132,6 @@ import { capturePagePin } from "./PagePin";
 import { setPurchaseAccountRefresh, watchPlayPurchases } from "./Payments";
 import { fallbackPlayerName, LAPSE_NOTICE_KEY } from "./PlayerName";
 import { updatePortalNavButton } from "./PortalAccountButton";
-import { shouldStartPortalTutorial } from "./PortalTutorial";
 import {
   GroupTokenTracker,
   presenceLobbyId,
@@ -197,6 +197,7 @@ import {
 // Before the first userMeResponse, for the modals that load after it.
 import { loadExperiments } from "./Experiments";
 import { startFeedbackPlacement } from "./FeedbackPlacement";
+import { parseGrandFrontHash } from "./grandfront/GrandFrontRoute";
 import { classicReplayHref } from "./replay/ReplayEntry";
 import {
   parseReplayViewerFollow,
@@ -339,6 +340,9 @@ export interface JoinLobbyEvent {
   // A singleplayer game resumed from a saved game: the uncompressed snapshot
   // the engine restores instead of starting fresh from gameStartInfo.
   snapshot?: Uint8Array;
+  // A scenario's starting position (the 1936 map): the countries and the
+  // tiles they own at tick 0, for a game created rather than resumed.
+  scenarioStart?: ScenarioStart;
   source?: "public" | "private" | "host" | "matchmaking" | "singleplayer";
   publicLobbyInfo?: GameInfo | PublicGameInfo;
   // Watch without playing.
@@ -380,6 +384,8 @@ class Client {
   private lobbyHandle: JoinLobbyResult | null = null;
   /** The game the replay viewer is showing, once it has replaced the menu. */
   private replayViewerID: string | null = null;
+  /** The GrandFront game, once it has replaced the menu. */
+  private grandFront: { remove(): void } | null = null;
   /**
    * The scenario editor once it has replaced the menu: the element, or the
    * draft it opens while its chunk loads.
@@ -843,9 +849,8 @@ class Client {
         );
       });
     }
-    // Tutorial entry points (play-page card, help page) start the onboarding
-    // tutorial; its "Play a solo game" comes back (through ?solo_guide) for a
-    // default solo game with the guide on. Neither starts while the username
+    // The help page's tutorial button starts a default solo game with the
+    // guide on, as does ?solo_guide. It doesn't start while the username
     // can't play, so the problem stays visible.
     const startSolo = (start: (modal: SinglePlayerModal) => Promise<void>) => {
       // The help modal loads on demand (see LazyModals); until it has, it
@@ -863,9 +868,6 @@ class Client {
         if (modal) void start(modal);
       });
     };
-    document.addEventListener("start-tutorial", () =>
-      startSolo((m) => m.startTutorial()),
-    );
     document.addEventListener("start-solo-guide", () =>
       startSolo((m) => m.startSoloWithGuide()),
     );
@@ -1376,10 +1378,6 @@ class Client {
       void this.handleUrl();
     }
 
-    void shouldStartPortalTutorial().then((start) => {
-      if (start) document.dispatchEvent(new CustomEvent("start-tutorial"));
-    });
-
     // An invite accepted from outside the app is parked by the shell, because
     // it arrives before this renderer exists. Pull it now that we are alive.
     void desktopPresence
@@ -1419,8 +1417,27 @@ class Client {
         this.leaveScenarioEditor();
         return;
       }
+      if (this.grandFront !== null) {
+        this.leaveGrandFront();
+        return;
+      }
       // Checked before the join modal is closed below: closing it resets
       // the URL, which would drop the hash before handleUrl reads it.
+      if (parseGrandFrontHash(window.location.hash)) {
+        // Not over a game that is running, like the viewer below.
+        if (this.gameUnderway()) {
+          console.warn("grandfront: ignored, a game is running");
+          history.replaceState(
+            null,
+            "",
+            this.currentUrl ??
+              window.location.pathname + window.location.search,
+          );
+          return;
+        }
+        void this.openGrandFront();
+        return;
+      }
       const replayViewerID = parseReplayViewerHash(window.location.hash);
       const scenarioEditor = parseScenarioEditorHash(window.location.hash);
       if (replayViewerID !== null || scenarioEditor !== null) {
@@ -1502,6 +1519,10 @@ class Client {
       }
       if (this.scenarioEditor !== null) {
         this.leaveScenarioEditor();
+        return;
+      }
+      if (this.grandFront !== null) {
+        this.leaveGrandFront();
         return;
       }
       if (this.currentUrl !== null && this.lobbyHandle !== null) {
@@ -1629,6 +1650,41 @@ class Client {
   /** A game or lobby is up, or a join is on its way to one. */
   private gameUnderway(): boolean {
     return this.lobbyHandle !== null || this.joinInFlight;
+  }
+
+  /**
+   * Replace the menu with the GrandFront 1936 game: its own map and
+   * simulation, with no lobby, bot or spawn step. Leaving it goes home, like
+   * leaving the replay viewer.
+   */
+  private async openGrandFront(): Promise<void> {
+    // Opening fires both popstate and hashchange; only the first opens it.
+    if (this.grandFront !== null) return;
+    let GrandFront1936: typeof import("./grandfront/GrandFront1936").GrandFront1936;
+    try {
+      ({ GrandFront1936 } = await import("./grandfront/GrandFront1936"));
+    } catch (err) {
+      console.error("grandfront failed to load:", err);
+      window.location.href = homeHref();
+      return;
+    }
+    // A join may have started while the chunk loaded.
+    if (this.gameUnderway()) {
+      console.warn("grandfront: ignored, a game started");
+      return;
+    }
+    this.replaceMenu();
+    setInGameSignal(true);
+    const game = new GrandFront1936();
+    this.grandFront = game;
+    document.body.appendChild(game);
+  }
+
+  /** The URL changed under the game: anything but its own route goes home. */
+  private leaveGrandFront(): void {
+    if (parseGrandFrontHash(window.location.hash)) return;
+    this.grandFront = null;
+    window.location.href = homeHref();
   }
 
   /**
@@ -1827,6 +1883,16 @@ class Client {
     const decodedHash = decodeURIComponent(hash);
     const params = new URLSearchParams(decodedHash.split("?")[1] || "");
 
+    // The GrandFront game takes over the page too (loaded on demand), so a
+    // `#grandfront` link or a reload goes straight into it.
+    if (parseGrandFrontHash(hash)) {
+      if (this.gameUnderway()) {
+        strip();
+        return;
+      }
+      await this.openGrandFront();
+      return;
+    }
     // The replay viewer takes over the page (loaded on demand).
     const replayViewerID = parseReplayViewerHash(hash);
     if (replayViewerID !== null) {
@@ -2294,6 +2360,21 @@ class Client {
       }
     }
 
+    if (this.grandFront !== null) {
+      console.log("joining lobby, tearing down the 1936 picker");
+      // The picker had replaced the menu, so a failed join goes home.
+      this.menuGoneForJoin = true;
+      this.grandFront.remove();
+      this.grandFront = null;
+      if (parseGrandFrontHash(window.location.hash)) {
+        history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+      }
+    }
+
     if (this.lobbyHandle !== null) {
       console.log("joining lobby, stopping existing game");
       this.lobbyHandle.stop(true);
@@ -2500,6 +2581,7 @@ class Client {
             : undefined),
         gameRecord: lobby.gameRecord,
         snapshot: lobby.snapshot,
+        scenarioStart: lobby.scenarioStart,
         spectator: lobby.spectator,
         creatorToken: lobby.creatorToken,
       });

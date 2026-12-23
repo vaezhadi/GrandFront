@@ -6,6 +6,7 @@ import {
 } from "../src/client/render/preview/PreviewAnimationTicker";
 import {
   buildPreviewMap,
+  cropPreviewTerrain,
   getPreviewRailLoop,
   PREVIEW_MAP_H,
   PREVIEW_MAP_W,
@@ -34,13 +35,16 @@ describe("PreviewMap", () => {
   it("places every scene on the right kind of Australia terrain", () => {
     // The real map asset: scene anchors are fixed tile coords, so a re-export
     // of the map that moves a coastline must show up here, not in the store.
-    const bin = readFileSync("resources/maps/australia/map4x.bin");
-    const manifest = JSON.parse(
-      readFileSync("resources/maps/australia/manifest.json", "utf8"),
+    // The preview is cut out of the world map (PreviewMap.cropPreviewTerrain).
+    const bin = new Uint8Array(
+      readFileSync("resources/maps/giantworldmap/map.bin"),
     );
-    expect(manifest.map4x.width).toBe(PREVIEW_MAP_W);
-    expect(manifest.map4x.height).toBe(PREVIEW_MAP_H);
-    const map = buildPreviewMap(new Uint8Array(bin));
+    const manifest = JSON.parse(
+      readFileSync("resources/maps/giantworldmap/manifest.json", "utf8"),
+    );
+    const map = buildPreviewMap(cropPreviewTerrain(bin, manifest.map.width));
+    expect(map.mapW).toBe(PREVIEW_MAP_W);
+    expect(map.mapH).toBe(PREVIEW_MAP_H);
     const isLand = (x: number, y: number) =>
       (map.terrainBytes[previewTileRef(x, y)] & 0x80) !== 0;
 

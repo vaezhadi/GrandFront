@@ -86,30 +86,26 @@ const DELETE_ICON = icon(
 /** What a new scenario starts from. */
 type Source = "stock" | "blank" | "file";
 
-/** The blank sizes offered, each a stock map's, so it can be pictured. */
+/** The blank sizes offered. */
 const SIZES: {
   label: string;
   width: number;
   height: number;
-  like: GameMapType;
 }[] = [
   {
     label: "scenario_editor.size_small",
     width: 1000,
     height: 1000,
-    like: GameMapType.Pangaea,
   },
   {
     label: "scenario_editor.size_medium",
     width: 2000,
     height: 1500,
-    like: GameMapType.Iceland,
   },
   {
     label: "scenario_editor.size_large",
     width: 2904,
     height: 1672,
-    like: GameMapType.Europe,
   },
 ];
 /** Tiles per px of the shape drawn for a size. */
@@ -1006,11 +1002,6 @@ export class ScenarioEditorModal extends BaseModal {
               <span class="font-semibold">${translateText(s.label)}</span>
               <span class="text-[13px] leading-5 text-white/60"
                 >${s.width} × ${s.height}</span
-              >
-              <span class="text-[13px] leading-5 text-white/60"
-                >${translateText("scenario_editor.same_size_as", {
-                  map: mapName(s.like),
-                })}</span
               >
             </button>`,
         )}

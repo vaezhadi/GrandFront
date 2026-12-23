@@ -16,7 +16,7 @@ vi.mock("../../../src/client/Utils", () => ({
 vi.mock("../../../src/client/components/map/MapPicker", () => ({}));
 
 const settings: GameConfigSettingsData = {
-  map: { selected: GameMapType.World, useRandom: false },
+  map: { selected: GameMapType.GiantWorldMap, useRandom: false },
   difficulty: { selected: Difficulty.Medium, disabled: false },
   gameMode: { selected: GameMode.FFA },
   teamCount: { selected: 2 },

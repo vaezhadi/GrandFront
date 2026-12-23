@@ -22,7 +22,7 @@ import {
 
 function makeConfig(overrides: Partial<GameConfig> = {}): GameConfig {
   return {
-    gameMap: GameMapType.Achiran,
+    gameMap: GameMapType.GiantWorldMap,
     difficulty: Difficulty.Medium,
     donateGold: true,
     donateTroops: true,
@@ -54,7 +54,10 @@ function makeClient(
 
 describe("nationCountForConfig", () => {
   it("returns explicit numeric nation count regardless of map", () => {
-    const config = makeConfig({ nations: 12, gameMap: GameMapType.Achiran });
+    const config = makeConfig({
+      nations: 12,
+      gameMap: GameMapType.GiantWorldMap,
+    });
     expect(nationCountForConfig(config, 5)).toBe(12);
   });
 
@@ -64,24 +67,24 @@ describe("nationCountForConfig", () => {
   });
 
   it("uses manifest defaultNationCount for default nations in private games", () => {
-    // Achiran manifest defaultNationCount = 4
+    // GiantWorldMap manifest defaultNationCount = 107
     const config = makeConfig({
       nations: "default",
-      gameMap: GameMapType.Achiran,
+      gameMap: GameMapType.GiantWorldMap,
       gameType: GameType.Private,
     });
-    expect(nationCountForConfig(config, 3)).toBe(4);
+    expect(nationCountForConfig(config, 3)).toBe(107);
   });
 
   it("scales compact public maps to 25% of manifest nations", () => {
-    // ArchipelagoSea manifest defaultNationCount = 20 -> floor(20 * 0.25) = 5
+    // GiantWorldMap manifest defaultNationCount = 107 -> floor(107 * 0.25) = 26
     const config = makeConfig({
       nations: "default",
-      gameMap: GameMapType.ArchipelagoSea,
+      gameMap: GameMapType.GiantWorldMap,
       gameType: GameType.Public,
       gameMapSize: GameMapSize.Compact,
     });
-    expect(nationCountForConfig(config, 10)).toBe(5);
+    expect(nationCountForConfig(config, 10)).toBe(26);
   });
 
   it("matches human count for public HumansVsNations", () => {
@@ -253,7 +256,7 @@ describe("resolveTeamIndices", () => {
       makeConfig({
         playerTeams: Duos,
         nations: "default",
-        gameMap: GameMapType.Achiran,
+        gameMap: GameMapType.GiantWorldMap,
       }),
       noFriends,
     );

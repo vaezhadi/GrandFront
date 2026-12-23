@@ -16,15 +16,21 @@ import {
   type LookConfig,
 } from "../src/client/render/preview/LookScene";
 import {
+  cropPreviewTerrain,
   PREVIEW_MAP_H,
   PREVIEW_MAP_W,
   previewTileRef,
 } from "../src/client/render/preview/PreviewMap";
 import { UT_ATOM_BOMB, UT_MIRV } from "../src/client/render/types/UnitType";
 
-// The real preview map: the scene's places are fixed tile coords on it.
-const terrain = new Uint8Array(
-  readFileSync("resources/maps/australia/map4x.bin"),
+// The real preview map: the scene's places are fixed tile coords on it. It is
+// cut out of the world map (see PreviewMap.cropPreviewTerrain).
+const worldManifest = JSON.parse(
+  readFileSync("resources/maps/giantworldmap/manifest.json", "utf8"),
+) as { map: { width: number } };
+const terrain = cropPreviewTerrain(
+  new Uint8Array(readFileSync("resources/maps/giantworldmap/map.bin")),
+  worldManifest.map.width,
 );
 const isLand = (x: number, y: number) =>
   (terrain[previewTileRef(x, y)] & 0x80) !== 0;

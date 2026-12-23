@@ -1,5 +1,7 @@
 # Onboarding Tutorial
 
+> **GrandFront** keeps only the world map, so the tutorial's own map, its buttons and `startTutorial()` are gone. The engine still supports a `tutorial` game, which nothing starts.
+
 Status: proposal. Nothing here is built yet.
 
 ## Problem

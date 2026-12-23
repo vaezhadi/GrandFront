@@ -22,7 +22,22 @@ const HASHED_PUBLIC_ASSET_GLOBS = [
   "sprites/**/*",
 ] as const;
 
+// Mods sit at the repo root, outside resources/, and are scanned against that
+// root (so their URLs are /mods/<id>/...). Only the runtime files are
+// published: mods/<id>/source/ is generator input and is never served.
+const HASHED_MOD_ASSET_GLOBS = [
+  "mods/*/regions.json",
+  "mods/*/region-grid.bin",
+  "mods/*/scenario_*.json",
+  "mods/*/divisions.json",
+] as const;
+
 const manifestCache = new Map<string, AssetManifest>();
+
+/** Directories to scan, and the root holding mods/ (see buildPublicAssetManifest). */
+export interface PublicAssetSources {
+  modsRoot?: string;
+}
 
 // Bump this to force-invalidate all CDN-cached assets (e.g. after a bad deploy with wrong cache headers).
 const CACHE_BUST_VERSION = "3";
@@ -259,6 +274,13 @@ export function getProprietaryDir(rootDir: string = process.cwd()): string {
   return path.join(rootDir, "proprietary");
 }
 
+// Mods are content, not code: they sit at the repo root next to resources/,
+// so the game can read `mods/base/regions.json` without a build step, and the
+// deploy copies only their runtime files (see HASHED_PUBLIC_ASSET_GLOBS).
+export function getModsDir(rootDir: string = process.cwd()): string {
+  return path.join(rootDir, "mods");
+}
+
 // Scans directories with synchronous fs.existsSync — assumes a small number of sourceDirs.
 function resolveSourceDir(relativePath: string, sourceDirs: string[]): string {
   for (const dir of sourceDirs) {
@@ -276,20 +298,29 @@ function resolveSourceFile(relativePath: string, sourceDirs: string[]): string {
   return path.join(resolveSourceDir(relativePath, sourceDirs), relativePath);
 }
 
-function listHashedPublicAssetPaths(sourceDirs: string[]): string[] {
+function listHashedPublicAssetPaths(
+  sourceDirs: string[],
+  modsRoot?: string,
+): string[] {
   const files = new Set<string>();
-  for (const sourceDir of sourceDirs) {
-    if (!fs.existsSync(sourceDir)) continue;
-    for (const pattern of HASHED_PUBLIC_ASSET_GLOBS) {
+  const scan = (dir: string, patterns: readonly string[]) => {
+    if (!fs.existsSync(dir)) return;
+    for (const pattern of patterns) {
       for (const dirent of fs.globSync(pattern, {
-        cwd: sourceDir,
+        cwd: dir,
         withFileTypes: true, // return dirent to exclude directories (like nodir: true)
         exclude: ["**/.*", ".*"], // .gitignore etc (like dot: false)
       })) {
         if (dirent.isDirectory()) continue;
-        files.add(normalizeAssetPath(toRelativePosixPath(sourceDir, dirent))); // convert dirent (like posix:true)
+        files.add(normalizeAssetPath(toRelativePosixPath(dir, dirent))); // convert dirent (like posix:true)
       }
     }
+  };
+  for (const sourceDir of sourceDirs) {
+    scan(sourceDir, HASHED_PUBLIC_ASSET_GLOBS);
+  }
+  if (modsRoot !== undefined) {
+    scan(modsRoot, HASHED_MOD_ASSET_GLOBS);
   }
   return [...files].sort();
 }
@@ -304,14 +335,24 @@ function listRootPublicFiles(publicDir: string): string[] {
     .sort();
 }
 
-export function buildPublicAssetManifest(sourceDirs: string[]): AssetManifest {
-  const cacheKey = sourceDirs.join("\0");
+export function buildPublicAssetManifest(
+  sourceDirs: string[],
+  { modsRoot }: PublicAssetSources = {},
+): AssetManifest {
+  const cacheKey = [...sourceDirs, `mods:${modsRoot ?? ""}`].join("\0");
   const cached = manifestCache.get(cacheKey);
   if (cached) {
     return cached;
   }
 
-  const hashedPublicAssetPaths = listHashedPublicAssetPaths(sourceDirs);
+  // Mod paths are repo-relative (`mods/<id>/...`), so modsRoot has to be able
+  // to resolve them too.
+  const assetDirs =
+    modsRoot === undefined ? sourceDirs : [...sourceDirs, modsRoot];
+  const hashedPublicAssetPaths = listHashedPublicAssetPaths(
+    sourceDirs,
+    modsRoot,
+  );
   const rawAssetPaths = hashedPublicAssetPaths.filter(
     (relativePath) => !isDerivedPublicAsset(relativePath),
   );
@@ -321,14 +362,14 @@ export function buildPublicAssetManifest(sourceDirs: string[]): AssetManifest {
 
   const manifest: AssetManifest = {};
   for (const relativePath of rawAssetPaths) {
-    const absolutePath = resolveSourceFile(relativePath, sourceDirs);
+    const absolutePath = resolveSourceFile(relativePath, assetDirs);
     const hash = createContentHash(absolutePath);
     manifest[relativePath] = createHashedAssetUrl(relativePath, hash);
   }
 
   for (const relativePath of derivedAssetPaths) {
     const renderedAsset = renderDerivedPublicAsset(
-      resolveSourceDir(relativePath, sourceDirs),
+      resolveSourceDir(relativePath, assetDirs),
       relativePath,
       manifest,
     );
@@ -354,9 +395,12 @@ export function createHashedPublicAssetFiles(
   sourceDirs: string[],
   outDir: string,
   assetManifest: AssetManifest,
+  { modsRoot }: PublicAssetSources = {},
 ): void {
+  const assetDirs =
+    modsRoot === undefined ? sourceDirs : [...sourceDirs, modsRoot];
   for (const [relativePath, hashedUrl] of Object.entries(assetManifest)) {
-    const sourceDir = resolveSourceDir(relativePath, sourceDirs);
+    const sourceDir = resolveSourceDir(relativePath, assetDirs);
     const sourcePath = path.join(sourceDir, relativePath);
     const outputPath = path.join(outDir, normalizeAssetPath(hashedUrl));
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });

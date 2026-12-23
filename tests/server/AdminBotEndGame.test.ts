@@ -33,7 +33,7 @@ vi.mock("../../src/server/Archive", () => ({
 type RouteHandler = (req: any, res: any, next?: any) => void;
 
 const BASE_CREATE = {
-  gameMap: GameMapType.World,
+  gameMap: GameMapType.GiantWorldMap,
   gameMode: GameMode.FFA,
 };
 

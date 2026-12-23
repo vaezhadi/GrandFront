@@ -205,6 +205,7 @@ async function onMessage(e: MessageEvent<MainThreadMessage>) {
                   message.map,
                   gameUpdate,
                   editor,
+                  message.scenario,
                 )
         ).then(
           (gr) => {

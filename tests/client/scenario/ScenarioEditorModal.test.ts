@@ -82,6 +82,7 @@ vi.mock("../../../src/client/TerrainMapFileLoader", async (importOriginal) => ({
   ...manifests,
 }));
 
+import { GameMapType } from "@openfront/engine-api/game/GameTypes";
 import type { MapPicker } from "../../../src/client/components/map/MapPicker";
 import {
   newScenarioDocument,
@@ -348,7 +349,7 @@ describe("the scenario editor modal's create", () => {
     const picker = el.querySelector<MapPicker>("map-picker")!;
     // A scenario needs a map of its own: no Random.
     expect(picker.hideRandom).toBe(true);
-    picker.onSelectMap!("Europe" as never);
+    picker.onSelectMap!(GameMapType.GiantWorldMap);
     await vi.waitFor(() =>
       expect(el.querySelector("[data-picked]")!.textContent).toContain(
         "2000 × 1000",
@@ -371,7 +372,7 @@ describe("the scenario editor modal's create", () => {
     expect(picker.unavailable!({ width: 6000, height: 400 } as never)).toBe(
       "scenario_editor.stock_too_large",
     );
-    picker.onSelectMap!("Passage" as never);
+    picker.onSelectMap!(GameMapType.GiantWorldMap);
     await vi.waitFor(() =>
       expect(el.querySelector("[data-picked]")!.textContent).toContain(
         "scenario_editor.stock_too_large",

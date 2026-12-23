@@ -1,0 +1,863 @@
+{
+  "about": "The countries of January 1936 by the territories they hold (see territories.json). scripts/generate-regions.ts expands this into mods/base/scenario_1936.json, which lists the regions each one owns.",
+  "id": "scenario_1936",
+  "name": "1936",
+  "map": "giantworldmap",
+  "startDate": "1936-01-01",
+  "ticksPerDay": 4,
+  "manpowerPerDivision": 1000,
+  "countries": [
+    {
+      "code": "GER",
+      "name": "Germany",
+      "flag": "German Empire",
+      "color": "#5d6066",
+      "ideology": "fascist",
+      "major": true,
+      "capitalRegionId": "brandenburg",
+      "territories": ["germany"]
+    },
+    {
+      "code": "GBR",
+      "name": "United Kingdom",
+      "flag": "gb",
+      "color": "#c8506e",
+      "ideology": "democratic",
+      "major": true,
+      "capitalRegionId": "southern_england",
+      "territories": [
+        "united_kingdom",
+        "palestine",
+        "transjordan",
+        "cyprus",
+        "kuwait",
+        "aden",
+        "trucial_states",
+        "burma",
+        "ceylon",
+        "malaya",
+        "british_borneo",
+        "sudan",
+        "british_somaliland",
+        "kenya",
+        "uganda",
+        "tanganyika",
+        "nigeria",
+        "gold_coast",
+        "sierra_leone",
+        "gambia",
+        "northern_rhodesia",
+        "southern_rhodesia",
+        "nyasaland",
+        "bechuanaland",
+        "mauritius",
+        "british_honduras",
+        "british_guiana",
+        "british_west_indies",
+        "newfoundland",
+        "falkland_islands",
+        "solomon_islands",
+        "fiji"
+      ]
+    },
+    {
+      "code": "FRA",
+      "name": "France",
+      "flag": "fr",
+      "color": "#3e6fd0",
+      "ideology": "democratic",
+      "major": true,
+      "capitalRegionId": "ile_de_france",
+      "territories": [
+        "france",
+        "algeria",
+        "tunisia",
+        "morocco",
+        "french_sudan",
+        "niger",
+        "mauritania",
+        "senegal",
+        "french_guinea",
+        "ivory_coast",
+        "dahomey",
+        "chad",
+        "ubangi_shari",
+        "french_congo",
+        "cameroon",
+        "madagascar",
+        "french_somaliland",
+        "syria",
+        "vietnam",
+        "laos",
+        "cambodia",
+        "french_guiana",
+        "new_caledonia"
+      ]
+    },
+    {
+      "code": "SOV",
+      "name": "Soviet Union",
+      "flag": "ussr",
+      "color": "#a3231d",
+      "ideology": "communist",
+      "major": true,
+      "capitalRegionId": "moscow",
+      "territories": [
+        "rsfsr",
+        "ukraine",
+        "byelorussia",
+        "georgia",
+        "armenia",
+        "azerbaijan",
+        "kazakhstan",
+        "uzbekistan",
+        "turkmenistan",
+        "kirghizia",
+        "tajikistan"
+      ]
+    },
+    {
+      "code": "ITA",
+      "name": "Italy",
+      "flag": "italy",
+      "color": "#4f9e4a",
+      "ideology": "fascist",
+      "major": true,
+      "capitalRegionId": "latium",
+      "territories": ["italy", "libya", "eritrea", "italian_somaliland"]
+    },
+    {
+      "code": "USA",
+      "name": "United States",
+      "flag": "us",
+      "color": "#2f8fc4",
+      "ideology": "democratic",
+      "major": true,
+      "capitalRegionId": "virginia",
+      "territories": ["usa", "alaska", "hawaii", "puerto_rico"]
+    },
+    {
+      "code": "JPN",
+      "name": "Japan",
+      "flag": "Empire of Japan",
+      "color": "#e8c9a0",
+      "ideology": "fascist",
+      "major": true,
+      "capitalRegionId": "kanto",
+      "territories": ["japan", "korea", "taiwan", "karafuto"]
+    },
+    {
+      "code": "CHN",
+      "name": "China",
+      "flag": "Republic of China",
+      "color": "#e0b93b",
+      "ideology": "neutral",
+      "major": true,
+      "capitalRegionId": "jiangsu",
+      "territories": ["china"]
+    },
+    {
+      "code": "POL",
+      "name": "Poland",
+      "flag": "pl",
+      "color": "#d3648f",
+      "ideology": "neutral",
+      "major": true,
+      "capitalRegionId": "mazovia",
+      "territories": ["poland"]
+    },
+    {
+      "code": "DNZ",
+      "name": "Danzig",
+      "flag": "Danzig",
+      "color": "#93352f",
+      "ideology": "fascist",
+      "capitalRegionId": "danzig",
+      "territories": ["danzig"]
+    },
+    {
+      "code": "SPA",
+      "name": "Spain",
+      "flag": "Second Spanish Republic",
+      "color": "#e6a21f",
+      "ideology": "democratic",
+      "capitalRegionId": "new_castile",
+      "territories": [
+        "spain",
+        "spanish_morocco",
+        "spanish_sahara",
+        "spanish_guinea"
+      ]
+    },
+    {
+      "code": "POR",
+      "name": "Portugal",
+      "flag": "pt",
+      "color": "#2f8a5b",
+      "ideology": "neutral",
+      "capitalRegionId": "portugal",
+      "territories": [
+        "portugal",
+        "angola",
+        "mozambique",
+        "portuguese_guinea",
+        "portuguese_timor"
+      ]
+    },
+    {
+      "code": "BEL",
+      "name": "Belgium",
+      "flag": "be",
+      "color": "#c9a227",
+      "ideology": "democratic",
+      "capitalRegionId": "belgium",
+      "territories": ["belgium", "belgian_congo", "ruanda_urundi"]
+    },
+    {
+      "code": "NLD",
+      "name": "Netherlands",
+      "flag": "nl",
+      "color": "#f0862e",
+      "ideology": "democratic",
+      "capitalRegionId": "netherlands",
+      "territories": ["netherlands", "dutch_guiana"]
+    },
+    {
+      "code": "LUX",
+      "name": "Luxembourg",
+      "flag": "lu",
+      "color": "#6fb7d6",
+      "ideology": "democratic",
+      "capitalRegionId": "luxembourg",
+      "territories": ["luxembourg"]
+    },
+    {
+      "code": "CHE",
+      "name": "Switzerland",
+      "flag": "ch",
+      "color": "#b8433c",
+      "ideology": "democratic",
+      "capitalRegionId": "switzerland",
+      "territories": ["switzerland"]
+    },
+    {
+      "code": "AUT",
+      "name": "Austria",
+      "flag": "at",
+      "color": "#dfe3e6",
+      "ideology": "neutral",
+      "capitalRegionId": "austria",
+      "territories": ["austria"]
+    },
+    {
+      "code": "CZE",
+      "name": "Czechoslovakia",
+      "flag": "cz",
+      "color": "#4fb3a9",
+      "ideology": "democratic",
+      "capitalRegionId": "bohemia",
+      "territories": ["czechoslovakia"]
+    },
+    {
+      "code": "HUN",
+      "name": "Hungary",
+      "flag": "Kingdom of Hungary",
+      "color": "#c0694a",
+      "ideology": "neutral",
+      "capitalRegionId": "hungary",
+      "territories": ["hungary"]
+    },
+    {
+      "code": "ROU",
+      "name": "Romania",
+      "flag": "ro",
+      "color": "#d6c63f",
+      "ideology": "neutral",
+      "capitalRegionId": "wallachia",
+      "territories": ["romania"]
+    },
+    {
+      "code": "YUG",
+      "name": "Yugoslavia",
+      "flag": "yugoslavia",
+      "color": "#4a5fa8",
+      "ideology": "neutral",
+      "capitalRegionId": "serbia",
+      "territories": ["yugoslavia"]
+    },
+    {
+      "code": "BGR",
+      "name": "Bulgaria",
+      "flag": "bg",
+      "color": "#6b9a3a",
+      "ideology": "neutral",
+      "capitalRegionId": "bulgaria",
+      "territories": ["bulgaria"]
+    },
+    {
+      "code": "GRC",
+      "name": "Greece",
+      "flag": "gr",
+      "color": "#6cc3e8",
+      "ideology": "neutral",
+      "capitalRegionId": "central_greece",
+      "territories": ["greece"]
+    },
+    {
+      "code": "ALB",
+      "name": "Albania",
+      "flag": "al",
+      "color": "#7a2f45",
+      "ideology": "neutral",
+      "capitalRegionId": "albania",
+      "territories": ["albania"]
+    },
+    {
+      "code": "IRL",
+      "name": "Ireland",
+      "flag": "ie",
+      "color": "#3fae66",
+      "ideology": "democratic",
+      "capitalRegionId": "ireland",
+      "territories": ["ireland"]
+    },
+    {
+      "code": "DNK",
+      "name": "Denmark",
+      "flag": "dk",
+      "color": "#b05566",
+      "ideology": "democratic",
+      "capitalRegionId": "zealand",
+      "territories": ["denmark", "greenland"]
+    },
+    {
+      "code": "ISL",
+      "name": "Iceland",
+      "flag": "is",
+      "color": "#5a7fc7",
+      "ideology": "democratic",
+      "overlord": "DNK",
+      "capitalRegionId": "iceland",
+      "territories": ["iceland"]
+    },
+    {
+      "code": "NOR",
+      "name": "Norway",
+      "flag": "no",
+      "color": "#8e6fb0",
+      "ideology": "democratic",
+      "capitalRegionId": "southern_norway",
+      "territories": ["norway"]
+    },
+    {
+      "code": "SWE",
+      "name": "Sweden",
+      "flag": "se",
+      "color": "#3a86c8",
+      "ideology": "democratic",
+      "capitalRegionId": "gotaland",
+      "territories": ["sweden"]
+    },
+    {
+      "code": "FIN",
+      "name": "Finland",
+      "flag": "fi",
+      "color": "#a9c7de",
+      "ideology": "democratic",
+      "capitalRegionId": "southern_finland",
+      "territories": ["finland"]
+    },
+    {
+      "code": "EST",
+      "name": "Estonia",
+      "flag": "ee",
+      "color": "#3c9fb8",
+      "ideology": "neutral",
+      "capitalRegionId": "estonia",
+      "territories": ["estonia"]
+    },
+    {
+      "code": "LVA",
+      "name": "Latvia",
+      "flag": "lv",
+      "color": "#8c4a55",
+      "ideology": "neutral",
+      "capitalRegionId": "latvia",
+      "territories": ["latvia"]
+    },
+    {
+      "code": "LTU",
+      "name": "Lithuania",
+      "flag": "lt",
+      "color": "#c7b650",
+      "ideology": "neutral",
+      "capitalRegionId": "lithuania",
+      "territories": ["lithuania", "memel"]
+    },
+    {
+      "code": "TUR",
+      "name": "Turkey",
+      "flag": "tr",
+      "color": "#c98a5b",
+      "ideology": "neutral",
+      "major": true,
+      "capitalRegionId": "central_anatolia",
+      "territories": ["turkey", "east_thrace"]
+    },
+    {
+      "code": "IRN",
+      "name": "Iran",
+      "flag": "Pahlavi Iran",
+      "color": "#5fa88a",
+      "ideology": "neutral",
+      "major": true,
+      "capitalRegionId": "tehran",
+      "territories": ["iran"]
+    },
+    {
+      "code": "IRQ",
+      "name": "Iraq",
+      "flag": "Kingdom_of_Iraq",
+      "color": "#a88f5a",
+      "ideology": "neutral",
+      "capitalRegionId": "baghdad",
+      "territories": ["iraq"]
+    },
+    {
+      "code": "SAU",
+      "name": "Saudi Arabia",
+      "flag": "sa",
+      "color": "#2f7d4f",
+      "ideology": "neutral",
+      "capitalRegionId": "nejd",
+      "territories": ["saudi_arabia"]
+    },
+    {
+      "code": "YEM",
+      "name": "Yemen",
+      "flag": "Kingdom of Yemen",
+      "color": "#9b4d3a",
+      "ideology": "neutral",
+      "capitalRegionId": "yemen",
+      "territories": ["yemen"]
+    },
+    {
+      "code": "OMN",
+      "name": "Oman",
+      "flag": "om",
+      "color": "#c26a5a",
+      "ideology": "neutral",
+      "overlord": "GBR",
+      "capitalRegionId": "oman",
+      "territories": ["oman"]
+    },
+    {
+      "code": "AFG",
+      "name": "Afghanistan",
+      "flag": "af",
+      "color": "#4b8f86",
+      "ideology": "neutral",
+      "capitalRegionId": "afghanistan",
+      "territories": ["afghanistan"]
+    },
+    {
+      "code": "EGY",
+      "name": "Egypt",
+      "flag": "Kingdom of Egypt",
+      "color": "#d9c27a",
+      "ideology": "neutral",
+      "overlord": "GBR",
+      "capitalRegionId": "lower_egypt",
+      "territories": ["egypt"]
+    },
+    {
+      "code": "ETH",
+      "name": "Ethiopia",
+      "flag": "Ethiopian Empire",
+      "color": "#8fae3c",
+      "ideology": "neutral",
+      "capitalRegionId": "shewa",
+      "territories": ["ethiopia"]
+    },
+    {
+      "code": "LBR",
+      "name": "Liberia",
+      "flag": "lr",
+      "color": "#7f8fc9",
+      "ideology": "neutral",
+      "capitalRegionId": "liberia",
+      "territories": ["liberia"]
+    },
+    {
+      "code": "ZAF",
+      "name": "South Africa",
+      "flag": "za",
+      "color": "#b98ac0",
+      "ideology": "democratic",
+      "overlord": "GBR",
+      "capitalRegionId": "transvaal",
+      "territories": ["south_africa", "south_west_africa"]
+    },
+    {
+      "code": "RAJ",
+      "name": "British Raj",
+      "flag": "in",
+      "color": "#c65f3b",
+      "ideology": "neutral",
+      "overlord": "GBR",
+      "capitalRegionId": "united_provinces",
+      "territories": ["india"]
+    },
+    {
+      "code": "NPL",
+      "name": "Nepal",
+      "flag": "np",
+      "color": "#a34f7c",
+      "ideology": "neutral",
+      "capitalRegionId": "nepal",
+      "territories": ["nepal"]
+    },
+    {
+      "code": "TIB",
+      "name": "Tibet",
+      "flag": "tibet",
+      "color": "#b7a48a",
+      "ideology": "neutral",
+      "capitalRegionId": "tibet",
+      "territories": ["tibet"]
+    },
+    {
+      "code": "SIA",
+      "name": "Siam",
+      "flag": "th",
+      "color": "#7d6bc0",
+      "ideology": "neutral",
+      "capitalRegionId": "bangkok",
+      "territories": ["siam"]
+    },
+    {
+      "code": "DEI",
+      "name": "Dutch East Indies",
+      "flag": "nl",
+      "color": "#e8a765",
+      "ideology": "democratic",
+      "overlord": "NLD",
+      "capitalRegionId": "java",
+      "territories": ["dutch_east_indies"]
+    },
+    {
+      "code": "PHL",
+      "name": "Philippines",
+      "flag": "ph",
+      "color": "#8f7ee0",
+      "ideology": "democratic",
+      "overlord": "USA",
+      "capitalRegionId": "luzon",
+      "territories": ["philippines"]
+    },
+    {
+      "code": "AUS",
+      "name": "Australia",
+      "flag": "au",
+      "color": "#4fa37f",
+      "ideology": "democratic",
+      "overlord": "GBR",
+      "capitalRegionId": "new_south_wales",
+      "territories": ["australia", "new_guinea"]
+    },
+    {
+      "code": "NZL",
+      "name": "New Zealand",
+      "flag": "nz",
+      "color": "#7aa8d8",
+      "ideology": "democratic",
+      "overlord": "GBR",
+      "capitalRegionId": "north_island",
+      "territories": ["new_zealand"]
+    },
+    {
+      "code": "MAN",
+      "name": "Manchukuo",
+      "flag": "Flag_of_Manchukuo",
+      "color": "#c9853a",
+      "ideology": "fascist",
+      "overlord": "JPN",
+      "capitalRegionId": "kirin",
+      "territories": ["manchukuo"]
+    },
+    {
+      "code": "MEN",
+      "name": "Mengkukuo",
+      "flag": "mn",
+      "color": "#7f9f6a",
+      "ideology": "fascist",
+      "overlord": "JPN",
+      "capitalRegionId": "chahar",
+      "territories": ["mengkukuo"]
+    },
+    {
+      "code": "PRC",
+      "name": "Communist China",
+      "flag": "Communist flag",
+      "color": "#c2332b",
+      "ideology": "communist",
+      "capitalRegionId": "yanan",
+      "territories": ["shaanbei"]
+    },
+    {
+      "code": "SHX",
+      "name": "Shanxi",
+      "flag": "Republic of China",
+      "color": "#9fb84a",
+      "ideology": "neutral",
+      "capitalRegionId": "shanxi",
+      "territories": ["shanxi"]
+    },
+    {
+      "code": "XSM",
+      "name": "Ma Clique",
+      "flag": "Ma_Clique_Flag",
+      "color": "#6fa36f",
+      "ideology": "neutral",
+      "capitalRegionId": "gansu",
+      "territories": ["ma_clique"]
+    },
+    {
+      "code": "GXC",
+      "name": "Guangxi Clique",
+      "flag": "Republic of China",
+      "color": "#5f94b8",
+      "ideology": "neutral",
+      "capitalRegionId": "guangxi",
+      "territories": ["guangxi"]
+    },
+    {
+      "code": "YUN",
+      "name": "Yunnan",
+      "flag": "Republic of China",
+      "color": "#b0728f",
+      "ideology": "neutral",
+      "capitalRegionId": "yunnan",
+      "territories": ["yunnan"]
+    },
+    {
+      "code": "SIN",
+      "name": "Sinkiang",
+      "flag": "Republic of China",
+      "color": "#8fb0a0",
+      "ideology": "neutral",
+      "capitalRegionId": "dzungaria",
+      "territories": ["sinkiang"]
+    },
+    {
+      "code": "MNG",
+      "name": "Mongolia",
+      "flag": "mn",
+      "color": "#8f5a3a",
+      "ideology": "communist",
+      "overlord": "SOV",
+      "capitalRegionId": "ulaanbaatar",
+      "territories": ["mongolia"]
+    },
+    {
+      "code": "TUV",
+      "name": "Tannu Tuva",
+      "flag": "tannutuva",
+      "color": "#d08a72",
+      "ideology": "communist",
+      "overlord": "SOV",
+      "capitalRegionId": "tannu_tuva",
+      "territories": ["tannu_tuva"]
+    },
+    {
+      "code": "CAN",
+      "name": "Canada",
+      "flag": "ca",
+      "color": "#b8554a",
+      "ideology": "democratic",
+      "overlord": "GBR",
+      "capitalRegionId": "southern_ontario",
+      "territories": ["canada"]
+    },
+    {
+      "code": "MEX",
+      "name": "Mexico",
+      "flag": "mx",
+      "color": "#4f9f5f",
+      "ideology": "democratic",
+      "capitalRegionId": "mexico_city",
+      "territories": ["mexico"]
+    },
+    {
+      "code": "GTM",
+      "name": "Guatemala",
+      "flag": "gt",
+      "color": "#6fb0dd",
+      "ideology": "neutral",
+      "capitalRegionId": "guatemala",
+      "territories": ["guatemala"]
+    },
+    {
+      "code": "HND",
+      "name": "Honduras",
+      "flag": "hn",
+      "color": "#4f86b5",
+      "ideology": "neutral",
+      "capitalRegionId": "honduras",
+      "territories": ["honduras"]
+    },
+    {
+      "code": "SLV",
+      "name": "El Salvador",
+      "flag": "sv",
+      "color": "#8f9fd9",
+      "ideology": "neutral",
+      "capitalRegionId": "el_salvador",
+      "territories": ["el_salvador"]
+    },
+    {
+      "code": "NIC",
+      "name": "Nicaragua",
+      "flag": "ni",
+      "color": "#5fb0a5",
+      "ideology": "neutral",
+      "capitalRegionId": "nicaragua",
+      "territories": ["nicaragua"]
+    },
+    {
+      "code": "CRI",
+      "name": "Costa Rica",
+      "flag": "cr",
+      "color": "#c06a7f",
+      "ideology": "democratic",
+      "capitalRegionId": "costa_rica",
+      "territories": ["costa_rica"]
+    },
+    {
+      "code": "PAN",
+      "name": "Panama",
+      "flag": "pa",
+      "color": "#d9907a",
+      "ideology": "democratic",
+      "capitalRegionId": "panama",
+      "territories": ["panama"]
+    },
+    {
+      "code": "CUB",
+      "name": "Cuba",
+      "flag": "cu",
+      "color": "#a878c8",
+      "ideology": "neutral",
+      "capitalRegionId": "cuba",
+      "territories": ["cuba"]
+    },
+    {
+      "code": "HTI",
+      "name": "Haiti",
+      "flag": "ht",
+      "color": "#7a5fae",
+      "ideology": "neutral",
+      "capitalRegionId": "haiti",
+      "territories": ["haiti"]
+    },
+    {
+      "code": "DOM",
+      "name": "Dominican Republic",
+      "flag": "do",
+      "color": "#cf7f4f",
+      "ideology": "neutral",
+      "capitalRegionId": "dominican_republic",
+      "territories": ["dominican_republic"]
+    },
+    {
+      "code": "COL",
+      "name": "Colombia",
+      "flag": "co",
+      "color": "#e3cb52",
+      "ideology": "democratic",
+      "capitalRegionId": "bogota",
+      "territories": ["colombia"]
+    },
+    {
+      "code": "VEN",
+      "name": "Venezuela",
+      "flag": "ve",
+      "color": "#b5704a",
+      "ideology": "neutral",
+      "capitalRegionId": "caracas",
+      "territories": ["venezuela"]
+    },
+    {
+      "code": "ECU",
+      "name": "Ecuador",
+      "flag": "ec",
+      "color": "#e0a070",
+      "ideology": "neutral",
+      "capitalRegionId": "ecuador",
+      "territories": ["ecuador"]
+    },
+    {
+      "code": "PER",
+      "name": "Peru",
+      "flag": "pe",
+      "color": "#c9596a",
+      "ideology": "neutral",
+      "capitalRegionId": "lima",
+      "territories": ["peru"]
+    },
+    {
+      "code": "BOL",
+      "name": "Bolivia",
+      "flag": "bo",
+      "color": "#7fae4f",
+      "ideology": "neutral",
+      "capitalRegionId": "la_paz",
+      "territories": ["bolivia"]
+    },
+    {
+      "code": "PRY",
+      "name": "Paraguay",
+      "flag": "py",
+      "color": "#5a78b8",
+      "ideology": "neutral",
+      "capitalRegionId": "paraguay",
+      "territories": ["paraguay"]
+    },
+    {
+      "code": "URY",
+      "name": "Uruguay",
+      "flag": "uy",
+      "color": "#8fc4e6",
+      "ideology": "neutral",
+      "capitalRegionId": "uruguay",
+      "territories": ["uruguay"]
+    },
+    {
+      "code": "ARG",
+      "name": "Argentina",
+      "flag": "ar",
+      "color": "#6fa8dc",
+      "ideology": "neutral",
+      "capitalRegionId": "buenos_aires",
+      "territories": ["argentina"]
+    },
+    {
+      "code": "CHL",
+      "name": "Chile",
+      "flag": "cl",
+      "color": "#a85a78",
+      "ideology": "democratic",
+      "capitalRegionId": "santiago",
+      "territories": ["chile"]
+    },
+    {
+      "code": "BRA",
+      "name": "Brazil",
+      "flag": "br",
+      "color": "#3f9a55",
+      "ideology": "neutral",
+      "capitalRegionId": "rio_de_janeiro",
+      "territories": ["brazil"]
+    }
+  ]
+}

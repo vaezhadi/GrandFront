@@ -122,9 +122,9 @@ describe("<atlas-map>", () => {
 
   it("selects the clicked pin's map and marks the selected pin", async () => {
     pin("Japan")!.click();
-    expect(selected).toEqual([GameMapType.Japan]);
+    expect(selected).toEqual([GameMapType.GiantWorldMap]);
 
-    atlas.selectedMap = GameMapType.Japan;
+    atlas.selectedMap = GameMapType.GiantWorldMap;
     await atlas.updateComplete;
     expect(pin("Japan")!.getAttribute("aria-pressed")).toBe("true");
     expect(pin("Korea")!.getAttribute("aria-pressed")).toBe("false");
@@ -224,7 +224,7 @@ describe("<map-details>", () => {
     return details;
   }
 
-  const world = maps.find((m) => m.type === GameMapType.World)!;
+  const world = maps.find((m) => m.type === GameMapType.GiantWorldMap)!;
 
   it("stays empty for a map without author or description", async () => {
     const bare = { ...world, author: undefined, descriptionKey: undefined };

@@ -13,6 +13,7 @@
 
 import type { MapLayer } from "@openfront/engine-api/game/MapFiles";
 import type { Config } from "@openfront/engine-lib/configuration/Config";
+import type { RegionGrid } from "@openfront/engine-lib/regions/RegionGrid";
 import { all, type Cleanup, on } from "../../Lifecycle";
 import type { SpiralRibbon } from "../frame/SpiralTrails";
 import type {
@@ -68,6 +69,11 @@ export class MapRenderer {
   private layerVisibility = new Map<string, boolean>();
   private layerAlpha = new Map<string, number>();
   private layerDestroyedMasks = new Map<string, Uint8Array>();
+  // Region overlay state that survives context loss.
+  private storedRegionGrid: RegionGrid | null = null;
+  private regionVisible = true;
+  private regionHighlight = 0;
+  private regionHovered = 0;
 
   /**
    * Called after a lost WebGL context is restored and the renderer has been
@@ -185,6 +191,12 @@ export class MapRenderer {
     // re-upload, and either failure makes this restore a failed one.
     let failure: unknown = null;
     try {
+      this.restoreRegions();
+    } catch (err) {
+      failure = err;
+      console.error("[Renderer] region overlay restore failed", err);
+    }
+    try {
       this.restoreMapLayers();
     } catch (err) {
       failure = err;
@@ -208,6 +220,14 @@ export class MapRenderer {
           },
     );
   };
+
+  private restoreRegions(): void {
+    if (!this.storedRegionGrid) return;
+    this.renderer?.setRegionGrid(this.storedRegionGrid);
+    this.renderer?.setRegionVisible(this.regionVisible);
+    this.renderer?.setRegionHighlight(this.regionHighlight);
+    this.renderer?.setRegionHovered(this.regionHovered);
+  }
 
   private restoreMapLayers(): void {
     if (this.storedLayers.length === 0 || this.storedLayerImages.size === 0) {
@@ -428,6 +448,36 @@ export class MapRenderer {
     for (const [id, mask] of this.layerDestroyedMasks) {
       this.renderer?.setLayerDestroyedMask(id, mask);
     }
+  }
+
+  // ---- Region overlay ----
+
+  /**
+   * Upload the mod region grid (one uint16 per tile) and show the region
+   * overlay. Safe to call before the renderer exists; it is re-applied on
+   * context restore.
+   */
+  setRegionGrid(grid: RegionGrid): void {
+    this.storedRegionGrid = grid;
+    this.renderer?.setRegionGrid(grid);
+  }
+
+  /** Toggle the region overlay. */
+  setRegionVisible(visible: boolean): void {
+    this.regionVisible = visible;
+    this.renderer?.setRegionVisible(visible);
+  }
+
+  /** Selected region number (0 = none). */
+  setRegionHighlight(regionNumber: number): void {
+    this.regionHighlight = regionNumber;
+    this.renderer?.setRegionHighlight(regionNumber);
+  }
+
+  /** Hovered region number (0 = none). */
+  setRegionHovered(regionNumber: number): void {
+    this.regionHovered = regionNumber;
+    this.renderer?.setRegionHovered(regionNumber);
   }
 
   /** Toggle visibility of a single map layer. */

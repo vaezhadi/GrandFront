@@ -45,7 +45,7 @@ function publicLobby(gameID: string): PublicGameInfo {
     numClients: 3,
     publicGameType: "ffa",
     gameConfig: {
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMode: GameMode.FFA,
       maxPlayers: 8,
     } as unknown as GameConfig,
@@ -258,18 +258,21 @@ describe("the multiplayer gate at its real call sites", () => {
     expect(hostOpen).toHaveBeenCalled();
   });
 
-  it("never gates the single-player card", async () => {
-    const solo = vi.fn();
-    (
-      document.querySelector("single-player-modal") as HTMLElement & {
-        open: unknown;
-      }
-    ).open = solo;
+  it("never gates the play card: the 1936 game needs no game server", async () => {
+    // Play opens GrandFront 1936, which runs entirely in the client: an
+    // update downloading, or an unreachable backend, is no reason to refuse
+    // it.
+    window.location.hash = "";
+    const play = document.querySelector<HTMLButtonElement>(
+      'button[data-action="grandfront"]',
+    );
+    expect(play).not.toBeNull();
 
     await setUpdateState({ status: "downloading", bytes: 1, total: 100 });
     clickEveryButton();
 
-    expect(solo).toHaveBeenCalled();
+    expect(window.location.hash).toBe("#grandfront");
+    expect(play!.getAttribute("aria-disabled")).toBe("false");
   });
 });
 

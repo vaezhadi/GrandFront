@@ -135,7 +135,7 @@ export class HelpModal extends BaseModal {
             <button
               class="shrink-0 hover:bg-white/5 px-6 py-2 text-xs font-bold transition-all duration-200 rounded-lg uppercase tracking-widest bg-malibu-blue/20 text-aquarius border border-malibu-blue/30 shadow-[var(--shadow-malibu-blue)]"
               @click=${() =>
-                document.dispatchEvent(new CustomEvent("start-tutorial"))}
+                document.dispatchEvent(new CustomEvent("start-solo-guide"))}
             >
               ${translateText("help_modal.in_game_tutorial_start")}
             </button>

@@ -64,7 +64,7 @@ function lobby(gameID: string, publicGameType: PublicGameType): PublicGameInfo {
     numClients: 3,
     publicGameType,
     gameConfig: {
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMode: GameMode.FFA,
       maxPlayers: 8,
     } as unknown as GameConfig,

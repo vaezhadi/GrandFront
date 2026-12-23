@@ -238,151 +238,178 @@ function expectExported(e: Editor, s: Shipped): void {
   }
 }
 
-describe("terrain edits reproduce a stock map's files", () => {
-  // Tutorial and More Than Luck are two of the stock maps whose minimap
-  // the generator didn't change after downscaling (see the Germany test).
-  // map16x is downscaled from map4x, so the export reproduces it on every
-  // map whose map4x the editor reproduces: alps, choppingblock, hawaii,
-  // labyrinth, morethanluck, sierpinski, thebox, tourney1-4, tradersdream,
-  // tutorial and warshipwarship (15 of the 148 stock maps), and on 14 more
-  // whose map4x differs only by islands too small to last to map16x. The
-  // other maps' map16x inherit their map4x's difference (see the map16x
-  // test below).
-  test("Tutorial, painted as many overlapping strokes in shuffled order", async () => {
-    const s = shipped("tutorial");
-    const { width: w, height: h } = s.manifest.map;
-    const e = await blankEditor(s);
-    const random = new PseudoRandom(873);
+// These reproduce a stock map's own files byte for byte, which needs small maps
+// with the awkward terrain: impassable fields, water enclosed by land, islands
+// the generator dropped from a minimap. The repo now ships only the giant world
+// map, so the fixtures live on only if such a map is added back under
+// resources/maps; until then this suite has nothing to compare against.
+const FIXTURE_MAPS = [
+  "tutorial",
+  "morethanluck",
+  "germany",
+  "archipelagosea",
+  "onion",
+] as const;
+const hasFixtureMaps = FIXTURE_MAPS.every((name) =>
+  fs.existsSync(
+    path.join(__dirname, "../../../resources/maps", name, "manifest.json"),
+  ),
+);
 
-    // Scribble first, ending each stroke, so the strokes that follow paint
-    // over every kind of terrain and the full pass runs on many shapes.
-    for (let i = 0; i < 40; i++) {
-      const tiles = disc(
-        w,
-        h,
-        random.nextInt(0, w),
-        random.nextInt(0, h),
-        random.nextInt(1, 25),
-      );
-      const kind = random.nextInt(0, 3);
-      const value =
-        kind === 0 ? 0 : kind === 1 ? 0x80 | random.nextInt(0, 31) : IMPASSABLE;
-      e.apply(setTerrain(tiles, new Array<number>(tiles.length).fill(value)));
-      e.apply({ type: "end_terrain_edit" });
-    }
+describe.skipIf(!hasFixtureMaps)(
+  "terrain edits reproduce a stock map's files",
+  () => {
+    // Tutorial and More Than Luck are two of the stock maps whose minimap
+    // the generator didn't change after downscaling (see the Germany test).
+    // map16x is downscaled from map4x, so the export reproduces it on every
+    // map whose map4x the editor reproduces: alps, choppingblock, hawaii,
+    // labyrinth, morethanluck, sierpinski, thebox, tourney1-4, tradersdream,
+    // tutorial and warshipwarship (15 of the 148 stock maps), and on 14 more
+    // whose map4x differs only by islands too small to last to map16x. The
+    // other maps' map16x inherit their map4x's difference (see the map16x
+    // test below).
+    test("Tutorial, painted as many overlapping strokes in shuffled order", async () => {
+      const s = shipped("tutorial");
+      const { width: w, height: h } = s.manifest.map;
+      const e = await blankEditor(s);
+      const random = new PseudoRandom(873);
 
-    // Then the map, as overlapping discs covering it, in shuffled order
-    // and as one stroke.
-    const step = 12;
-    const strokes: TileRef[][] = [];
-    for (let cy = 0; cy < h + step; cy += step) {
-      for (let cx = 0; cx < w + step; cx += step) {
-        strokes.push(disc(w, h, cx, cy, step));
+      // Scribble first, ending each stroke, so the strokes that follow paint
+      // over every kind of terrain and the full pass runs on many shapes.
+      for (let i = 0; i < 40; i++) {
+        const tiles = disc(
+          w,
+          h,
+          random.nextInt(0, w),
+          random.nextInt(0, h),
+          random.nextInt(1, 25),
+        );
+        const kind = random.nextInt(0, 3);
+        const value =
+          kind === 0
+            ? 0
+            : kind === 1
+              ? 0x80 | random.nextInt(0, 31)
+              : IMPASSABLE;
+        e.apply(setTerrain(tiles, new Array<number>(tiles.length).fill(value)));
+        e.apply({ type: "end_terrain_edit" });
       }
-    }
-    for (const tiles of random.shuffleArray(strokes)) {
-      e.apply(
-        setTerrain(
-          tiles,
-          tiles.map((t) => authored(s.map[t])),
-        ),
+
+      // Then the map, as overlapping discs covering it, in shuffled order
+      // and as one stroke.
+      const step = 12;
+      const strokes: TileRef[][] = [];
+      for (let cy = 0; cy < h + step; cy += step) {
+        for (let cx = 0; cx < w + step; cx += step) {
+          strokes.push(disc(w, h, cx, cy, step));
+        }
+      }
+      for (const tiles of random.shuffleArray(strokes)) {
+        e.apply(
+          setTerrain(
+            tiles,
+            tiles.map((t) => authored(s.map[t])),
+          ),
+        );
+      }
+      // The local repairs are exact but for the ocean bit, which waits for
+      // the end of the stroke. (The map has no water body without a coast.)
+      expect(differences(e.terrain(), s.map, OCEAN_BIT)).toBe(0);
+      expect(differences(e.miniTerrain(), s.map4x, OCEAN_BIT)).toBe(0);
+
+      e.apply({ type: "end_terrain_edit" });
+      expectShipped(e, s);
+      expectExported(e, s);
+    });
+
+    test("More Than Luck, with impassable terrain, as one stroke", async () => {
+      const s = shipped("morethanluck");
+      const e = await blankEditor(s);
+      paintShipped(e, s);
+      expect(differences(e.terrain(), s.map, OCEAN_BIT)).toBe(0);
+      expect(differences(e.miniTerrain(), s.map4x, OCEAN_BIT)).toBe(0);
+      e.apply({ type: "end_terrain_edit" });
+      expectShipped(e, s);
+      expectExported(e, s);
+    }, 30_000);
+
+    test("Germany, with water bodies that have no coast: the full map", async () => {
+      // Water enclosed by impassable terrain has no coast: the generator
+      // gives it depth 0, or 10 beside impassable, and only the full pass
+      // can tell. Germany's minimap isn't compared: the generator removed
+      // small islands from it after downscaling, which the editor leaves to
+      // a later tool, so it isn't a function of the full map alone.
+      const s = shipped("germany");
+      const e = await blankEditor(s);
+      paintShipped(e, s);
+      e.apply({ type: "end_terrain_edit" });
+      expect(differences(e.terrain(), s.map)).toBe(0);
+      expect(differences(e.client, s.map)).toBe(0);
+      expect(e.runner.game.numLandTiles()).toBe(s.manifest.map.num_land_tiles);
+      expect(e.clientMap.numLandTiles()).toBe(s.manifest.map.num_land_tiles);
+      // The only stock map with water that has no coast, and a large one.
+    }, 30_000);
+
+    test("map16x is map4x downscaled, as the generator makes it", async () => {
+      // On maps whose map4x the editor doesn't reproduce: the generator
+      // removed small islands from it, which the editor leaves to a later
+      // tool. From the shipped map4x, the editor's map16x is the shipped one
+      // on all 148 stock maps; Germany has water with no coast, whose depth
+      // map16x copies from map4x, and Archipelago Sea the most islands.
+      for (const name of ["germany", "archipelagosea"]) {
+        const s = shipped(name);
+        const e = await editorOn(
+          {
+            map: CustomGameMap,
+            mapSize: GameMapSize.Normal,
+            manifest: s.manifest,
+            mapBin: s.map.slice(),
+            map4xBin: s.map4x.slice(),
+          },
+          s.map.slice(),
+        );
+        const map16x = e.runner.game.downscaleMiniMap();
+        const bytes = new Uint8Array(map16x.width() * map16x.height());
+        for (let t = 0; t < bytes.length; t++) bytes[t] = map16x.terrainByte(t);
+        expect(differences(bytes, s.map16x)).toBe(0);
+        expect(map16x.numLandTiles()).toBe(s.manifest.map16x.num_land_tiles);
+      }
+    }, 30_000);
+
+    test("a stock map's minimap doesn't depend on which tiles were painted", async () => {
+      // The generator removed a small island from Onion's minimap: the
+      // minimap tile (109, 83) is water over four land tiles. Painting one
+      // of them and painting it back must leave the same minimap as not
+      // painting at all.
+      const s = shipped("onion");
+      const stock = () =>
+        editorOn(
+          {
+            map: CustomGameMap,
+            mapSize: GameMapSize.Normal,
+            manifest: s.manifest,
+            mapBin: s.map.slice(),
+            map4xBin: s.map4x.slice(),
+          },
+          s.map.slice(),
+        );
+      const untouched = await stock();
+      untouched.apply({ type: "end_terrain_edit" });
+
+      const painted = await stock();
+      const tile = 167 * s.manifest.map.width + 219;
+      const original = authored(s.map[tile]);
+      painted.apply(setTerrain([tile], [original === 0x80 ? 0x81 : 0x80]));
+      painted.apply(setTerrain([tile], [original]));
+      painted.apply({ type: "end_terrain_edit" });
+
+      expect(differences(painted.miniTerrain(), untouched.miniTerrain())).toBe(
+        0,
       );
-    }
-    // The local repairs are exact but for the ocean bit, which waits for
-    // the end of the stroke. (The map has no water body without a coast.)
-    expect(differences(e.terrain(), s.map, OCEAN_BIT)).toBe(0);
-    expect(differences(e.miniTerrain(), s.map4x, OCEAN_BIT)).toBe(0);
-
-    e.apply({ type: "end_terrain_edit" });
-    expectShipped(e, s);
-    expectExported(e, s);
-  });
-
-  test("More Than Luck, with impassable terrain, as one stroke", async () => {
-    const s = shipped("morethanluck");
-    const e = await blankEditor(s);
-    paintShipped(e, s);
-    expect(differences(e.terrain(), s.map, OCEAN_BIT)).toBe(0);
-    expect(differences(e.miniTerrain(), s.map4x, OCEAN_BIT)).toBe(0);
-    e.apply({ type: "end_terrain_edit" });
-    expectShipped(e, s);
-    expectExported(e, s);
-  }, 30_000);
-
-  test("Germany, with water bodies that have no coast: the full map", async () => {
-    // Water enclosed by impassable terrain has no coast: the generator
-    // gives it depth 0, or 10 beside impassable, and only the full pass
-    // can tell. Germany's minimap isn't compared: the generator removed
-    // small islands from it after downscaling, which the editor leaves to
-    // a later tool, so it isn't a function of the full map alone.
-    const s = shipped("germany");
-    const e = await blankEditor(s);
-    paintShipped(e, s);
-    e.apply({ type: "end_terrain_edit" });
-    expect(differences(e.terrain(), s.map)).toBe(0);
-    expect(differences(e.client, s.map)).toBe(0);
-    expect(e.runner.game.numLandTiles()).toBe(s.manifest.map.num_land_tiles);
-    expect(e.clientMap.numLandTiles()).toBe(s.manifest.map.num_land_tiles);
-    // The only stock map with water that has no coast, and a large one.
-  }, 30_000);
-
-  test("map16x is map4x downscaled, as the generator makes it", async () => {
-    // On maps whose map4x the editor doesn't reproduce: the generator
-    // removed small islands from it, which the editor leaves to a later
-    // tool. From the shipped map4x, the editor's map16x is the shipped one
-    // on all 148 stock maps; Germany has water with no coast, whose depth
-    // map16x copies from map4x, and Archipelago Sea the most islands.
-    for (const name of ["germany", "archipelagosea"]) {
-      const s = shipped(name);
-      const e = await editorOn(
-        {
-          map: CustomGameMap,
-          mapSize: GameMapSize.Normal,
-          manifest: s.manifest,
-          mapBin: s.map.slice(),
-          map4xBin: s.map4x.slice(),
-        },
-        s.map.slice(),
-      );
-      const map16x = e.runner.game.downscaleMiniMap();
-      const bytes = new Uint8Array(map16x.width() * map16x.height());
-      for (let t = 0; t < bytes.length; t++) bytes[t] = map16x.terrainByte(t);
-      expect(differences(bytes, s.map16x)).toBe(0);
-      expect(map16x.numLandTiles()).toBe(s.manifest.map16x.num_land_tiles);
-    }
-  }, 30_000);
-
-  test("a stock map's minimap doesn't depend on which tiles were painted", async () => {
-    // The generator removed a small island from Onion's minimap: the
-    // minimap tile (109, 83) is water over four land tiles. Painting one
-    // of them and painting it back must leave the same minimap as not
-    // painting at all.
-    const s = shipped("onion");
-    const stock = () =>
-      editorOn(
-        {
-          map: CustomGameMap,
-          mapSize: GameMapSize.Normal,
-          manifest: s.manifest,
-          mapBin: s.map.slice(),
-          map4xBin: s.map4x.slice(),
-        },
-        s.map.slice(),
-      );
-    const untouched = await stock();
-    untouched.apply({ type: "end_terrain_edit" });
-
-    const painted = await stock();
-    const tile = 167 * s.manifest.map.width + 219;
-    const original = authored(s.map[tile]);
-    painted.apply(setTerrain([tile], [original === 0x80 ? 0x81 : 0x80]));
-    painted.apply(setTerrain([tile], [original]));
-    painted.apply({ type: "end_terrain_edit" });
-
-    expect(differences(painted.miniTerrain(), untouched.miniTerrain())).toBe(0);
-    expect(differences(painted.terrain(), s.map)).toBe(0);
-  });
-});
+      expect(differences(painted.terrain(), s.map)).toBe(0);
+    });
+  },
+);
 
 describe("set_terrain and end_terrain_edit", () => {
   const ADD_FRANCE: EditorCommand = {

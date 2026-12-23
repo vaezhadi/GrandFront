@@ -280,7 +280,7 @@ describe("GameModeSelector lobby feed while the desktop session is gated", () =>
             numClients: 1,
             publicGameType: "ffa",
             gameConfig: {
-              gameMap: "World",
+              gameMap: "Giant World Map",
               gameMode: "Free For All",
               maxPlayers: 8,
             },
@@ -310,7 +310,7 @@ describe("GameModeSelector lobby feed while the desktop session is gated", () =>
             numClients: 1,
             publicGameType: "ffa",
             gameConfig: {
-              gameMap: "World",
+              gameMap: "Giant World Map",
               gameMode: "Free For All",
               maxPlayers: 8,
             },

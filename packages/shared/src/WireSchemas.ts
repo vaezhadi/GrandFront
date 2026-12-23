@@ -1,4 +1,5 @@
 import { GameMapSize } from "@openfront/engine-api/game/GameTypes";
+import type { GameMapType } from "@openfront/engine-api/game/Maps.gen";
 import {
   ArchivedPlayerStatsSchema,
   PlayerStatsSchema,
@@ -961,9 +962,16 @@ const ArchivedPlayerRecordSchema = PlayerRecordSchema.extend({
 export const ArchivedAnalyticsRecordSchema = AnalyticsRecordSchema.extend({
   info: GameEndInfoSchema.extend({
     config: GameConfigSchema.extend({
+      // Maps come and go: a record names the map its build had, so any name
+      // reads back. The cast is deliberate — the name is shown, never used to
+      // load a map — and it keeps this schema's inferred type identical to the
+      // strict one's.
       gameMap: z.preprocess(
         (value) => (typeof value === "string" ? value.trim() : value),
-        GameConfigSchema.shape.gameMap,
+        z
+          .string()
+          .min(1)
+          .transform((name) => name as GameMapType),
       ),
       // predates configurable nation count
       nations: GameConfigSchema.shape.nations

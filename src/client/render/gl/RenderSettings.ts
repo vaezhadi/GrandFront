@@ -49,6 +49,7 @@ export interface RenderSettings {
   passEnabled: {
     terrain: boolean;
     territory: boolean;
+    region: boolean;
     borderCompute: boolean;
     borderStamp: boolean;
     trail: boolean;

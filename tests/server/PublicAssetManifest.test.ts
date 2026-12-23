@@ -481,6 +481,47 @@ describe("PublicAssetManifest", () => {
     }
   });
 
+  test("hashes a mod's runtime files and never its sources", async () => {
+    const { resourcesDir, outDir } = await createTempResources();
+    const modsRoot = path.join(tempDir!, "repo");
+    const modBase = path.join(modsRoot, "mods", "base");
+    await fs.mkdir(path.join(modBase, "source"), { recursive: true });
+    await fs.writeFile(path.join(modBase, "regions.json"), "[]\n");
+    await fs.writeFile(
+      path.join(modBase, "region-grid.bin"),
+      Buffer.from("GFRG"),
+    );
+    await fs.writeFile(path.join(modBase, "scenario_1936.json"), "{}\n");
+    await fs.writeFile(path.join(modBase, "divisions.json"), "{}\n");
+    await fs.writeFile(path.join(modBase, "source", "regions.json"), "[]\n");
+
+    const assetManifest = buildPublicAssetManifest([resourcesDir], {
+      modsRoot,
+    });
+
+    expect(assetManifest["mods/base/regions.json"]).toMatch(
+      /^\/_assets\/mods\/base\/regions\.[0-9a-f]+\.json$/,
+    );
+    expect(assetManifest["mods/base/region-grid.bin"]).toMatch(
+      /^\/_assets\/mods\/base\/region-grid\.[0-9a-f]+\.bin$/,
+    );
+    expect(assetManifest["mods/base/scenario_1936.json"]).toMatch(
+      /^\/_assets\/mods\/base\/scenario_1936\.[0-9a-f]+\.json$/,
+    );
+    expect(assetManifest["mods/base/divisions.json"]).toMatch(
+      /^\/_assets\/mods\/base\/divisions\.[0-9a-f]+\.json$/,
+    );
+    // Generator inputs stay off the CDN.
+    expect(assetManifest["mods/base/source/regions.json"]).toBeUndefined();
+
+    createHashedPublicAssetFiles([resourcesDir], outDir, assetManifest, {
+      modsRoot,
+    });
+    expect(
+      await emitHashedAsset(outDir, assetManifest["mods/base/regions.json"]),
+    ).toBe("[]\n");
+  });
+
   test("ships only inert FFA tier SVGs", async () => {
     for (const asset of FFA_TIER_ART) {
       const svg = await fs.readFile(path.resolve("resources", asset), "utf8");

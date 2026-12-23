@@ -1,4 +1,3 @@
-import { GameMapType } from "@openfront/engine-api/game/GameTypes";
 import type { PlayerCosmetics } from "@openfront/shared/WireSchemas";
 import { render } from "lit";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -386,24 +385,6 @@ describe("SinglePlayerModal start feedback", () => {
     internals(modal).onOpen();
 
     expect(cosmeticsMocks.prewarmCosmetics).toHaveBeenCalledTimes(1);
-  });
-
-  it("prewarms cosmetics on the tutorial path, which never opens the modal", async () => {
-    await modal.startTutorial();
-
-    expect(cosmeticsMocks.prewarmCosmetics).toHaveBeenCalled();
-    expect(joins).toHaveLength(1);
-  });
-
-  it("starts the tutorial on the Tutorial map with the tutorial flag", async () => {
-    await modal.startTutorial();
-
-    const config = joins[0].detail.gameStartInfo.config;
-    expect(config.gameMap).toBe(GameMapType.Tutorial);
-    expect(config.tutorial).toBe(true);
-    expect(config.bots).toBe(0);
-    expect(config.nations).toBe("default");
-    expect(config.startingGold).toBe(750_000);
   });
 
   it("starts a default solo game with the guide back on", async () => {

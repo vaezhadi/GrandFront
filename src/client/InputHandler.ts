@@ -7,6 +7,7 @@ import {
 } from "@openfront/engine-api/game/GameTypes";
 import { EventBus, GameEvent } from "@openfront/shared/EventBus";
 import { favoriteSlotForKey } from "./EmojiKeys";
+import { isScenarioGame } from "./grandfront/ScenarioMode";
 import { all, type Cleanup, on } from "./Lifecycle";
 import { Platform } from "./Platform";
 import { UIState } from "./UIState";
@@ -890,6 +891,25 @@ export class InputHandler {
           return;
         }
 
+        // A 1936 scenario game pauses on Space, as strategy games do, and the
+        // alternate view it usually holds moves to V. A stock game keeps both
+        // bindings exactly as shipped.
+        if (isScenarioGame()) {
+          if (e.code === "Space") {
+            e.preventDefault();
+            if (!e.repeat) this.eventBus.emit(new TogglePauseIntentEvent());
+            return;
+          }
+          if (e.code === "KeyV") {
+            e.preventDefault();
+            if (!this.alternateView) {
+              this.alternateView = true;
+              this.eventBus.emit(new AlternateViewEvent(true));
+            }
+            return;
+          }
+        }
+
         // The emoji menu key works on keydown, unlike most keybinds, so a
         // favorite key typed right after it (before it is released) already
         // goes to the table instead of panning the map. Pressed again, it
@@ -1079,6 +1099,13 @@ export class InputHandler {
         }
 
         this.shiftHeld = e.shiftKey;
+
+        // V is the 1936 scenario's alternate view, held like Space is in a
+        // stock game; releasing it drops back to the normal view.
+        if (isScenarioGame() && e.code === "KeyV" && this.alternateView) {
+          this.alternateView = false;
+          this.eventBus.emit(new AlternateViewEvent(false));
+        }
 
         // When meta (Cmd on macOS) is released, any keys released while Cmd was
         // held will have had their keyup swallowed by the browser (e.g. Cmd+Plus

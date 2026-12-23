@@ -39,11 +39,11 @@ import { testGameConfig } from "./util/Wire";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// The real World manifest, so the game gets exactly the nations a live World
-// game does (the record derives the count from Maps.gen).
+// The real world manifest, so the game gets exactly the nations a live game
+// does (the record derives the count from Maps.gen).
 const worldManifest = JSON.parse(
   fs.readFileSync(
-    path.join(__dirname, "../resources/maps/world/manifest.json"),
+    path.join(__dirname, "../resources/maps/giantworldmap/manifest.json"),
     "utf8",
   ),
 ) as MapManifest;
@@ -152,7 +152,7 @@ const teamConfig = (
   overrides: Partial<GameConfig> = {},
 ) =>
   testGameConfig({
-    gameMap: GameMapType.World,
+    gameMap: GameMapType.GiantWorldMap,
     gameMode: GameMode.Team,
     playerTeams,
     ...overrides,
@@ -160,7 +160,7 @@ const teamConfig = (
 
 describe("recorded teams (match telemetry)", () => {
   it("assumes Maps.gen's nation count matches the World manifest", () => {
-    const world = maps.find((m) => m.type === GameMapType.World)!;
+    const world = maps.find((m) => m.type === GameMapType.GiantWorldMap)!;
     expect(world.defaultNationCount).toBe(worldManifest.nations.length);
   });
 
