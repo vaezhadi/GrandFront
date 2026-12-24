@@ -25,7 +25,12 @@ function source(overrides: Partial<CountrySource> = {}): CountrySource {
     me: false,
     allied: false,
     atWar: false,
-    country: { code: "GER", ideology: "fascist", major: true },
+    country: {
+      code: "GER",
+      ideology: "fascist",
+      major: true,
+      flag: "Germany_(1935-1945)",
+    },
     neighbor: false,
     ...overrides,
   };
@@ -75,6 +80,17 @@ describe("the diplomacy list", () => {
       major: true,
       relation: "neutral",
     });
+  });
+
+  it("carries the mod's flag stem onto the entry, and null without a country", () => {
+    // The stem is the mod's data (`ScenarioCountry.flag`); the menu only
+    // resolves it to `flags/<stem>.svg` for display.
+    expect(countryEntries([source()])[0].flag).toBe("Germany_(1935-1945)");
+    expect(countryEntries([source({ country: null })])[0].flag).toBeNull();
+    expect(
+      countryEntries([source({ country: { code: "FRA", ideology: "x" } })])[0]
+        .flag,
+    ).toBeNull();
   });
 
   it("puts me first, then wars, then allies, then the largest", () => {

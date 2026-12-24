@@ -26,6 +26,12 @@ export interface CountryEntry {
   code: string;
   /** Territory colour, as `#rrggbb`. */
   color: string;
+  /**
+   * The scenario country's flag stem (`resources/flags/<flag>.svg`), or
+   * null for a player the mod does not know. Mod data, never hardcoded:
+   * surfaces resolve it through `flagUrl`.
+   */
+  flag: string | null;
   /** The scenario country's ideology, or "" for a player the mod lacks. */
   ideology: string;
   /** A power the picker offers first. */
@@ -51,6 +57,8 @@ export interface CountrySource {
     code: string;
     ideology: string;
     major?: boolean;
+    /** The mod's flag stem for this country, when it declares one. */
+    flag?: string | null;
   } | null;
   neighbor: boolean;
 }
@@ -97,6 +105,7 @@ export function countryEntries(sources: CountrySource[]): CountryEntry[] {
       name: source.name,
       code: source.country?.code ?? source.name.slice(0, 3).toUpperCase(),
       color: source.color || "#666666",
+      flag: source.country?.flag ?? null,
       ideology: source.country?.ideology ?? "",
       major: source.country?.major === true,
       neighbor: source.neighbor,

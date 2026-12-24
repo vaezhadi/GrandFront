@@ -8,8 +8,9 @@
  */
 
 import type { ScenarioCountry } from "@openfront/engine-api/regions/RegionSchemas";
-import { LitElement, html, nothing } from "lit";
+import { LitElement, html, nothing, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
+import { flagUrl } from "../scenario/FlagUrl";
 
 @customElement("grandfront-picker")
 export class GrandFrontPicker extends LitElement {
@@ -94,10 +95,10 @@ export class GrandFrontPicker extends LitElement {
                 </div>`
               : html`
                   <div class="flex items-center gap-2">
-                    <span
-                      class="h-3.5 w-3.5 shrink-0 rounded-full border border-white/40"
-                      style="background-color: ${this.preview.color}"
-                    ></span>
+                    ${this.flagImg(
+                      this.preview,
+                      "h-5 w-8 shrink-0 rounded-[2px] border border-white/40 object-cover",
+                    )}
                     <span class="min-w-0 flex-1 truncate text-sm font-semibold"
                       >${this.preview.name}</span
                     >
@@ -118,6 +119,21 @@ export class GrandFrontPicker extends LitElement {
     `;
   }
 
+  /**
+   * The country's flag, resolved from the mod's own `flag` stem — never
+   * a code-side mapping. A country whose stem makes no valid path falls
+   * back to its map colour dot.
+   */
+  private flagImg(country: ScenarioCountry, cls: string): TemplateResult {
+    const url = flagUrl(country.flag ?? null);
+    return url === null
+      ? html`<span
+          class="h-3 w-3 shrink-0 rounded-full border border-white/30"
+          style="background-color: ${country.color}"
+        ></span>`
+      : html`<img class=${cls} src=${url} alt="" loading="lazy" />`;
+  }
+
   private renderRow(country: ScenarioCountry) {
     const picked = this.preview?.code === country.code;
     return html`
@@ -127,10 +143,10 @@ export class GrandFrontPicker extends LitElement {
         }"
         @click=${() => this.onPick(country.code)}
       >
-        <span
-          class="h-3 w-3 shrink-0 rounded-full border border-white/30"
-          style="background-color: ${country.color}"
-        ></span>
+        ${this.flagImg(
+          country,
+          "h-4 w-6 shrink-0 rounded-[2px] border border-black/60 object-cover",
+        )}
         <span class="min-w-0 flex-1 truncate text-[13px] font-medium"
           >${country.name}</span
         >

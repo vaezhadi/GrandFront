@@ -57,6 +57,7 @@ import {
   getBaseMod,
   onBaseModLoaded,
 } from "../../regions/BaseMod";
+import { flagUrl } from "../../scenario/FlagUrl";
 import { GameView } from "../../view";
 import type { PlayerView } from "../../view/PlayerView";
 import { icon, type IconName } from "../grandfront/Icons";
@@ -338,6 +339,9 @@ export class CountryMenu extends LitElement implements Controller {
     // The scenario's own name and colour: the picked country as the picker
     // showed it, not whatever alias the player wears in the stock HUD.
     const color = country?.color ?? me.territoryColor().toHex();
+    // The mod's flag stem for the picked country; null keeps the crest
+    // tile for a player the mod does not know.
+    const flag = flagUrl(country?.flag ?? null);
     const atWar = wars.length > 0;
 
     return html`
@@ -346,16 +350,27 @@ export class CountryMenu extends LitElement implements Controller {
           <!-- The country strip -->
           <div class="flex items-center gap-2.5 px-2.5 py-2">
             <div
-              class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-gf-brass-dim/70 shadow-inner"
+              class="relative flex h-11 ${
+                flag === null ? "w-11" : "w-[60px]"
+              } shrink-0 items-center justify-center overflow-hidden rounded-sm border border-gf-brass-dim/70 shadow-inner"
               style="background: linear-gradient(160deg, ${color} 0%, ${color}bb 55%, #00000066 100%)"
               title=${country?.name ?? me.displayName()}
             >
-              <img
-                class="gf-emblem absolute inset-0 h-full w-full object-contain p-0.5"
-                src=${assetUrl("images/grandfront/textures/emblem.png")}
-                alt=""
-                aria-hidden="true"
-              />
+              ${
+                flag === null
+                  ? html`<img
+                      class="gf-emblem absolute inset-0 h-full w-full object-contain p-0.5"
+                      src=${assetUrl("images/grandfront/textures/emblem.png")}
+                      alt=""
+                      aria-hidden="true"
+                    />`
+                  : html`<img
+                      class="gf-flag absolute inset-0 h-full w-full object-contain p-0.5"
+                      src=${flag}
+                      alt=""
+                      aria-hidden="true"
+                    />`
+              }
               ${
                 this.codeOf(me) === ""
                   ? nothing
@@ -554,12 +569,23 @@ export class CountryMenu extends LitElement implements Controller {
   }
 
   private warRow(row: CountryEntry): TemplateResult {
+    const flag = flagUrl(row.flag);
     return html`
       <div class="gf-row">
-        <span
-          class="h-2.5 w-2.5 shrink-0 rounded-sm border border-black/60"
-          style="background-color: ${row.color}"
-        ></span>
+        ${
+          flag === null
+            ? html`<span
+                class="h-2.5 w-2.5 shrink-0 rounded-sm border border-black/60"
+                style="background-color: ${row.color}"
+              ></span>`
+            : html`<img
+                class="gf-flag h-4 w-6 shrink-0 rounded-[2px] border border-black/60 object-cover"
+                src=${flag}
+                alt=""
+                title=${row.name}
+                loading="lazy"
+              />`
+        }
         <span class="min-w-0 flex-1 truncate text-[11px]">${row.name}</span>
         <span class="text-[10px] tabular-nums text-gf-text-faint"
           >${renderNumber(row.tiles)} tiles</span
@@ -641,13 +667,24 @@ export class CountryMenu extends LitElement implements Controller {
           : row.relation === "me"
             ? html`<span class="gf-chip gf-chip--brass">you</span>`
             : nothing;
+    const flag = flagUrl(row.flag);
     return html`
       <div class="gf-row">
-        <span
-          class="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-black/60 text-[8px] font-bold text-white/90"
-          style="background-color: ${row.color}"
-          >${row.code.slice(0, 3)}</span
-        >
+        ${
+          flag === null
+            ? html`<span
+                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-black/60 text-[8px] font-bold text-white/90"
+                style="background-color: ${row.color}"
+                >${row.code.slice(0, 3)}</span
+              >`
+            : html`<img
+                class="gf-flag h-[18px] w-6 shrink-0 rounded-[2px] border border-black/60 object-cover"
+                src=${flag}
+                alt=""
+                title=${row.name}
+                loading="lazy"
+              />`
+        }
         <span class="min-w-0 flex-1 truncate text-[11px]">${row.name}</span>
         ${relationChip}
         ${

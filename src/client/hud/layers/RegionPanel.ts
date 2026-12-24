@@ -19,6 +19,7 @@
  */
 
 import { renderNumber } from "@openfront/engine-lib/Format";
+import { assetUrl } from "@openfront/shared/AssetUrls";
 import { EventBus } from "@openfront/shared/EventBus";
 import { LitElement, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
@@ -128,6 +129,13 @@ export class RegionPanel extends LitElement implements Controller {
     const isCapital =
       scenarioCountry !== null && scenarioCountry.capitalRegionId === region.id;
     const links = region.neighbors.length + region.seaCrossings.length;
+    // The holder's flag, as the game itself resolved it from the mod's
+    // flag stem (`nationFlag` → cosmetics). No flag on the holder keeps
+    // the territory-colour chip below.
+    const holderFlag =
+      player !== null && player.cosmetics.flag
+        ? assetUrl(player.cosmetics.flag)
+        : null;
 
     return html`
       <div class="gf-panel pointer-events-auto w-68 overflow-hidden">
@@ -151,14 +159,24 @@ export class RegionPanel extends LitElement implements Controller {
         <div class="gf-rule mx-3"></div>
 
         <div class="flex items-center gap-2 px-3 py-2">
-          <span
-            class="size-3 shrink-0 rounded-[2px] border border-black/60"
-            style="background-color: ${
-              player !== null
-                ? player.territoryColor().toHex()
-                : (scenarioCountry?.color ?? "#666")
-            }"
-          ></span>
+          ${
+            holderFlag === null
+              ? html`<span
+                  class="size-3 shrink-0 rounded-[2px] border border-black/60"
+                  style="background-color: ${
+                    player !== null
+                      ? player.territoryColor().toHex()
+                      : (scenarioCountry?.color ?? "#666")
+                  }"
+                ></span>`
+              : html`<img
+                  class="gf-flag h-4 w-6 shrink-0 rounded-[2px] border border-black/60 object-cover"
+                  src=${holderFlag}
+                  alt=""
+                  title=${player?.displayName() ?? ""}
+                  loading="lazy"
+                />`
+          }
           <span class="min-w-0 flex-1 truncate text-[13px] font-medium">
             ${player?.displayName() ?? "Unclaimed"}
           </span>
