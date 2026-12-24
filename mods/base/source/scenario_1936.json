@@ -9,7 +9,7 @@
     {
       "code": "GER",
       "name": "Germany",
-      "flag": "German Empire",
+      "flag": "Germany_(1935-1945)",
       "color": "#5d6066",
       "ideology": "fascist",
       "major": true,
@@ -128,7 +128,7 @@
     {
       "code": "USA",
       "name": "United States",
-      "flag": "us",
+      "flag": "United_States_(1912-1959)",
       "color": "#2f8fc4",
       "ideology": "democratic",
       "major": true,
@@ -138,7 +138,7 @@
     {
       "code": "JPN",
       "name": "Japan",
-      "flag": "Empire of Japan",
+      "flag": "Japan_(1870-1999)",
       "color": "#e8c9a0",
       "ideology": "fascist",
       "major": true,
@@ -148,7 +148,7 @@
     {
       "code": "CHN",
       "name": "China",
-      "flag": "Republic of China",
+      "flag": "Republic_of_China_(1928-1949)",
       "color": "#e0b93b",
       "ideology": "neutral",
       "major": true,
@@ -278,7 +278,7 @@
     {
       "code": "YUG",
       "name": "Yugoslavia",
-      "flag": "yugoslavia",
+      "flag": "Yugoslavia_(1918-1941)",
       "color": "#4a5fa8",
       "ideology": "neutral",
       "capitalRegionId": "serbia",
@@ -416,7 +416,7 @@
     {
       "code": "IRQ",
       "name": "Iraq",
-      "flag": "Kingdom_of_Iraq",
+      "flag": "Kingdom_of_Iraq_(1924-1959)",
       "color": "#a88f5a",
       "ideology": "neutral",
       "capitalRegionId": "baghdad",
@@ -443,7 +443,7 @@
     {
       "code": "OMN",
       "name": "Oman",
-      "flag": "om",
+      "flag": "Muscat_and_Oman_(1856-1970)",
       "color": "#c26a5a",
       "ideology": "neutral",
       "overlord": "GBR",
@@ -490,7 +490,7 @@
     {
       "code": "ZAF",
       "name": "South Africa",
-      "flag": "za",
+      "flag": "South_Africa_(1928-1994)",
       "color": "#b98ac0",
       "ideology": "democratic",
       "overlord": "GBR",
@@ -500,7 +500,7 @@
     {
       "code": "RAJ",
       "name": "British Raj",
-      "flag": "in",
+      "flag": "British_Raj_(1880-1947)",
       "color": "#c65f3b",
       "ideology": "neutral",
       "overlord": "GBR",
@@ -587,7 +587,7 @@
     {
       "code": "MEN",
       "name": "Mengkukuo",
-      "flag": "mn",
+      "flag": "Mengjiang_(1939-1945)",
       "color": "#7f9f6a",
       "ideology": "fascist",
       "overlord": "JPN",
@@ -606,7 +606,7 @@
     {
       "code": "SHX",
       "name": "Shanxi",
-      "flag": "Republic of China",
+      "flag": "Republic_of_China_(1928-1949)",
       "color": "#9fb84a",
       "ideology": "neutral",
       "capitalRegionId": "shanxi",
@@ -624,7 +624,7 @@
     {
       "code": "GXC",
       "name": "Guangxi Clique",
-      "flag": "Republic of China",
+      "flag": "Republic_of_China_(1928-1949)",
       "color": "#5f94b8",
       "ideology": "neutral",
       "capitalRegionId": "guangxi",
@@ -633,7 +633,7 @@
     {
       "code": "YUN",
       "name": "Yunnan",
-      "flag": "Republic of China",
+      "flag": "Republic_of_China_(1928-1949)",
       "color": "#b0728f",
       "ideology": "neutral",
       "capitalRegionId": "yunnan",
@@ -642,7 +642,7 @@
     {
       "code": "SIN",
       "name": "Sinkiang",
-      "flag": "Republic of China",
+      "flag": "Republic_of_China_(1928-1949)",
       "color": "#8fb0a0",
       "ideology": "neutral",
       "capitalRegionId": "dzungaria",
@@ -651,7 +651,7 @@
     {
       "code": "MNG",
       "name": "Mongolia",
-      "flag": "mn",
+      "flag": "Mongolia_(1924-1940)",
       "color": "#8f5a3a",
       "ideology": "communist",
       "overlord": "SOV",
@@ -661,7 +661,7 @@
     {
       "code": "TUV",
       "name": "Tannu Tuva",
-      "flag": "tannutuva",
+      "flag": "Tannu_Tuva_(1930-1933)",
       "color": "#d08a72",
       "ideology": "communist",
       "overlord": "SOV",
@@ -671,7 +671,7 @@
     {
       "code": "CAN",
       "name": "Canada",
-      "flag": "ca",
+      "flag": "Canada_(1921-1957)",
       "color": "#b8554a",
       "ideology": "democratic",
       "overlord": "GBR",
@@ -681,7 +681,7 @@
     {
       "code": "MEX",
       "name": "Mexico",
-      "flag": "mx",
+      "flag": "Mexico_(1934-1968)",
       "color": "#4f9f5f",
       "ideology": "democratic",
       "capitalRegionId": "mexico_city",
@@ -780,7 +780,7 @@
     {
       "code": "VEN",
       "name": "Venezuela",
-      "flag": "ve",
+      "flag": "Venezuela_(1930-1954)",
       "color": "#b5704a",
       "ideology": "neutral",
       "capitalRegionId": "caracas",
@@ -852,7 +852,7 @@
     {
       "code": "BRA",
       "name": "Brazil",
-      "flag": "br",
+      "flag": "Brazil_(1889-1960)",
       "color": "#3f9a55",
       "ideology": "neutral",
       "capitalRegionId": "rio_de_janeiro",
