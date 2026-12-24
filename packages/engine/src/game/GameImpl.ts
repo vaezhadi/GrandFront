@@ -899,6 +899,7 @@ export class GameImpl implements Game {
       who.friends,
       chosenInfo.teamIndex,
       chosenInfo.nationFlag,
+      chosenInfo.nationColor,
     );
     target.setPlayerInfo(updatedChosenInfo);
     target.markDisconnected(false);
@@ -923,6 +924,7 @@ export class GameImpl implements Game {
       pInfo.friends,
       pInfo.teamIndex,
       pInfo.nationFlag,
+      pInfo.nationColor,
     );
     target.setPlayerInfo(updatedBotInfo);
     target.markDisconnected(false);

@@ -23,6 +23,9 @@ export const PlayerInfoSchema = z.object({
   friends: z.array(z.string()),
   teamIndex: z.number().int().nullable(),
   nationFlag: z.string().nullable(),
+  // Optional so snapshots written before scenario colours existed still
+  // parse (they restore with a theme colour, as they did when written).
+  nationColor: z.string().nullable().optional().default(null),
 });
 export type PlayerInfoData = z.infer<typeof PlayerInfoSchema>;
 
@@ -37,6 +40,7 @@ export function playerInfoData(info: PlayerInfo): PlayerInfoData {
     friends: [...info.friends],
     teamIndex: info.teamIndex,
     nationFlag: info.nationFlag,
+    nationColor: info.nationColor,
   };
 }
 
@@ -51,6 +55,7 @@ export function newPlayerInfo(d: PlayerInfoData): PlayerInfo {
     d.friends,
     d.teamIndex,
     d.nationFlag,
+    d.nationColor,
   );
 }
 

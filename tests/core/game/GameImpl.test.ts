@@ -245,6 +245,7 @@ describe("GameImpl", () => {
         [],
         null,
         "fr",
+        "#3971e4",
       ),
     );
     // The clients have seen the nation's name.
@@ -265,6 +266,7 @@ describe("GameImpl", () => {
     expect(defender.info().friends).toEqual(["friend01"]);
     expect(defender.id()).toBe("defender_id");
     expect(defender.info().nationFlag).toBe("fr");
+    expect(defender.info().nationColor).toBe("#3971e4");
     expect((game as GameImpl).findPlayerInfo(defender.id())?.name).toBe(
       "Alice",
     );

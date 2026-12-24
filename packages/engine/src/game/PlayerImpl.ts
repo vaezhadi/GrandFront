@@ -392,6 +392,7 @@ export class PlayerImpl implements Player {
       displayName: this.displayName(),
       clanTag: this.clanTag(),
       nationFlag: this.nationFlag(),
+      nationColor: this.nationColor(),
       id: this.id(),
       team: this.team() ?? undefined,
       smallID: this.smallID(),
@@ -444,6 +445,9 @@ export class PlayerImpl implements Player {
   }
   nationFlag(): string | null {
     return this.playerInfo.nationFlag;
+  }
+  nationColor(): string | null {
+    return this.playerInfo.nationColor;
   }
   clientID(): ClientID | null {
     return this.playerInfo.clientID;

@@ -21,7 +21,7 @@ export const GRANDFRONT_MAP = {
   /** Outside the map, and the impassable peaks: almost black. */
   background: "#0a0e12",
   /** Deep navy water: the map reads as sea first, land second. */
-  ocean: "#131c26",
+  ocean: "#16283d",
   sand: "#8d8869",
   /** Olive plains, muted khaki highlands, cold grey mountains. */
   plains: "#5f6b4e",
@@ -29,13 +29,13 @@ export const GRANDFRONT_MAP = {
   mountain: "#8b8b8b",
   /** Territory fill: terrain stays visible through the political colour. */
   territoryAlpha: 0.66,
-  territorySaturation: 0.86,
+  territorySaturation: 0.9,
   /**
    * Country borders are darkened toward ink: at map scale a border is one
    * tile wide, and a dark edge draws a country's shape much more clearly than
    * its own fill colour does.
    */
-  borderDarken: 0.3,
+  borderDarken: 0.38,
   /** Country names: larger than stock, and drawn further out. */
   nameScaleFactor: 0.55,
   cullThreshold: 0.004,

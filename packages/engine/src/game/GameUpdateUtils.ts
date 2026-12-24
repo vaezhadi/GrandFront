@@ -43,6 +43,7 @@ export function diffPlayerUpdate(
     prev.displayName === next.displayName &&
     prev.clanTag === next.clanTag &&
     prev.nationFlag === next.nationFlag &&
+    prev.nationColor === next.nationColor &&
     prev.team === next.team &&
     prev.smallID === next.smallID &&
     prev.playerType === next.playerType &&
@@ -97,6 +98,7 @@ export function diffPlayerUpdate(
   setIfDifferent("displayName", prev.displayName === next.displayName);
   setIfDifferent("clanTag", prev.clanTag === next.clanTag);
   setIfDifferent("nationFlag", prev.nationFlag === next.nationFlag);
+  setIfDifferent("nationColor", prev.nationColor === next.nationColor);
   setIfDifferent("team", prev.team === next.team);
   setIfDifferent("smallID", prev.smallID === next.smallID);
   setIfDifferent("playerType", prev.playerType === next.playerType);

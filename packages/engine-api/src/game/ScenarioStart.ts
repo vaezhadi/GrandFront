@@ -15,6 +15,10 @@ export interface ScenarioNationStart {
   code: string;
   /** Display name, e.g. "Germany". */
   name: string;
+  /** Flag file stem in resources/flags, without `.svg`; null for none. */
+  flag?: string | null;
+  /** Fixed territory colour (`#rrggbb`) from the scenario's country data. */
+  color?: string | null;
   /** The capital's tile: the spawn tile and the first city. */
   capital: { x: number; y: number };
   /**

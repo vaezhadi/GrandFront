@@ -333,10 +333,16 @@ export class GameView implements GameLike {
       // Replace the local player's name/displayName with their own stored values.
       // This way the user does not know they are being censored. clientID is
       // static — present only on first emission — so this branch only runs once.
+      // Exception: a scenario country has no separate player name — the
+      // engine sent the country's own name (and no clan tag), recognised by
+      // the fixed country colour only scenario nations carry, and that is
+      // what every surface shows.
       if (pu.clientID !== undefined && pu.clientID === this._myClientID) {
-        pu.name = this._myUsername;
-        pu.displayName = myDisplayName;
-        pu.clanTag = this._myClanTag;
+        if (pu.nationColor === undefined || pu.nationColor === null) {
+          pu.name = this._myUsername;
+          pu.displayName = myDisplayName;
+          pu.clanTag = this._myClanTag;
+        }
       }
 
       if (pu.smallID !== undefined) {
@@ -360,21 +366,29 @@ export class GameView implements GameLike {
           existing.nameData = nextNameData;
         }
       } else {
+        // Humans get cosmetics by clientID. Nations carry their flag
+        // directly on the update (see PlayerUpdate.nationFlag) rather than
+        // being looked up by name — some maps define multiple nations with
+        // the same display name (e.g. India's and Pakistan's "Punjab").
+        const baseCosmetics =
+          this._cosmetics.get(pu.clientID ?? "") ??
+          (pu.playerType === PlayerType.Nation && pu.nationFlag
+            ? ({
+                flag: `/flags/${pu.nationFlag}.svg`,
+              } satisfies PlayerCosmetics)
+            : undefined) ??
+          {};
+        // A scenario country's colour is fixed by the mod: it wins over a
+        // colour cosmetic so the country always reads as itself, on the map
+        // and everywhere its colour shows.
+        const cosmetics: PlayerCosmetics = pu.nationColor
+          ? { ...baseCosmetics, color: { color: pu.nationColor } }
+          : baseCosmetics;
         const player = new PlayerView(
           this,
           pu,
           gu.playerNameViewData?.[pu.id],
-          // Humans get cosmetics by clientID. Nations carry their flag
-          // directly on the update (see PlayerUpdate.nationFlag) rather than
-          // being looked up by name — some maps define multiple nations with
-          // the same display name (e.g. India's and Pakistan's "Punjab").
-          this._cosmetics.get(pu.clientID ?? "") ??
-            (pu.playerType === PlayerType.Nation && pu.nationFlag
-              ? ({
-                  flag: `/flags/${pu.nationFlag}.svg`,
-                } satisfies PlayerCosmetics)
-              : undefined) ??
-            {},
+          cosmetics,
         );
         this._players.set(pu.id, player);
         this._playerStates.set(pu.smallID!, player.state);

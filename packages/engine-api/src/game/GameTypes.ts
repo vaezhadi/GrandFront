@@ -336,6 +336,10 @@ export class PlayerInfo {
     // the correct flag even when multiple nations on a map share a display
     // name (e.g. India's and Pakistan's "Punjab").
     public readonly nationFlag: string | null = null,
+    // Fixed territory colour (e.g. "#666057") for scenario nations, carried
+    // like nationFlag so every client paints the country its own colour
+    // rather than a theme-assigned one. Null outside scenario games.
+    public readonly nationColor: string | null = null,
   ) {
     this.displayName = formatPlayerDisplayName(this.name, this.clanTag);
   }

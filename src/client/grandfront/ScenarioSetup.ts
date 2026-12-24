@@ -86,6 +86,8 @@ function nationStart(mod: BaseMod, country: ScenarioCountry) {
   return {
     code: country.code,
     name: country.name,
+    flag: country.flag,
+    color: country.color,
     capital: { x: capital.x, y: capital.y },
     cities: [
       { x: capital.x, y: capital.y, level },

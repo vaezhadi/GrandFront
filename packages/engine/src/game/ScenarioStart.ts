@@ -52,7 +52,8 @@ export function createScenarioNations(
           null,
           [],
           null,
-          null,
+          country.flag ?? null,
+          country.color ?? null,
         ),
       ),
   );
