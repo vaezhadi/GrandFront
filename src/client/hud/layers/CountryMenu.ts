@@ -29,6 +29,7 @@
 import type { TileRef } from "@openfront/engine-api/game/GameMap";
 import { UnitType } from "@openfront/engine-api/game/GameTypes";
 import { renderNumber } from "@openfront/engine-lib/Format";
+import { assetUrl } from "@openfront/shared/AssetUrls";
 import { EventBus } from "@openfront/shared/EventBus";
 import { LitElement, html, nothing, type TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
@@ -345,14 +346,29 @@ export class CountryMenu extends LitElement implements Controller {
           <!-- The country strip -->
           <div class="flex items-center gap-2.5 px-2.5 py-2">
             <div
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-gf-brass-dim/70 text-[10px] font-bold tracking-wider text-white/90 shadow-inner"
+              class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-gf-brass-dim/70 shadow-inner"
               style="background: linear-gradient(160deg, ${color} 0%, ${color}bb 55%, #00000066 100%)"
               title=${country?.name ?? me.displayName()}
             >
-              ${this.codeOf(me)}
+              <img
+                class="gf-emblem absolute inset-0 h-full w-full object-contain p-0.5"
+                src=${assetUrl("images/grandfront/textures/emblem.png")}
+                alt=""
+                aria-hidden="true"
+              />
+              ${
+                this.codeOf(me) === ""
+                  ? nothing
+                  : html`<span
+                      class="absolute right-0 bottom-0 bg-black/70 px-1 text-[8px] font-bold tracking-wider text-gf-brass"
+                      >${this.codeOf(me)}</span
+                    >`
+              }
             </div>
             <div class="min-w-0 flex-1">
-              <div class="truncate text-[13px] font-semibold tracking-wide">
+              <div
+                class="gf-serif truncate text-[14px] font-semibold tracking-wide text-gf-text"
+              >
                 ${country?.name ?? me.displayName()}
               </div>
               <div class="mt-0.5 flex items-center gap-1.5">

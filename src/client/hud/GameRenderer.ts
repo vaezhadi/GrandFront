@@ -24,6 +24,7 @@ import { UserSettings } from "../UserSettings";
 import { GameView } from "../view";
 import { BottomHudTop } from "./BottomHudTop";
 import { FrameProfiler } from "./FrameProfiler";
+import { applyGrandFrontAssets } from "./grandfront/Assets";
 import { ActionableEvents } from "./layers/ActionableEvents";
 import { AlertFrame } from "./layers/AlertFrame";
 import { AttacksDisplay } from "./layers/AttacksDisplay";
@@ -66,6 +67,9 @@ export function createRenderer(
   mapLayerController?: MapLayerController,
   visibleAt?: number,
 ): GameRenderer {
+  // The 1936 panels' textures/emblem (no-ops visually in a stock game,
+  // whose CSS never reads the variables).
+  applyGrandFrontAssets();
   const transformHandler = new TransformHandler(game, eventBus, inputEl);
   const userSettings = new UserSettings();
 
