@@ -63,7 +63,10 @@ import { SpiralRibbonPass } from "./passes/SpiralRibbonPass";
 import { StructureLevelPass } from "./passes/StructureLevelPass";
 import { StructurePass } from "./passes/StructurePass";
 import { TerrainPass } from "./passes/TerrainPass";
-import { TerritoryPass } from "./passes/TerritoryPass";
+import {
+  shouldFlushAllDripBuckets,
+  TerritoryPass,
+} from "./passes/TerritoryPass";
 import { TrailPass } from "./passes/TrailPass";
 import { UnitPass } from "./passes/UnitPass";
 import { WorldTextPass } from "./passes/WorldTextPass";
@@ -1279,7 +1282,14 @@ export class GPURenderer {
 
   private uploadTextures(): void {
     if (this.altView) this.affiliationPalette.flush();
-    if (this.inSpawnPhase) {
+    // Small deltas (battle captures) flush now so taken land immediately
+    // takes the capturer's colour; only massive updates stagger.
+    if (
+      shouldFlushAllDripBuckets(
+        this.territoryPass.pendingTileCount(),
+        this.inSpawnPhase,
+      )
+    ) {
       this.territoryPass.flushAllDripBuckets();
     } else {
       this.territoryPass.drainDripBucket();

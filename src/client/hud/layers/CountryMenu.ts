@@ -700,7 +700,7 @@ export class CountryMenu extends LitElement implements Controller {
                   row.relation === "war"
                     ? html`<span
                         class="gf-chip gf-chip--war"
-                        title="OpenFront has no peace order: a target stays until the war is fought out."
+                        title="GrandFront has no peace order: a target stays until the war is fought out."
                         >war</span
                       >`
                     : html`<button

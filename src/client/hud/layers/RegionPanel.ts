@@ -232,7 +232,7 @@ export class RegionPanel extends LitElement implements Controller {
           atWar
             ? html`<div
                 class="gf-chip gf-chip--war w-full justify-center py-1"
-                title="OpenFront has no peace order: a target stays until the war is fought out."
+                title="GrandFront has no peace order: a target stays until the war is fought out."
               >
                 ${icon("war", 11)} At War
               </div>`
