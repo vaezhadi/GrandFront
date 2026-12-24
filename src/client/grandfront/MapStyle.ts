@@ -4,9 +4,13 @@
  * OpenFront ships a bright, cartoonish palette — a mid-blue ocean and a
  * candy-green plains — which is right for its own maps and wrong for a 1936
  * campaign. These settings move the same passes to the mood of
- * docs/ui-reference/: deep navy water, khaki and olive land, country colours
- * laid over the terrain at a low opacity rather than hiding it, ink borders,
- * and country names that stay readable at a distance.
+ * docs/ui-reference/: deep navy water, khaki and olive land, ink borders,
+ * and country names that stay readable at a distance. Territory fill is
+ * fully opaque at full saturation, as in the original game: a country's
+ * land — its home provinces and anything it captures in battle — renders
+ * in exactly its fixed colour, with no terrain blending or desaturation
+ * to shift captured land away from the capturer's colour. Terrain still
+ * carries the unowned map (water, neutral land, region borders).
  *
  * Everything here is a `RenderSettings` value, so the graphics settings still
  * work: a player who changes a colour in the Graphics tab wins over these, and
@@ -27,9 +31,16 @@ export const GRANDFRONT_MAP = {
   plains: "#5f6b4e",
   highland: "#6f6650",
   mountain: "#8b8b8b",
-  /** Territory fill: terrain stays visible through the political colour. */
-  territoryAlpha: 0.66,
-  territorySaturation: 0.9,
+  /**
+   * Territory fill: opaque and fully saturated (1/1), as in the original
+   * game. Anything less blends the fill with the terrain beneath it and
+   * desaturates it — and since border tiles stamp the palette colour at
+   * full opacity while interior tiles blend, freshly captured land (all
+   * border tiles) would read a different colour from established home
+   * territory. At 1/1 every owned tile is exactly the country's colour.
+   */
+  territoryAlpha: 1,
+  territorySaturation: 1,
   /**
    * Country borders are darkened toward ink: at map scale a border is one
    * tile wide, and a dark edge draws a country's shape much more clearly than
