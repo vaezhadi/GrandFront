@@ -547,3 +547,107 @@ body.gf-1936.gf-too-small build-menu {
     ),
     var(--color-gf-void);
 }
+
+/*
+ * The home stage: <play-page> is the illustrated war-room menu (general at
+ * the map desk, GRAND FRONT plate) with the two riveted plates overlaid
+ * exactly where the template artwork bakes them, so the live plates cover
+ * the baked-in ones pixel for pixel.
+ *
+ * The stage box is always the artwork's 16:9, which is what keeps the
+ * plates registered at any viewport: it covers the screen on landscape
+ * displays, and on portrait displays it fits the width instead (the dark
+ * bars blend into the scene's dark top/bottom edges, and both plates stay
+ * fully on screen for touch). Percentages were measured from the template
+ * JPEG — see tools/grandfront-home/manifest.json.
+ *
+ * While the stage is the visible page the stock menu chrome (desktop nav
+ * bar, homepage promos) is hidden; the moment Navigation hides #page-play
+ * for a modal page, the chrome is back exactly as before. #page-play
+ * carries no `display` here so Navigation's `hidden` toggle keeps winning.
+ */
+.gf-home-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #07090a;
+}
+
+.gf-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 177.7778dvh);
+  height: max(56.25vw, 100dvh);
+  transform: translate(-50%, -50%);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .gf-stage {
+    width: 100vw;
+    height: 56.25vw;
+  }
+}
+
+.gf-home-btn {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+}
+
+.gf-home-btn > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gf-home-btn-sp {
+  left: 30.283%;
+  top: 86.243%;
+  width: 19.048%;
+  height: 10.185%;
+  cursor: pointer;
+}
+
+.gf-home-btn-sp > img {
+  transition: filter 120ms ease-out;
+}
+
+.gf-home-btn-sp:hover > img,
+.gf-home-btn-sp:focus-visible > img {
+  filter: brightness(1.12);
+}
+
+.gf-home-btn-sp:focus-visible {
+  outline: 2px solid #d9c48a;
+  outline-offset: 4px;
+}
+
+.gf-home-btn-mp {
+  left: 50.446%;
+  top: 86.243%;
+  width: 19.048%;
+  height: 10.185%;
+  cursor: default;
+}
+
+.gf-home-btn-mp > .gf-home-tag {
+  position: absolute;
+  left: 58.59%;
+  top: -20.78%;
+  width: 53.12%;
+  height: auto;
+}
+
+body:has(#page-play:not(.hidden)) desktop-nav-bar,
+body:has(#page-play:not(.hidden)) homepage-promos {
+  display: none !important;
+}

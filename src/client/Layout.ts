@@ -13,7 +13,8 @@ export function initLayout() {
     }
 
     if (!hb) {
-      console.error("Hamburger button not found");
+      // The GrandFront home stage has no hamburger: the mobile drawer is
+      // unreachable from home, so there is nothing to wire up.
       return;
     }
 

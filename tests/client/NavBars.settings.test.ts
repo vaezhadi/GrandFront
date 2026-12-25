@@ -2,10 +2,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import "../../src/client/components/DesktopNavBar";
 import "../../src/client/components/NavUtilityIcons";
-import "../../src/client/components/PlayPage";
 import { initNavigation } from "../../src/client/Navigation";
 
-// jsdom has no ResizeObserver, and the mobile top bar shares a subtree with
+// jsdom has no ResizeObserver, and the desktop bar's subtree mounts
 // <steam-wishlist>, which constructs one on first update.
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -113,13 +112,7 @@ describe("the nav bars that host the cluster", () => {
     );
   });
 
-  it("puts the cogwheel in the mobile top bar too", async () => {
-    const page = await mount("play-page");
-    const cluster = page.querySelector("nav-utility-icons")!;
-    expect(cluster.getAttribute("size")).toBe("mobile");
-    expect(settingsButton(cluster)).not.toBeNull();
-    expect(cluster.nextElementSibling?.tagName.toLowerCase()).toBe(
-      "nav-account-menu",
-    );
-  });
+  // The mobile top bar that used to host the cluster in <play-page> is gone:
+  // the home stage has no chrome. The cogwheel remains in the desktop bar
+  // (and in the utility cluster wherever it is mounted).
 });
