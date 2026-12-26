@@ -77,6 +77,7 @@ export function applyEditorCommand(
             info.friends,
             info.teamIndex,
             command.flag !== undefined ? command.flag : info.nationFlag,
+            info.nationColor,
           ),
         );
       }

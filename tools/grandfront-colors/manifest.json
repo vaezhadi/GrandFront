@@ -1,0 +1,431 @@
+{
+  "countries": {
+    "AFG": {
+      "color": "#40a0a7",
+      "hoi4Tag": "AFG",
+      "source": "vanilla"
+    },
+    "ALB": {
+      "color": "#952d66",
+      "hoi4Tag": "ALB",
+      "source": "vanilla"
+    },
+    "ARG": {
+      "color": "#919dec",
+      "hoi4Tag": "ARG",
+      "source": "vanilla"
+    },
+    "AUS": {
+      "color": "#398f61",
+      "hoi4Tag": "AST",
+      "source": "vanilla"
+    },
+    "AUT": {
+      "color": "#c2c6d7",
+      "hoi4Tag": "AUS",
+      "source": "vanilla"
+    },
+    "BEL": {
+      "color": "#c1ab08",
+      "hoi4Tag": "BEL",
+      "source": "vanilla"
+    },
+    "BGR": {
+      "color": "#339b00",
+      "hoi4Tag": "BUL",
+      "source": "vanilla"
+    },
+    "BOL": {
+      "color": "#cca66c",
+      "hoi4Tag": "BOL",
+      "source": "vanilla"
+    },
+    "BRA": {
+      "color": "#4c913f",
+      "hoi4Tag": "BRA",
+      "source": "vanilla"
+    },
+    "CAN": {
+      "color": "#773027",
+      "hoi4Tag": "CAN",
+      "source": "vanilla"
+    },
+    "CHE": {
+      "color": "#e00505",
+      "hoi4Tag": "SWI",
+      "source": "vanilla"
+    },
+    "CHL": {
+      "color": "#9b656b",
+      "hoi4Tag": "CHL",
+      "source": "vanilla"
+    },
+    "CHN": {
+      "color": "#dae65c",
+      "hoi4Tag": "CHI",
+      "source": "vanilla"
+    },
+    "COL": {
+      "color": "#debb5b",
+      "hoi4Tag": "COL",
+      "source": "vanilla"
+    },
+    "CRI": {
+      "color": "#98802b",
+      "hoi4Tag": "COS",
+      "source": "vanilla"
+    },
+    "CUB": {
+      "color": "#8c41a6",
+      "hoi4Tag": "CUB",
+      "source": "vanilla"
+    },
+    "CZE": {
+      "color": "#36a79c",
+      "hoi4Tag": "CZE",
+      "source": "vanilla"
+    },
+    "DEI": {
+      "color": "#ff8000",
+      "hoi4Tag": "DEI",
+      "note": "No DEI entry in the vanilla mirrors consulted; Kaiserreich colours.txt value used.",
+      "source": "kaiserreich"
+    },
+    "DNK": {
+      "color": "#99745d",
+      "hoi4Tag": "DEN",
+      "source": "vanilla"
+    },
+    "DNZ": {
+      "color": "#93352f",
+      "hoi4Tag": null,
+      "note": "No Danzig tag exists in vanilla HOI4 (the territory is German/Polish in 1936); the mod colour is kept.",
+      "source": "mod-retained"
+    },
+    "DOM": {
+      "color": "#9882bf",
+      "hoi4Tag": "DOM",
+      "source": "vanilla"
+    },
+    "ECU": {
+      "color": "#f99262",
+      "hoi4Tag": "ECU",
+      "source": "vanilla"
+    },
+    "EGY": {
+      "color": "#e6e646",
+      "hoi4Tag": "EGY",
+      "source": "vanilla"
+    },
+    "EST": {
+      "color": "#3287af",
+      "hoi4Tag": "EST",
+      "source": "vanilla"
+    },
+    "ETH": {
+      "color": "#9882bf",
+      "hoi4Tag": "ETH",
+      "source": "vanilla"
+    },
+    "FIN": {
+      "color": "#cdd4e4",
+      "hoi4Tag": "FIN",
+      "source": "vanilla"
+    },
+    "FRA": {
+      "color": "#3971e4",
+      "hoi4Tag": "FRA",
+      "source": "vanilla"
+    },
+    "GBR": {
+      "color": "#c9385d",
+      "hoi4Tag": "ENG",
+      "source": "vanilla"
+    },
+    "GER": {
+      "color": "#666057",
+      "hoi4Tag": "GER",
+      "source": "vanilla"
+    },
+    "GRC": {
+      "color": "#5db5e3",
+      "hoi4Tag": "GRE",
+      "source": "vanilla"
+    },
+    "GTM": {
+      "color": "#483170",
+      "hoi4Tag": "GUA",
+      "source": "vanilla"
+    },
+    "GXC": {
+      "color": "#477161",
+      "hoi4Tag": "GXC",
+      "source": "vanilla"
+    },
+    "HND": {
+      "color": "#809141",
+      "hoi4Tag": "HON",
+      "source": "vanilla"
+    },
+    "HTI": {
+      "color": "#ae7171",
+      "hoi4Tag": "HAI",
+      "source": "vanilla"
+    },
+    "HUN": {
+      "color": "#f97e62",
+      "hoi4Tag": "HUN",
+      "source": "vanilla"
+    },
+    "IRL": {
+      "color": "#509f5a",
+      "hoi4Tag": "IRE",
+      "source": "vanilla"
+    },
+    "IRN": {
+      "color": "#477161",
+      "hoi4Tag": "PER",
+      "source": "vanilla"
+    },
+    "IRQ": {
+      "color": "#b27263",
+      "hoi4Tag": "IRQ",
+      "source": "vanilla"
+    },
+    "ISL": {
+      "color": "#647daf",
+      "hoi4Tag": "ICE",
+      "source": "vanilla"
+    },
+    "ITA": {
+      "color": "#437f3f",
+      "hoi4Tag": "ITA",
+      "source": "vanilla"
+    },
+    "JPN": {
+      "color": "#ffc9b2",
+      "hoi4Tag": "JAP",
+      "source": "vanilla"
+    },
+    "LBR": {
+      "color": "#9882bf",
+      "hoi4Tag": "LIB",
+      "source": "vanilla"
+    },
+    "LTU": {
+      "color": "#dbdb77",
+      "hoi4Tag": "LIT",
+      "source": "vanilla"
+    },
+    "LUX": {
+      "color": "#41afb3",
+      "hoi4Tag": "LUX",
+      "source": "vanilla"
+    },
+    "LVA": {
+      "color": "#4b4dba",
+      "hoi4Tag": "LAT",
+      "source": "vanilla"
+    },
+    "MAN": {
+      "color": "#ff7847",
+      "hoi4Tag": "MAN",
+      "source": "vanilla"
+    },
+    "MEN": {
+      "color": "#b9ff98",
+      "hoi4Tag": "MEN",
+      "source": "vanilla"
+    },
+    "MEX": {
+      "color": "#689853",
+      "hoi4Tag": "MEX",
+      "source": "vanilla"
+    },
+    "MNG": {
+      "color": "#666057",
+      "hoi4Tag": "MON",
+      "source": "vanilla"
+    },
+    "NIC": {
+      "color": "#92b3bf",
+      "hoi4Tag": "NIC",
+      "source": "vanilla"
+    },
+    "NLD": {
+      "color": "#cb8a4a",
+      "hoi4Tag": "HOL",
+      "source": "vanilla"
+    },
+    "NOR": {
+      "color": "#6f4747",
+      "hoi4Tag": "NOR",
+      "source": "vanilla"
+    },
+    "NPL": {
+      "color": "#9882bf",
+      "hoi4Tag": "NEP",
+      "source": "vanilla"
+    },
+    "NZL": {
+      "color": "#9882bf",
+      "hoi4Tag": "NZL",
+      "source": "vanilla"
+    },
+    "OMN": {
+      "color": "#9b656b",
+      "hoi4Tag": "OMA",
+      "source": "vanilla"
+    },
+    "PAN": {
+      "color": "#9882bf",
+      "hoi4Tag": "PAN",
+      "source": "vanilla"
+    },
+    "PER": {
+      "color": "#477161",
+      "hoi4Tag": "PER",
+      "source": "vanilla"
+    },
+    "PHL": {
+      "color": "#9882bf",
+      "hoi4Tag": "PHI",
+      "source": "vanilla"
+    },
+    "POL": {
+      "color": "#c55c6a",
+      "hoi4Tag": "POL",
+      "source": "vanilla"
+    },
+    "POR": {
+      "color": "#277446",
+      "hoi4Tag": "POR",
+      "source": "vanilla"
+    },
+    "PRC": {
+      "color": "#f50c37",
+      "hoi4Tag": "PRC",
+      "source": "vanilla"
+    },
+    "PRY": {
+      "color": "#3971e4",
+      "hoi4Tag": "PAR",
+      "source": "vanilla"
+    },
+    "RAJ": {
+      "color": "#aa0a0a",
+      "hoi4Tag": "RAJ",
+      "source": "vanilla"
+    },
+    "ROU": {
+      "color": "#d7c448",
+      "hoi4Tag": "ROM",
+      "source": "vanilla"
+    },
+    "SAU": {
+      "color": "#abbe98",
+      "hoi4Tag": "SAU",
+      "source": "vanilla"
+    },
+    "SHX": {
+      "color": "#52020f",
+      "hoi4Tag": "SHX",
+      "source": "vanilla"
+    },
+    "SIA": {
+      "color": "#abbe98",
+      "hoi4Tag": "SIA",
+      "source": "vanilla"
+    },
+    "SIN": {
+      "color": "#47be98",
+      "hoi4Tag": "SIK",
+      "source": "vanilla"
+    },
+    "SLV": {
+      "color": "#9882bf",
+      "hoi4Tag": "ELS",
+      "source": "vanilla"
+    },
+    "SOV": {
+      "color": "#7d0d18",
+      "hoi4Tag": "SOV",
+      "source": "vanilla"
+    },
+    "SPA": {
+      "color": "#f2cd5e",
+      "hoi4Tag": "SPR",
+      "source": "vanilla"
+    },
+    "SWE": {
+      "color": "#2484f7",
+      "hoi4Tag": "SWE",
+      "source": "vanilla"
+    },
+    "TIB": {
+      "color": "#50732d",
+      "hoi4Tag": "TIB",
+      "source": "vanilla"
+    },
+    "TUR": {
+      "color": "#abbe98",
+      "hoi4Tag": "TUR",
+      "source": "vanilla"
+    },
+    "TUV": {
+      "color": "#9882bf",
+      "hoi4Tag": "TAN",
+      "source": "vanilla"
+    },
+    "URY": {
+      "color": "#abbe98",
+      "hoi4Tag": "URG",
+      "source": "vanilla"
+    },
+    "USA": {
+      "color": "#1485ed",
+      "hoi4Tag": "USA",
+      "source": "vanilla"
+    },
+    "VEN": {
+      "color": "#abbe98",
+      "hoi4Tag": "VEN",
+      "source": "vanilla"
+    },
+    "XSM": {
+      "color": "#695a84",
+      "hoi4Tag": "XSM",
+      "source": "vanilla"
+    },
+    "YEM": {
+      "color": "#9b656b",
+      "hoi4Tag": "YEM",
+      "source": "vanilla"
+    },
+    "YUG": {
+      "color": "#48497e",
+      "hoi4Tag": "YUG",
+      "source": "vanilla"
+    },
+    "YUN": {
+      "color": "#729450",
+      "hoi4Tag": "YUN",
+      "source": "vanilla"
+    },
+    "ZAF": {
+      "color": "#9882bf",
+      "hoi4Tag": "SAF",
+      "source": "vanilla"
+    }
+  },
+  "description": "Fixed country colours for the 1936 scenario: the `color` (political-map) values Hearts of Iron IV assigns in common/countries/colors.txt, carried into mod data so every country renders in its HOI4 colour.",
+  "notes": [
+    "HEX is the sRGB rendering of the HOI4 rgb/HSV value (HSV converted at full precision).",
+    "Our codes differ from HOI4 tags for historical reasons (GBR vs ENG, CHN vs CHI, ...); hoi4Tag records the mapping.",
+    "Vanilla leaves many minor nations at shared default colours (e.g. #9882bf for ETH/SAF/NEP/PHL/TUV/ELS/PAN/DOM, #abbe98 for TUR/SAU/VEN/SIA/URY); kept as-is for fidelity.",
+    "AUT takes HOI4 AUS (Austria) and AUS takes HOI4 AST (Australia); IRN and PER both take HOI4 PER.",
+    "DNZ has no HOI4 tag; its existing mod colour is retained (see per-country note).",
+    "DEI has no entry in the vanilla mirrors consulted; the Kaiserreich value is used (see per-country note)."
+  ],
+  "source": "Vanilla values cross-checked across three independent mirrors of HOI4 colors.txt (LuxArdens/HoI4-merged-mods, Tophattingson/HOI4-Cold-War-Mod, deliciousmods/1956_beta); all three agree on every tag used here."
+}

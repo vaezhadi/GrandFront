@@ -76,7 +76,7 @@ interface Options {
 }
 
 function parseArgs(args: string[]): Options {
-  let map = GameMapType.World;
+  let map = GameMapType.GiantWorldMap;
   let totalTicks = 390;
   let prerollTicks = 240;
   let seed = "perf-endgame";

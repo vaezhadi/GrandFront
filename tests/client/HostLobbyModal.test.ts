@@ -149,7 +149,7 @@ describe("HostLobbyModal disableClanTags", () => {
 
   function makeGameConfig(overrides: Partial<GameConfig> = {}): GameConfig {
     return {
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       difficulty: Difficulty.Easy,
       donateGold: true,
       donateTroops: true,
@@ -521,9 +521,9 @@ describe("HostLobbyModal stock and custom map picks", () => {
       // Lobby info from before the server saw the stock pick.
       modal.customMap = MAP;
     });
-    await modal.handleMapSelection(GameMapType.Africa);
+    await modal.handleMapSelection(GameMapType.GiantWorldMap);
     await vi.waitFor(() => expect(sent).toHaveLength(1));
-    expect(sent[0].gameMap).toBe(GameMapType.Africa);
+    expect(sent[0].gameMap).toBe(GameMapType.GiantWorldMap);
   });
 
   it("leaves the map alone when a custom map is picked during a stock pick", async () => {
@@ -533,7 +533,7 @@ describe("HostLobbyModal stock and custom map picks", () => {
       modal.customMapPicks++;
       modal.pendingCustomMap = MAP;
     });
-    await modal.handleMapSelection(GameMapType.Africa);
+    await modal.handleMapSelection(GameMapType.GiantWorldMap);
     await vi.waitFor(() => expect(sent).toHaveLength(1));
     expect(sent[0].gameMap).toBeUndefined();
   });

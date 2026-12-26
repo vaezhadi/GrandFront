@@ -14,34 +14,34 @@ import { customElement, state } from "lit/decorators.js";
 import Countries from "resources/countries.json" with { type: "json" };
 import { getUserMe } from "./Api";
 import { currentPublicId, userAuth } from "./Auth";
+import { BaseModal } from "./components/BaseModal";
 import "./components/baseComponents/Button";
 import "./components/ColourSetOfferBadge";
-import { BaseModal } from "./components/BaseModal";
 import {
   cosmeticDisplayName,
   cosmeticSelectionLabel,
 } from "./components/CosmeticPresentation";
+import { cardChangeLine } from "./components/inventory/CardChangeText";
 import "./components/CosmeticPreviewModal";
 import "./components/inventory/InventoryBoosters";
-import { cardChangeLine } from "./components/inventory/CardChangeText";
 import { CardEditor } from "./components/inventory/CardDraft";
-import "./components/inventory/CardUnsavedDialog";
 import type { CardGuardChoice } from "./components/inventory/CardUnsavedDialog";
-import "./components/inventory/InventoryCardTab";
+import "./components/inventory/CardUnsavedDialog";
 import { EFFECT_SLOTS } from "./components/inventory/EffectSlots";
-import "./components/inventory/InventoryItemTile";
+import "./components/inventory/InventoryCardTab";
 import type {
   MapLookEquipped,
   MapLookHotspot,
   MapLookName,
 } from "./components/inventory/InventoryMapLook";
+import "./components/inventory/InventoryItemTile";
 import {
   compareTiles,
   type ItemState,
   itemStateOf,
 } from "./components/inventory/ItemState";
-import "./components/inventory/InventoryLoadoutSelect";
 import { ProgressiveList } from "./components/ProgressiveList";
+import "./components/inventory/InventoryLoadoutSelect";
 import { modalHeader } from "./components/ui/ModalHeader";
 import { signedOutNotice } from "./components/ui/SignedOutNotice";
 import {
@@ -57,6 +57,7 @@ import { COSMETICS_CHANGED } from "./Experiments";
 import { all, on, whileConnected } from "./Lifecycle";
 import { openSignIn } from "./LoginTracking";
 import { modalRouter } from "./ModalRouter";
+import { resolveCurrentPlayerName } from "./PlayerName";
 import { type PricedItem, saleEndsAt } from "./ShownPrice";
 import {
   type CosmeticLoadout,
@@ -1125,10 +1126,7 @@ export class InventoryModal extends BaseModal {
   }
 
   private mapName(): MapLookName {
-    const input = document.querySelector("username-input") as
-      | (Element & { getUsername?: () => string })
-      | null;
-    const name = input?.getUsername?.() ?? "";
+    const name = resolveCurrentPlayerName().name;
     return {
       name: name !== "" ? name : translateText("inventory.map_you"),
       flag: this.equippedFlag(),

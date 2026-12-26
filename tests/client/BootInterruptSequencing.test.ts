@@ -1,5 +1,4 @@
 import {
-  afterAll,
   afterEach,
   beforeAll,
   beforeEach,
@@ -9,10 +8,11 @@ import {
   vi,
 } from "vitest";
 
-// Drives Main's boot sequence against a REAL <username-input>, because the
-// thing under test is an interaction between the two: whether the lapse notice
-// actually spoke. A stubbed component would answer whatever the stub was told
-// to, which is exactly the assumption that was wrong.
+// Drives Main's boot sequence against the REAL player-name tracking
+// (PlayerName.ts), because the thing under test is an interaction between
+// the two: whether the lapse notice actually spoke. A stubbed announcer
+// would answer whatever the stub was told to, which is exactly the
+// assumption that was wrong.
 const { onCrazyGames, showInGameAlert, translations } = vi.hoisted(() => ({
   onCrazyGames: { value: false },
   showInGameAlert: vi.fn(async (_message: string) => true),
@@ -29,6 +29,17 @@ vi.mock("../../src/client/Utils", () => ({
     translations.loaded ? `t(${key})${vars ? JSON.stringify(vars) : ""}` : key,
   showToast: vi.fn(),
 }));
+vi.mock("../../src/client/Translate", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../../src/client/Translate")>();
+  return {
+    ...actual,
+    translateText: (key: string, vars?: Record<string, unknown>) =>
+      translations.loaded
+        ? `t(${key})${vars ? JSON.stringify(vars) : ""}`
+        : key,
+  };
+});
 vi.mock("../../src/client/CrazyGamesSDK", () => ({
   crazyGamesSDK: {
     isOnCrazyGames: () => onCrazyGames.value,
@@ -50,13 +61,15 @@ import {
   type BootInterruptPorts,
 } from "../../src/client/BootInterrupts";
 import type { ResolvedCosmetic } from "../../src/client/Cosmetics";
-import { LAPSE_NOTICE_KEY } from "../../src/client/PlayerName";
+import {
+  initPlayerNameTracking,
+  LAPSE_NOTICE_KEY,
+} from "../../src/client/PlayerName";
 import {
   resetSteamSkinDropForTest,
   steamSkinDropDueThisLaunch,
   steamSkinDropWhenClean,
 } from "../../src/client/SteamSkinDrop";
-import { UsernameInput } from "../../src/client/UsernameInput";
 
 // Lapsed, still inside the grace window, and holding unclaimed rewards — the
 // pair that collides.
@@ -75,9 +88,7 @@ function lapsedWithRewards(): UserMeResponse {
   } as unknown as UserMeResponse;
 }
 
-describe("boot sequencing against a real <username-input>", () => {
-  let el: UsernameInput;
-
+describe("boot sequencing against the real player-name tracking", () => {
   // Main's onUserMe, reduced to the parts that decide which interrupt wins.
   // Kept in the same order as Main.ts: snapshot, dispatch, compare, sequence.
   async function boot(userMe: UserMeResponse) {
@@ -96,8 +107,6 @@ describe("boot sequencing against a real <username-input>", () => {
       },
       () => localStorage.getItem(LAPSE_NOTICE_KEY),
     );
-    await el.updateComplete;
-
     const calls = { navigated: [] as string[], rewardsOpened: 0 };
     const ports: BootInterruptPorts = {
       translate: (key) => `t(${key})`,
@@ -156,21 +165,13 @@ describe("boot sequencing against a real <username-input>", () => {
     return { interrupt, ...calls };
   }
 
-  // Exactly ONE element for the whole file. <username-input> registers its
-  // userMeResponse listener on `document` and never removes it, so a detached
-  // instance still announces — a second element would answer the dispatch
-  // alongside this one and write the marker under it.
-  beforeAll(async () => {
-    if (!customElements.get("username-input")) {
-      customElements.define("username-input", UsernameInput);
-    }
-    el = document.createElement("username-input") as UsernameInput;
-    document.body.appendChild(el);
-    await el.updateComplete;
-  });
-
-  afterAll(() => {
-    el?.remove();
+  // Exactly ONE tracking init for the whole file: it registers its
+  // userMeResponse listener on `document` for the page's lifetime, so a
+  // second one would answer the dispatch alongside this one and write the
+  // marker under it. (initPlayerNameTracking is itself once-only, exactly
+  // as the element's single registration was.)
+  beforeAll(() => {
+    initPlayerNameTracking();
   });
 
   beforeEach(() => {
@@ -191,7 +192,7 @@ describe("boot sequencing against a real <username-input>", () => {
     expect(result.rewardsOpened).toBe(0);
   });
 
-  // The same bail, for the other reason announceLapse has: translateText
+  // The same bail, for the other reason the announcement has: translateText
   // echoes the key back until the language files land, and announcing the
   // literal string "username.lapse_notice" would burn the one-shot marker.
   it("falls through to rewards when the strings have not landed", async () => {

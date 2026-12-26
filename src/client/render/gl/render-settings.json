@@ -2,6 +2,7 @@
   "passEnabled": {
     "terrain": true,
     "territory": true,
+    "region": true,
     "borderCompute": true,
     "borderStamp": true,
     "trail": true,

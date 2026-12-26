@@ -6,11 +6,8 @@ import {
 import { describe, expect, test } from "vitest";
 
 describe("listedMaps", () => {
-  test("leaves out the hidden tutorial map", () => {
-    expect(maps.find((m) => m.type === GameMapType.Tutorial)?.hidden).toBe(
-      true,
-    );
-    expect(listedMaps.some((m) => m.type === GameMapType.Tutorial)).toBe(false);
+  test("lists the world map", () => {
+    expect(listedMaps.map((m) => m.type)).toContain(GameMapType.GiantWorldMap);
   });
 
   test("keeps every map that isn't hidden", () => {

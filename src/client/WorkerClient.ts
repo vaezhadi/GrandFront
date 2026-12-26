@@ -16,6 +16,7 @@ import {
   GameUpdateViewData,
 } from "@openfront/engine-api/game/GameUpdates";
 import { MapFiles } from "@openfront/engine-api/game/MapFiles";
+import { ScenarioStart } from "@openfront/engine-api/game/ScenarioStart";
 import { SnapshotHeader } from "@openfront/engine-api/game/SnapshotHeader";
 import { ClientID, GameStartInfo, Turn } from "@openfront/engine-api/Schemas";
 import {
@@ -107,6 +108,8 @@ export class WorkerClient {
      * instead of loading the game's map.
      */
     private editorMap?: MapFiles,
+    /** A scenario's starting position, instead of the map's own nations. */
+    private scenarioStart?: ScenarioStart,
   ) {
     this.messageHandlers = new Map();
   }
@@ -186,6 +189,7 @@ export class WorkerClient {
         clientID: this.clientID,
         map,
         snapshot: this.snapshotToRestore,
+        scenario: this.scenarioStart,
         editor: this.editorMap !== undefined,
       };
       worker.postMessage(init, mapFilesTransfer(map));

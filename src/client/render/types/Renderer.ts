@@ -27,6 +27,8 @@ export interface PlayerStatic {
   isLobbyCreator: boolean;
   /** Resolved flag image URL, or undefined for no flag. */
   flag?: string;
+  /** Fixed scenario country colour (hex), or undefined outside scenarios. */
+  nationColor?: string;
   /** Resolved crown-cosmetic image URL, or undefined for no crown. */
   crown?: string;
   /** Plays under the verified account username — blue check next to the name. */

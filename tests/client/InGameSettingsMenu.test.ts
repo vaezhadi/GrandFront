@@ -356,7 +356,7 @@ describe("in-game menu opens the shared settings modal", () => {
   });
 
   const publicFfa = {
-    gameMap: GameMapType.World,
+    gameMap: GameMapType.GiantWorldMap,
     gameType: GameType.Public,
     gameMode: GameMode.FFA,
     difficulty: Difficulty.Medium,

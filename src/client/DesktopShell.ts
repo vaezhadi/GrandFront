@@ -223,9 +223,9 @@ let __updateState: DesktopUpdateState | null = null;
  * and it fixes the mirror-image bug (OPE-396). The bridge replays its current
  * state to every new subscriber SYNCHRONOUSLY, so DesktopStatusBar -- the one
  * subscriber, and therefore the one publisher of `desktop-update-state` --
- * dispatches during its own upgrade. <game-mode-selector> cannot exist yet at
- * that moment: it is rendered by <play-page> on a Lit microtask, which cannot
- * run until module evaluation has already finished. The dispatch is one-shot,
+ * dispatches during its own upgrade. The lobby flow (LobbyFlow) cannot exist
+ * yet at that moment: it seeds from initLobbyFlow() in Main's bootstrap,
+ * which runs only after module evaluation has already finished. The dispatch is one-shot,
  * so a component that mounts afterwards never hears it and gates on null.
  *
  * That costs nothing on a cold launch (the updater is still `checking`, and

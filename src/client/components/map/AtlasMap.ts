@@ -86,7 +86,8 @@ function loadAtlasPaths(): Promise<AtlasPaths> {
 
 @customElement("atlas-map")
 export class AtlasMap extends LitElement {
-  @property({ type: String }) selectedMap: GameMapId = GameMapType.World;
+  @property({ type: String }) selectedMap: GameMapId =
+    GameMapType.GiantWorldMap;
   @property({ type: Boolean }) useRandomMap = false;
   @property({ attribute: false }) onSelectMap?: (map: GameMapType) => void;
   @state() private paths: AtlasPaths = { sphere: "", land: "" };

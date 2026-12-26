@@ -572,7 +572,7 @@ describe("JoinLobbyModal map preview", () => {
   function renderConfig(config: Record<string, unknown>): HTMLElement {
     const modal = new JoinLobbyModal();
     (modal as unknown as { gameConfig: unknown }).gameConfig = {
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameType: GameType.Private,
       gameMode: GameMode.FFA,
       difficulty: Difficulty.Easy,
@@ -591,7 +591,7 @@ describe("JoinLobbyModal map preview", () => {
 
   it("shows the thumbnail of the lobby's map", () => {
     const image = renderConfig({
-      gameMap: GameMapType.Africa,
+      gameMap: GameMapType.GiantWorldMap,
     }).querySelector<HTMLImageElement>(`${PREVIEW} img`);
 
     expect(image?.getAttribute("src")).toContain("maps/africa/thumbnail.webp");
@@ -757,7 +757,7 @@ describe("JoinLobbyModal lobby_store test", () => {
     m.gameConfig = {
       gameType: GameType.Public,
       gameMode: GameMode.FFA,
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
     };
     m.players = [{ clientID: "c1", username: "Alice" }];
     return m;
@@ -885,7 +885,7 @@ describe("JoinLobbyModal feedback poll", () => {
     m.gameConfig = {
       gameType: GameType.Public,
       gameMode: GameMode.FFA,
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
     };
     const draw = () => {
       const container = document.createElement("div");
@@ -916,7 +916,7 @@ describe("JoinLobbyModal opened from a lobby card", () => {
     numClients,
     startsAt: Date.now() + 30_000,
     gameConfig: {
-      gameMap: GameMapType.Africa,
+      gameMap: GameMapType.GiantWorldMap,
       gameType: GameType.Public,
       gameMode: GameMode.FFA,
       difficulty: Difficulty.Easy,

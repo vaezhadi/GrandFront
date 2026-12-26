@@ -29,7 +29,7 @@ const WIGGLE_CLASS = "animate-bounce";
 // How long Retry stays disabled after a press, on top of however long that
 // press's own attempt takes. The number lives in ServerList because the web
 // shares it: with no bar to press there, a refused multiplayer click is the
-// retry (GameModeSelector.reportMultiplayerRefusal), throttled by
+// retry (LobbyFlow.reportMultiplayerRefusal), throttled by
 // manualRetryAvailable() on this same cooldown and the same clock.
 
 /**
@@ -267,7 +267,7 @@ export class DesktopStatusBar extends LitElement {
         // Broadcast so entry-point components can gate without each opening
         // its own subscription to the bridge. Routed through DesktopShell so
         // the value is also CACHED: the bridge replays synchronously during
-        // this element's upgrade, long before <game-mode-selector> exists,
+        // this element's upgrade, long before the lobby flow seeds,
         // and a component that mounts afterwards has nothing but the cache to
         // read (OPE-396).
         publishDesktopUpdateState(state);

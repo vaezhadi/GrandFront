@@ -1,0 +1,117 @@
+{
+  "note": "Downloaded historical flag renders for the 1936 scenario. Each entry's 'file' is the downloaded image (a Wikimedia Commons render of the named SVG, except where noted) as fetched for this pass; 'source' is the file page it came from. make_flag_svgs.py resizes each download to at most 640px and embeds it verbatim (lossless PNG) in resources/flags/<stem>.svg so the game's existing flags/<stem>.svg plumbing serves it unchanged.",
+  "flags": [
+    {
+      "stem": "Germany_(1935-1945)",
+      "file": "GER.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany_(1935%E2%80%931945).svg",
+      "validity": "1935-1945",
+      "countries": ["GER"]
+    },
+    {
+      "stem": "Japan_(1870-1999)",
+      "file": "JPN.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan_(1870%E2%80%931999).svg",
+      "validity": "1870-1999",
+      "countries": ["JPN"]
+    },
+    {
+      "stem": "Republic_of_China_(1928-1949)",
+      "file": "CHN.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg",
+      "validity": "1928-1949",
+      "countries": ["CHN", "SHX", "GXC", "YUN", "SIN"]
+    },
+    {
+      "stem": "Yugoslavia_(1918-1941)",
+      "file": "YUG-state.gif",
+      "source": "https://zeljko-heimer-fame.from.hr/descr/yu-king.html (FAME state flag; the plain civil tricolour of the same years is Commons File:Flag of Yugoslavia (1918-1941).svg)",
+      "validity": "1918-1941 (state flag with greater coat of arms)",
+      "countries": ["YUG"]
+    },
+    {
+      "stem": "Kingdom_of_Iraq_(1924-1959)",
+      "file": "IRQ.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq_(1924%E2%80%931959).svg",
+      "validity": "1924-1959",
+      "countries": ["IRQ"]
+    },
+    {
+      "stem": "South_Africa_(1928-1994)",
+      "file": "ZAF.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa_(1928-1994,_dark_colors).svg",
+      "validity": "1928-1994",
+      "countries": ["ZAF"]
+    },
+    {
+      "stem": "British_Raj_(1880-1947)",
+      "file": "RAJ.png",
+      "source": "https://commons.wikimedia.org/wiki/File:British_Raj_Red_Ensign.svg",
+      "validity": "1880-1947 (Red Ensign defaced with the Star of India)",
+      "countries": ["RAJ"]
+    },
+    {
+      "stem": "Canada_(1921-1957)",
+      "file": "CAN.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Canadian_Red_Ensign_(1921-1957).svg",
+      "validity": "1921-1957 (Canadian Red Ensign)",
+      "countries": ["CAN"]
+    },
+    {
+      "stem": "United_States_(1912-1959)",
+      "file": "USA.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg",
+      "validity": "1912-1959 (48 stars; flown on 1936-01-01)",
+      "countries": ["USA"]
+    },
+    {
+      "stem": "Mongolia_(1924-1940)",
+      "file": "MNG.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia_(1924%E2%80%931940).svg",
+      "validity": "1924-1940 (red field, yellow soyombo over lotus, Mongolian script; swallow-tailed fly is transparent in the source render)",
+      "countries": ["MNG"]
+    },
+    {
+      "stem": "Mengjiang_(1939-1945)",
+      "file": "MEN.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mengjiang.svg",
+      "validity": "adopted 1939-09-01 (the scenario's 'Mengkukuo' entity; no Mengkukuo/Mengjiang flag existed yet on 1936-01-01, proclaimed 1937)",
+      "countries": ["MEN"]
+    },
+    {
+      "stem": "Muscat_and_Oman_(1856-1970)",
+      "file": "OMN-symbols.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Muscat.svg (Sultanate of Muscat and Oman 1856-1970; plain red field)",
+      "validity": "1856-1970",
+      "countries": ["OMN"]
+    },
+    {
+      "stem": "Venezuela_(1930-1954)",
+      "file": "VEN.png",
+      "source": "https://commons.wikimedia.org/wiki/File:State_flag_of_Venezuela_(1930%E2%80%931954).svg",
+      "validity": "1930-1954 (state flag, 7 stars)",
+      "countries": ["VEN"]
+    },
+    {
+      "stem": "Brazil_(1889-1960)",
+      "file": "BRA.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1889%E2%80%931960).svg",
+      "validity": "1889-1960 (21 stars; flown on 1936-01-01)",
+      "countries": ["BRA"]
+    },
+    {
+      "stem": "Mexico_(1934-1968)",
+      "file": "MEX.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_(1934-1968).svg",
+      "validity": "1934-1968",
+      "countries": ["MEX"]
+    },
+    {
+      "stem": "Tannu_Tuva_(1930-1933)",
+      "file": "TUV.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Tannu_Tuva_(1930_to_1933).png",
+      "validity": "1930-1933 render; the red flag with central emblem form continued until 1941 (emblem details revised 1935/1939)",
+      "countries": ["TUV"]
+    }
+  ]
+}

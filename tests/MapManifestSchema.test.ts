@@ -62,7 +62,7 @@ describe("Map schemas", () => {
     const result = MapManifestSchema.safeParse({
       ...JSON.parse(
         fs.readFileSync(
-          path.join(ROOT, "resources/maps/aegean/manifest.json"),
+          path.join(ROOT, "resources/maps/giantworldmap/manifest.json"),
           "utf8",
         ),
       ),
@@ -76,7 +76,7 @@ describe("Map schemas", () => {
   test("rejects spawns outside the map", () => {
     const base = JSON.parse(
       fs.readFileSync(
-        path.join(ROOT, "resources/maps/aegean/manifest.json"),
+        path.join(ROOT, "resources/maps/giantworldmap/manifest.json"),
         "utf8",
       ),
     );

@@ -16,6 +16,7 @@ import {
   buildPublicAssetManifest,
   copyRootPublicFiles,
   createHashedPublicAssetFiles,
+  getModsDir,
   getProprietaryDir,
   getPublicDir,
   getResourcesDir,
@@ -115,6 +116,35 @@ function serveRootPublicDir(publicDir: string): Plugin {
           return next();
         if (rel === "" || rel.endsWith("/")) rel += "index.html";
         const filePath = path.join(publicDir, rel);
+        if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())
+          return next();
+        const mime = lookupMime(filePath);
+        if (mime) res.setHeader("Content-Type", mime);
+        res.setHeader("Cache-Control", "no-store");
+        fs.createReadStream(filePath).pipe(res);
+      });
+    },
+  };
+}
+
+// Dev-only: mods/ is served at /mods/ the way production serves the hashed
+// copies, so `mods/base/regions.json` resolves in both. Only the runtime files
+// are exposed; `source/` is generator input and is left unserved.
+function serveModsDir(modsDir: string): Plugin {
+  const RUNTIME_FILE =
+    /^[^/]+\/(?:regions\.json|region-grid\.bin|scenario_[^/]+\.json)$/;
+  return {
+    name: "serve-mods-dir",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (!req.url) return next();
+        const rel = decodeURIComponent(
+          new URL(req.url, "http://x").pathname,
+        ).replace(/^\/+/, "");
+        if (!rel.startsWith("mods/")) return next();
+        const modPath = rel.slice("mods/".length);
+        if (!RUNTIME_FILE.test(modPath)) return next();
+        const filePath = path.join(modsDir, modPath);
         if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())
           return next();
         const mime = lookupMime(filePath);
@@ -280,9 +310,12 @@ export default defineConfig(({ mode }) => {
   });
   const resourcesDir = getResourcesDir(__dirname);
   const proprietaryDir = getProprietaryDir(__dirname);
+  const modsDir = getModsDir(__dirname);
+  // Mods live at the repo root, so the manifest scans that root for them.
+  const modsRoot = __dirname;
   const sourceDirs = [resourcesDir, proprietaryDir];
   const assetManifest: AssetManifest = isProduction
-    ? buildPublicAssetManifest(sourceDirs)
+    ? buildPublicAssetManifest(sourceDirs, { modsRoot })
     : {};
   const cdnBase = env.CDN_BASE ?? "";
   const htmlAssetData = {
@@ -319,11 +352,15 @@ export default defineConfig(({ mode }) => {
       cdnBase,
     ),
     desktopLogoImageUrl: buildAssetUrl(
-      "images/OpenFront.png",
+      "images/grandfront/logo.webp",
       assetManifest,
       cdnBase,
     ),
-    mobileLogoImageUrl: buildAssetUrl("images/OF.png", assetManifest, cdnBase),
+    mobileLogoImageUrl: buildAssetUrl(
+      "images/grandfront/logo.webp",
+      assetManifest,
+      cdnBase,
+    ),
   };
 
   // Vite's HTML transform replaces the source <script src="/src/client/Main.ts">
@@ -353,7 +390,9 @@ export default defineConfig(({ mode }) => {
       // assetManifest and expects every key to resolve to a file in resources/
       // or proprietary/. Vite's bundle output (assets/...) doesn't, so it's
       // merged in after.
-      createHashedPublicAssetFiles(sourceDirs, outDir, assetManifest);
+      createHashedPublicAssetFiles(sourceDirs, outDir, assetManifest, {
+        modsRoot,
+      });
       // Track Vite's own bundle output (vendor chunks, JS, CSS, workers under
       // static/assets/) in the manifest so the deploy-time R2 upload covers
       // them alongside the hashed source assets. Skip non-assets/ emits like
@@ -494,6 +533,7 @@ export default defineConfig(({ mode }) => {
         ? [
             serveRootPublicDir(getPublicDir(resourcesDir)),
             serveProprietaryDir(proprietaryDir, resourcesDir),
+            serveModsDir(modsDir),
             randomWorkerCreateProxy(devNumWorkers),
             steamLinkAliasRedirect(),
           ]
@@ -567,6 +607,13 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 9000,
       strictPort: true,
+      // Vite rejects requests whose Host header it does not know. Dev preview
+      // tunnels serve the app under their own hostname, so let an operator list
+      // the hosts to accept, or `true` to accept any.
+      allowedHosts:
+        process.env.VITE_ALLOWED_HOSTS === "true"
+          ? true
+          : process.env.VITE_ALLOWED_HOSTS?.split(","),
       host: process.env.VITE_HOST === "lan",
       // Automatically open the browser when the server starts
       open: process.env.SKIP_BROWSER_OPEN !== "true",

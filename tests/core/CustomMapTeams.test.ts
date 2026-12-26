@@ -43,7 +43,7 @@ test("a Duos game on a custom map puts humans and nations on teams, and records 
   // The custom map's files: any map's, as a published map's would be.
   const map = await loadMapFiles(
     mapLoader,
-    GameMapType.Onion,
+    GameMapType.GiantWorldMap,
     start.config.gameMapSize,
   );
   const runner = await createGameRunner(start, undefined, map, () => {});

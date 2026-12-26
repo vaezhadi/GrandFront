@@ -1,0 +1,3025 @@
+{
+  "about": "The regions of every 1936 territory, each grown from a seed point (longitude, latitude) over the territory's land by scripts/generate-regions.ts. Populations are rough estimates for the mid-1930s, meant for play, not census figures.",
+  "seed": 1936,
+  "territories": {
+    "germany": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Schleswig-Holstein",
+          "at": [9.9, 54],
+          "population": 3300000
+        },
+        {
+          "name": "Hanover",
+          "at": [9.2, 52.6],
+          "population": 4600000
+        },
+        {
+          "name": "Westphalia",
+          "at": [8, 51.6],
+          "population": 5200000
+        },
+        {
+          "name": "Rhineland",
+          "at": [6.9, 50.2],
+          "population": 8500000
+        },
+        {
+          "name": "Hesse",
+          "at": [9.2, 50.4],
+          "population": 3900000
+        },
+        {
+          "name": "Saxony",
+          "at": [12.7, 51],
+          "population": 8000000
+        },
+        {
+          "name": "Brandenburg",
+          "at": [13, 52.7],
+          "population": 9700000
+        },
+        {
+          "name": "Pomerania",
+          "at": [15.8, 53.9],
+          "population": 2600000
+        },
+        {
+          "name": "Silesia",
+          "at": [16.7, 51.1],
+          "population": 4800000
+        },
+        {
+          "name": "East Prussia",
+          "at": [21, 54.3],
+          "population": 2500000
+        },
+        {
+          "name": "Württemberg",
+          "at": [9, 48.6],
+          "population": 5400000
+        },
+        {
+          "name": "Bavaria",
+          "at": [11.7, 48.8],
+          "population": 7800000
+        }
+      ]
+    },
+    "danzig": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Danzig",
+          "at": [18.9, 54.2],
+          "population": 400000
+        }
+      ]
+    },
+    "austria": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Austria",
+          "at": [14.3, 47.6],
+          "population": 6700000
+        }
+      ]
+    },
+    "czechoslovakia": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Bohemia",
+          "at": [14.3, 49.8],
+          "population": 7100000
+        },
+        {
+          "name": "Moravia",
+          "at": [17.1, 49.4],
+          "population": 3600000
+        },
+        {
+          "name": "Slovakia",
+          "at": [19.8, 48.7],
+          "population": 3400000
+        },
+        {
+          "name": "Carpathian Ruthenia",
+          "at": [23.3, 48.4],
+          "population": 750000
+        }
+      ]
+    },
+    "hungary": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Hungary",
+          "at": [19.4, 47.2],
+          "population": 9000000
+        }
+      ]
+    },
+    "switzerland": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Switzerland",
+          "at": [8.2, 46.8],
+          "population": 4200000
+        }
+      ]
+    },
+    "belgium": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Belgium",
+          "at": [4.6, 50.6],
+          "population": 8300000
+        }
+      ]
+    },
+    "luxembourg": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Luxembourg",
+          "at": [6.1, 49.8],
+          "population": 300000
+        }
+      ]
+    },
+    "netherlands": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Netherlands",
+          "at": [5.6, 52.2],
+          "population": 8500000
+        }
+      ]
+    },
+    "france": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Brittany",
+          "at": [-2.6, 47.9],
+          "population": 3400000
+        },
+        {
+          "name": "Normandy",
+          "at": [0.3, 49],
+          "population": 2800000
+        },
+        {
+          "name": "Picardy",
+          "at": [2.9, 50],
+          "population": 4800000
+        },
+        {
+          "name": "Île-de-France",
+          "at": [2.8, 48.3],
+          "population": 7800000
+        },
+        {
+          "name": "Lorraine",
+          "at": [6.1, 48.4],
+          "population": 4700000
+        },
+        {
+          "name": "Loire Valley",
+          "at": [0.8, 46.6],
+          "population": 4600000
+        },
+        {
+          "name": "Aquitaine",
+          "at": [0.1, 44.6],
+          "population": 3000000
+        },
+        {
+          "name": "Languedoc",
+          "at": [2.9, 44.2],
+          "population": 4100000
+        },
+        {
+          "name": "Provence",
+          "at": [5.6, 45],
+          "population": 6300000
+        },
+        {
+          "name": "Corsica",
+          "at": [9.1, 42.2],
+          "population": 300000
+        }
+      ]
+    },
+    "spain": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Galicia",
+          "at": [-7.7, 42.8],
+          "population": 2300000
+        },
+        {
+          "name": "Old Castile",
+          "at": [-4.2, 42.1],
+          "population": 5000000
+        },
+        {
+          "name": "Catalonia",
+          "at": [0.6, 41.7],
+          "population": 3900000
+        },
+        {
+          "name": "Valencia",
+          "at": [-0.9, 38.9],
+          "population": 2600000
+        },
+        {
+          "name": "New Castile",
+          "at": [-4, 39.6],
+          "population": 4400000
+        },
+        {
+          "name": "Andalusia",
+          "at": [-5, 37.4],
+          "population": 5000000
+        },
+        {
+          "name": "Balearic Islands",
+          "at": [3, 39.6],
+          "population": 360000
+        },
+        {
+          "name": "Canary Islands",
+          "at": [-14, 28.4],
+          "population": 600000,
+          "continent": "Africa"
+        }
+      ]
+    },
+    "portugal": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Portugal",
+          "at": [-8.2, 39.6],
+          "population": 7200000
+        }
+      ]
+    },
+    "united_kingdom": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Scotland",
+          "at": [-4.3, 56.7],
+          "population": 4900000
+        },
+        {
+          "name": "Northern England",
+          "at": [-2, 54.2],
+          "population": 13000000
+        },
+        {
+          "name": "Midlands",
+          "at": [-2, 52.6],
+          "population": 11500000
+        },
+        {
+          "name": "Southern England",
+          "at": [-1, 51.2],
+          "population": 16300000
+        },
+        {
+          "name": "Northern Ireland",
+          "at": [-6.7, 54.7],
+          "population": 1300000
+        }
+      ]
+    },
+    "ireland": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Ireland",
+          "at": [-7.9, 53],
+          "population": 3000000
+        }
+      ]
+    },
+    "denmark": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Jutland",
+          "at": [9.3, 56.1],
+          "population": 2000000
+        },
+        {
+          "name": "Zealand",
+          "at": [11.9, 55.5],
+          "population": 1700000
+        }
+      ]
+    },
+    "iceland": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Iceland",
+          "at": [-18.7, 64.9],
+          "population": 117000
+        }
+      ]
+    },
+    "greenland": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Greenland",
+          "at": [-42, 71.5],
+          "population": 17000
+        }
+      ]
+    },
+    "norway": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Southern Norway",
+          "at": [9, 61],
+          "population": 2350000
+        },
+        {
+          "name": "Northern Norway",
+          "at": [16.5, 67.5],
+          "population": 500000
+        },
+        {
+          "name": "Svalbard",
+          "at": [16.5, 78.5],
+          "population": 2000
+        }
+      ]
+    },
+    "sweden": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Götaland",
+          "at": [14.6, 58.2],
+          "population": 4600000
+        },
+        {
+          "name": "Norrland",
+          "at": [17.5, 64.8],
+          "population": 1650000
+        }
+      ]
+    },
+    "finland": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Southern Finland",
+          "at": [24.3, 61.7],
+          "population": 2600000
+        },
+        {
+          "name": "Karelia",
+          "at": [29.9, 61.9],
+          "population": 550000
+        },
+        {
+          "name": "Lapland",
+          "at": [26.5, 66.8],
+          "population": 450000
+        }
+      ]
+    },
+    "estonia": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Estonia",
+          "at": [25.7, 58.7],
+          "population": 1130000
+        }
+      ]
+    },
+    "latvia": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Latvia",
+          "at": [25, 56.9],
+          "population": 1950000
+        }
+      ]
+    },
+    "lithuania": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Lithuania",
+          "at": [23.7, 55.5],
+          "population": 2400000
+        }
+      ]
+    },
+    "memel": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Memel",
+          "at": [21.5, 55.6],
+          "population": 150000
+        }
+      ]
+    },
+    "poland": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Greater Poland",
+          "at": [17.6, 52],
+          "population": 4400000
+        },
+        {
+          "name": "Pomerelia",
+          "at": [18.4, 53.5],
+          "population": 1100000
+        },
+        {
+          "name": "Mazovia",
+          "at": [21.3, 52.5],
+          "population": 7600000
+        },
+        {
+          "name": "Lesser Poland",
+          "at": [20.2, 50.4],
+          "population": 7800000
+        },
+        {
+          "name": "Eastern Galicia",
+          "at": [24, 49.4],
+          "population": 6400000
+        },
+        {
+          "name": "Volhynia",
+          "at": [25.4, 51.5],
+          "population": 3800000
+        },
+        {
+          "name": "Wilno",
+          "at": [25.6, 53.9],
+          "population": 3000000
+        }
+      ]
+    },
+    "romania": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Transylvania",
+          "at": [23.5, 46.6],
+          "population": 5700000
+        },
+        {
+          "name": "Wallachia",
+          "at": [25.3, 44.5],
+          "population": 6200000
+        },
+        {
+          "name": "Moldavia",
+          "at": [26.8, 46.9],
+          "population": 3500000
+        },
+        {
+          "name": "Bessarabia",
+          "at": [28.7, 47.1],
+          "population": 3000000
+        },
+        {
+          "name": "Dobruja",
+          "at": [28.2, 44.3],
+          "population": 850000
+        }
+      ]
+    },
+    "bulgaria": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Bulgaria",
+          "at": [25.2, 42.7],
+          "population": 6200000
+        }
+      ]
+    },
+    "yugoslavia": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Slovenia",
+          "at": [14.9, 46.1],
+          "population": 1200000
+        },
+        {
+          "name": "Croatia",
+          "at": [16.2, 45.3],
+          "population": 3900000
+        },
+        {
+          "name": "Bosnia",
+          "at": [17.9, 44.1],
+          "population": 2500000
+        },
+        {
+          "name": "Serbia",
+          "at": [20.7, 44.3],
+          "population": 6000000
+        },
+        {
+          "name": "Macedonia",
+          "at": [21.4, 41.8],
+          "population": 1500000
+        }
+      ]
+    },
+    "albania": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Albania",
+          "at": [20, 41.1],
+          "population": 1000000
+        }
+      ]
+    },
+    "greece": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Greek Macedonia",
+          "at": [23.3, 40.9],
+          "population": 2200000
+        },
+        {
+          "name": "Central Greece",
+          "at": [22.4, 38.9],
+          "population": 3100000
+        },
+        {
+          "name": "Peloponnese",
+          "at": [22.3, 37.4],
+          "population": 1100000
+        },
+        {
+          "name": "Crete",
+          "at": [24.9, 35.2],
+          "population": 440000
+        }
+      ]
+    },
+    "italy": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Piedmont",
+          "at": [7.9, 44.8],
+          "population": 5000000
+        },
+        {
+          "name": "Lombardy",
+          "at": [9.9, 45.6],
+          "population": 7000000
+        },
+        {
+          "name": "Venetia",
+          "at": [12.4, 46],
+          "population": 5700000
+        },
+        {
+          "name": "Tuscany",
+          "at": [11.5, 43.7],
+          "population": 5600000
+        },
+        {
+          "name": "Latium",
+          "at": [13.1, 42.1],
+          "population": 4900000
+        },
+        {
+          "name": "Campania",
+          "at": [15, 41],
+          "population": 4200000
+        },
+        {
+          "name": "Apulia",
+          "at": [16.6, 40.2],
+          "population": 4700000
+        },
+        {
+          "name": "Sicily",
+          "at": [14.1, 37.6],
+          "population": 4000000
+        },
+        {
+          "name": "Sardinia",
+          "at": [9, 40.1],
+          "population": 1000000
+        }
+      ]
+    },
+    "rsfsr": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Leningrad",
+          "at": [31.5, 59.3],
+          "population": 6400000
+        },
+        {
+          "name": "Kola",
+          "at": [34, 66.3],
+          "population": 600000
+        },
+        {
+          "name": "Arkhangelsk",
+          "at": [43.5, 62.8],
+          "population": 1700000
+        },
+        {
+          "name": "Komi",
+          "at": [57, 65.3],
+          "population": 400000
+        },
+        {
+          "name": "Novaya Zemlya",
+          "at": [56.5, 73.5],
+          "population": 300
+        },
+        {
+          "name": "Smolensk",
+          "at": [32.8, 55.2],
+          "population": 4000000
+        },
+        {
+          "name": "Moscow",
+          "at": [37.7, 55.8],
+          "population": 13500000
+        },
+        {
+          "name": "Voronezh",
+          "at": [38.5, 51.8],
+          "population": 10500000
+        },
+        {
+          "name": "Gorky",
+          "at": [44.5, 57.3],
+          "population": 7500000
+        },
+        {
+          "name": "Perm",
+          "at": [56, 58.9],
+          "population": 5000000
+        },
+        {
+          "name": "Kazan",
+          "at": [50.5, 55.3],
+          "population": 7600000
+        },
+        {
+          "name": "Saratov",
+          "at": [48.5, 51.9],
+          "population": 5600000
+        },
+        {
+          "name": "Stalingrad",
+          "at": [45.5, 48.3],
+          "population": 2600000
+        },
+        {
+          "name": "Kuban",
+          "at": [40, 46.6],
+          "population": 5600000
+        },
+        {
+          "name": "North Caucasus",
+          "at": [45, 43.7],
+          "population": 3600000
+        },
+        {
+          "name": "Crimea",
+          "at": [34.3, 45.2],
+          "population": 1000000
+        },
+        {
+          "name": "Sverdlovsk",
+          "at": [61.5, 55.8],
+          "population": 8400000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Yugra",
+          "at": [69, 63.5],
+          "population": 200000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Omsk",
+          "at": [72.5, 56.2],
+          "population": 2400000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Novosibirsk",
+          "at": [82.5, 55.3],
+          "population": 6200000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Krasnoyarsk",
+          "at": [93.5, 57.5],
+          "population": 2000000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Taymyr",
+          "at": [97, 70],
+          "population": 50000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Irkutsk",
+          "at": [106, 57.5],
+          "population": 1400000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Transbaikal",
+          "at": [113, 52.3],
+          "population": 1700000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Vilyuy",
+          "at": [116, 65.5],
+          "population": 100000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Yakutsk",
+          "at": [133, 64.5],
+          "population": 300000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Amur",
+          "at": [131, 52.3],
+          "population": 1200000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Primorye",
+          "at": [134.8, 46],
+          "population": 900000,
+          "continent": "Asia"
+        },
+        {
+          "name": "North Sakhalin",
+          "at": [143, 52.2],
+          "population": 100000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Magadan",
+          "at": [153, 65],
+          "population": 150000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Chukotka",
+          "at": [173, 67],
+          "population": 15000,
+          "continent": "Asia"
+        },
+        {
+          "name": "Kamchatka",
+          "at": [160, 56.8],
+          "population": 100000,
+          "continent": "Asia"
+        }
+      ]
+    },
+    "ukraine": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Kiev",
+          "at": [29.9, 50],
+          "population": 10700000
+        },
+        {
+          "name": "Odessa",
+          "at": [31.3, 47.4],
+          "population": 4000000
+        },
+        {
+          "name": "Kharkov",
+          "at": [34.6, 50],
+          "population": 8000000
+        },
+        {
+          "name": "Donbas",
+          "at": [37, 48],
+          "population": 8300000
+        }
+      ]
+    },
+    "byelorussia": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "Byelorussia",
+          "at": [28.9, 53.9],
+          "population": 5200000
+        }
+      ]
+    },
+    "georgia": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Georgia",
+          "at": [43.6, 42.1],
+          "population": 3500000
+        }
+      ]
+    },
+    "armenia": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Armenia",
+          "at": [44.8, 40.3],
+          "population": 1250000
+        }
+      ]
+    },
+    "azerbaijan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Azerbaijan",
+          "at": [48.3, 40.4],
+          "population": 3100000
+        }
+      ]
+    },
+    "kazakhstan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Western Kazakhstan",
+          "at": [54, 48.5],
+          "population": 1100000
+        },
+        {
+          "name": "Akmolinsk",
+          "at": [68.5, 50.5],
+          "population": 1900000
+        },
+        {
+          "name": "Semipalatinsk",
+          "at": [80, 48.8],
+          "population": 1100000
+        },
+        {
+          "name": "Alma-Ata",
+          "at": [70, 44.5],
+          "population": 2200000
+        }
+      ]
+    },
+    "uzbekistan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Uzbekistan",
+          "at": [64.5, 41],
+          "population": 6200000
+        }
+      ]
+    },
+    "turkmenistan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Turkmenistan",
+          "at": [59, 39.2],
+          "population": 1250000
+        }
+      ]
+    },
+    "kirghizia": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Kirghizia",
+          "at": [74.7, 41.5],
+          "population": 1400000
+        }
+      ]
+    },
+    "tajikistan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Tajikistan",
+          "at": [71, 38.7],
+          "population": 1450000
+        }
+      ]
+    },
+    "tannu_tuva": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Tannu Tuva",
+          "at": [94.5, 51.6],
+          "population": 80000
+        }
+      ]
+    },
+    "east_thrace": {
+      "continent": "Europe",
+      "regions": [
+        {
+          "name": "East Thrace",
+          "at": [27.3, 41.3],
+          "population": 1300000
+        }
+      ]
+    },
+    "turkey": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Bithynia",
+          "at": [30.2, 40.4],
+          "population": 3200000
+        },
+        {
+          "name": "Ionia",
+          "at": [28.8, 38],
+          "population": 3100000
+        },
+        {
+          "name": "Central Anatolia",
+          "at": [34.3, 38.9],
+          "population": 6100000
+        },
+        {
+          "name": "Eastern Anatolia",
+          "at": [41, 39.2],
+          "population": 2900000
+        }
+      ]
+    },
+    "cyprus": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Cyprus",
+          "at": [33.1, 35],
+          "population": 370000
+        }
+      ]
+    },
+    "syria": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Syria",
+          "at": [37.5, 34.9],
+          "population": 3200000
+        }
+      ]
+    },
+    "palestine": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Palestine",
+          "at": [34.9, 31.6],
+          "population": 1350000
+        }
+      ]
+    },
+    "transjordan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Transjordan",
+          "at": [36.7, 31.1],
+          "population": 330000
+        }
+      ]
+    },
+    "iraq": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Mosul",
+          "at": [42.6, 35.3],
+          "population": 1200000
+        },
+        {
+          "name": "Baghdad",
+          "at": [45.3, 32.2],
+          "population": 2500000
+        }
+      ]
+    },
+    "kuwait": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Kuwait",
+          "at": [47.7, 29.3],
+          "population": 75000
+        }
+      ]
+    },
+    "saudi_arabia": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Hejaz",
+          "at": [39.5, 25],
+          "population": 1400000
+        },
+        {
+          "name": "Nejd",
+          "at": [45.5, 24.8],
+          "population": 1400000
+        },
+        {
+          "name": "Asir",
+          "at": [45, 19.2],
+          "population": 950000
+        }
+      ]
+    },
+    "yemen": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Yemen",
+          "at": [44.2, 15.3],
+          "population": 3200000
+        }
+      ]
+    },
+    "aden": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Aden",
+          "at": [48.5, 15.6],
+          "population": 650000
+        }
+      ]
+    },
+    "oman": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Oman",
+          "at": [57, 21.6],
+          "population": 500000
+        }
+      ]
+    },
+    "trucial_states": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Trucial Coast",
+          "at": [53.5, 23.6],
+          "population": 200000
+        },
+        {
+          "name": "Qatar",
+          "at": [51.2, 25.3],
+          "population": 25000
+        }
+      ]
+    },
+    "iran": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Tabriz",
+          "at": [46.9, 36.9],
+          "population": 3400000
+        },
+        {
+          "name": "Tehran",
+          "at": [51.6, 35.4],
+          "population": 3600000
+        },
+        {
+          "name": "Khuzestan",
+          "at": [49.3, 31.9],
+          "population": 2100000
+        },
+        {
+          "name": "Fars",
+          "at": [53.6, 29.2],
+          "population": 2000000
+        },
+        {
+          "name": "Khorasan",
+          "at": [57.6, 35.4],
+          "population": 2300000
+        },
+        {
+          "name": "Kerman",
+          "at": [58.8, 29.6],
+          "population": 1400000
+        }
+      ]
+    },
+    "afghanistan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Afghanistan",
+          "at": [66.5, 34.2],
+          "population": 7200000
+        }
+      ]
+    },
+    "india": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Baluchistan",
+          "at": [65.5, 28.3],
+          "population": 900000
+        },
+        {
+          "name": "Kashmir",
+          "at": [76, 34.6],
+          "population": 3900000
+        },
+        {
+          "name": "Punjab",
+          "at": [72.6, 31.6],
+          "population": 38000000
+        },
+        {
+          "name": "Sind",
+          "at": [68.8, 26.2],
+          "population": 4400000
+        },
+        {
+          "name": "Rajputana",
+          "at": [74, 26.5],
+          "population": 12500000
+        },
+        {
+          "name": "Gujarat",
+          "at": [71.6, 22.7],
+          "population": 12000000
+        },
+        {
+          "name": "United Provinces",
+          "at": [80.3, 27.2],
+          "population": 53000000
+        },
+        {
+          "name": "Central Provinces",
+          "at": [79.5, 22.6],
+          "population": 27000000
+        },
+        {
+          "name": "Bihar",
+          "at": [85, 23.2],
+          "population": 49000000
+        },
+        {
+          "name": "Bengal",
+          "at": [89.3, 23.7],
+          "population": 58000000
+        },
+        {
+          "name": "Assam",
+          "at": [93.2, 26],
+          "population": 10500000
+        },
+        {
+          "name": "Bombay",
+          "at": [75, 18.6],
+          "population": 22000000
+        },
+        {
+          "name": "Hyderabad",
+          "at": [79, 17.6],
+          "population": 18000000
+        },
+        {
+          "name": "Madras",
+          "at": [78.4, 12.6],
+          "population": 52000000
+        }
+      ]
+    },
+    "burma": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Upper Burma",
+          "at": [96.3, 23],
+          "population": 7000000
+        },
+        {
+          "name": "Lower Burma",
+          "at": [96.2, 17.6],
+          "population": 8500000
+        }
+      ]
+    },
+    "ceylon": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Ceylon",
+          "at": [80.7, 7.6],
+          "population": 5700000
+        }
+      ]
+    },
+    "nepal": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Nepal",
+          "at": [83.9, 28.3],
+          "population": 5700000
+        }
+      ]
+    },
+    "china": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Hebei",
+          "at": [115.8, 39.2],
+          "population": 30000000
+        },
+        {
+          "name": "Shandong",
+          "at": [118.2, 36.4],
+          "population": 38000000
+        },
+        {
+          "name": "Henan",
+          "at": [113.6, 33.9],
+          "population": 34000000
+        },
+        {
+          "name": "Jiangsu",
+          "at": [118.6, 32.5],
+          "population": 65000000
+        },
+        {
+          "name": "Zhejiang",
+          "at": [120, 28.9],
+          "population": 21000000
+        },
+        {
+          "name": "Fujian",
+          "at": [118, 26.1],
+          "population": 12000000
+        },
+        {
+          "name": "Jiangxi",
+          "at": [115.4, 27.7],
+          "population": 15800000
+        },
+        {
+          "name": "Hunan",
+          "at": [111.7, 27.6],
+          "population": 28000000
+        },
+        {
+          "name": "Hubei",
+          "at": [112.4, 31.1],
+          "population": 25500000
+        },
+        {
+          "name": "Guangdong",
+          "at": [113.4, 23.7],
+          "population": 31800000
+        },
+        {
+          "name": "Guizhou",
+          "at": [106.8, 26.9],
+          "population": 10000000
+        },
+        {
+          "name": "Sichuan",
+          "at": [104.8, 30.6],
+          "population": 51000000
+        },
+        {
+          "name": "Xikang",
+          "at": [100.5, 30.8],
+          "population": 1200000
+        },
+        {
+          "name": "Shaanxi",
+          "at": [108.4, 33.7],
+          "population": 9500000
+        },
+        {
+          "name": "Suiyuan",
+          "at": [107.5, 41],
+          "population": 2300000
+        },
+        {
+          "name": "Hainan",
+          "at": [109.8, 19.2],
+          "population": 2200000
+        }
+      ]
+    },
+    "shanxi": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Shanxi",
+          "at": [112.2, 37.6],
+          "population": 11600000
+        }
+      ]
+    },
+    "shaanbei": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Yan'an",
+          "at": [109.3, 36.8],
+          "population": 1000000
+        }
+      ]
+    },
+    "ma_clique": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Gansu",
+          "at": [102.5, 37],
+          "population": 7300000
+        },
+        {
+          "name": "Qinghai",
+          "at": [96, 36],
+          "population": 1200000
+        }
+      ]
+    },
+    "guangxi": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Guangxi",
+          "at": [108.6, 23.9],
+          "population": 13400000
+        }
+      ]
+    },
+    "yunnan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Yunnan",
+          "at": [101.6, 24.9],
+          "population": 12000000
+        }
+      ]
+    },
+    "sinkiang": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Dzungaria",
+          "at": [87.5, 44.6],
+          "population": 1200000
+        },
+        {
+          "name": "Kashgaria",
+          "at": [81, 38.9],
+          "population": 3100000
+        }
+      ]
+    },
+    "tibet": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Tibet",
+          "at": [89, 31],
+          "population": 1200000
+        }
+      ]
+    },
+    "mengkukuo": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Chahar",
+          "at": [114.6, 43.6],
+          "population": 600000
+        }
+      ]
+    },
+    "manchukuo": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Fengtian",
+          "at": [122.9, 41.7],
+          "population": 15000000
+        },
+        {
+          "name": "Kirin",
+          "at": [127.5, 43.8],
+          "population": 7500000
+        },
+        {
+          "name": "Heilungkiang",
+          "at": [128.5, 47.2],
+          "population": 6500000
+        },
+        {
+          "name": "Hsingan",
+          "at": [120.9, 48.8],
+          "population": 500000
+        },
+        {
+          "name": "Jehol",
+          "at": [118.7, 42.4],
+          "population": 4500000
+        }
+      ]
+    },
+    "mongolia": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Ulaanbaatar",
+          "at": [108.5, 46.9],
+          "population": 520000
+        },
+        {
+          "name": "Khovd",
+          "at": [95, 47],
+          "population": 220000
+        }
+      ]
+    },
+    "korea": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Northern Korea",
+          "at": [126.8, 40],
+          "population": 8700000
+        },
+        {
+          "name": "Southern Korea",
+          "at": [127.9, 36.2],
+          "population": 14200000
+        }
+      ]
+    },
+    "japan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Hokkaido",
+          "at": [142.8, 43.4],
+          "population": 3000000
+        },
+        {
+          "name": "Tohoku",
+          "at": [140.5, 39.3],
+          "population": 7000000
+        },
+        {
+          "name": "Kanto",
+          "at": [139, 36.2],
+          "population": 17800000
+        },
+        {
+          "name": "Kansai",
+          "at": [134.7, 35.1],
+          "population": 26500000
+        },
+        {
+          "name": "Shikoku",
+          "at": [133.6, 33.7],
+          "population": 3400000
+        },
+        {
+          "name": "Kyushu",
+          "at": [131, 32.7],
+          "population": 11500000
+        }
+      ]
+    },
+    "karafuto": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Karafuto",
+          "at": [142.7, 47.2],
+          "population": 330000
+        }
+      ]
+    },
+    "taiwan": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Formosa",
+          "at": [121, 23.8],
+          "population": 5500000
+        }
+      ]
+    },
+    "siam": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Bangkok",
+          "at": [101.3, 16],
+          "population": 13100000
+        },
+        {
+          "name": "Kra",
+          "at": [99.2, 8.9],
+          "population": 1500000
+        }
+      ]
+    },
+    "vietnam": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Tonkin",
+          "at": [105.3, 21.6],
+          "population": 8900000
+        },
+        {
+          "name": "Annam",
+          "at": [107.9, 15.6],
+          "population": 5700000
+        },
+        {
+          "name": "Cochinchina",
+          "at": [106.3, 10.9],
+          "population": 4600000
+        }
+      ]
+    },
+    "laos": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Laos",
+          "at": [103, 19.2],
+          "population": 1000000
+        }
+      ]
+    },
+    "cambodia": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Cambodia",
+          "at": [104.9, 12.7],
+          "population": 3000000
+        }
+      ]
+    },
+    "malaya": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Malaya",
+          "at": [102.3, 4.1],
+          "population": 4600000
+        }
+      ]
+    },
+    "british_borneo": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "British Borneo",
+          "at": [114.5, 3.9],
+          "population": 800000
+        }
+      ]
+    },
+    "dutch_east_indies": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "North Sumatra",
+          "at": [99.1, 2.4],
+          "population": 4600000
+        },
+        {
+          "name": "South Sumatra",
+          "at": [103.6, -2.8],
+          "population": 3600000
+        },
+        {
+          "name": "Java",
+          "at": [110, -7.3],
+          "population": 43000000
+        },
+        {
+          "name": "Dutch Borneo",
+          "at": [113.5, -1.2],
+          "population": 2300000
+        },
+        {
+          "name": "Celebes",
+          "at": [120.6, -2],
+          "population": 4500000
+        },
+        {
+          "name": "Lesser Sundas",
+          "at": [120, -8.6],
+          "population": 3600000
+        },
+        {
+          "name": "Moluccas",
+          "at": [128.3, -3],
+          "population": 600000
+        },
+        {
+          "name": "Dutch New Guinea",
+          "at": [137.8, -4.2],
+          "population": 400000,
+          "continent": "Oceania"
+        }
+      ]
+    },
+    "portuguese_timor": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Portuguese Timor",
+          "at": [125.7, -8.8],
+          "population": 460000
+        }
+      ]
+    },
+    "philippines": {
+      "continent": "Asia",
+      "regions": [
+        {
+          "name": "Luzon",
+          "at": [121.1, 16],
+          "population": 7500000
+        },
+        {
+          "name": "Visayas",
+          "at": [123.3, 10.9],
+          "population": 4900000
+        },
+        {
+          "name": "Mindanao",
+          "at": [125, 7.8],
+          "population": 2000000
+        }
+      ]
+    },
+    "morocco": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Morocco",
+          "at": [-6.2, 32.3],
+          "population": 6300000
+        }
+      ]
+    },
+    "spanish_morocco": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Spanish Morocco",
+          "at": [-5.2, 35.2],
+          "population": 800000
+        }
+      ]
+    },
+    "spanish_sahara": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Spanish Sahara",
+          "at": [-13.3, 25.2],
+          "population": 45000
+        }
+      ]
+    },
+    "algeria": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Algiers",
+          "at": [3, 35.4],
+          "population": 7100000
+        },
+        {
+          "name": "Saoura",
+          "at": [-1, 28.5],
+          "population": 100000
+        },
+        {
+          "name": "Hoggar",
+          "at": [6.8, 26.3],
+          "population": 150000
+        }
+      ]
+    },
+    "tunisia": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Tunisia",
+          "at": [9.4, 34.4],
+          "population": 2600000
+        }
+      ]
+    },
+    "libya": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Tripolitania",
+          "at": [14, 30],
+          "population": 630000
+        },
+        {
+          "name": "Cyrenaica",
+          "at": [21.6, 28.8],
+          "population": 200000
+        }
+      ]
+    },
+    "egypt": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Lower Egypt",
+          "at": [30.3, 30.1],
+          "population": 10000000
+        },
+        {
+          "name": "Upper Egypt",
+          "at": [31.5, 25.8],
+          "population": 5800000
+        },
+        {
+          "name": "Sinai",
+          "at": [33.8, 29.7],
+          "population": 20000,
+          "continent": "Asia"
+        }
+      ]
+    },
+    "sudan": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Khartoum",
+          "at": [33, 16],
+          "population": 3100000
+        },
+        {
+          "name": "Darfur",
+          "at": [25.8, 13.8],
+          "population": 1600000
+        },
+        {
+          "name": "Southern Sudan",
+          "at": [30, 7.3],
+          "population": 1500000
+        }
+      ]
+    },
+    "eritrea": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Eritrea",
+          "at": [38.8, 15.4],
+          "population": 750000
+        }
+      ]
+    },
+    "ethiopia": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Shewa",
+          "at": [38, 7.8],
+          "population": 7000000
+        },
+        {
+          "name": "Gondar",
+          "at": [38.2, 12],
+          "population": 4800000
+        },
+        {
+          "name": "Harar",
+          "at": [43.3, 7.3],
+          "population": 2200000
+        }
+      ]
+    },
+    "french_somaliland": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "French Somaliland",
+          "at": [42.5, 11.7],
+          "population": 50000
+        }
+      ]
+    },
+    "british_somaliland": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "British Somaliland",
+          "at": [46, 9.4],
+          "population": 350000
+        }
+      ]
+    },
+    "italian_somaliland": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Benadir",
+          "at": [46, 4.5],
+          "population": 1050000
+        }
+      ]
+    },
+    "kenya": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Kenya",
+          "at": [37.8, 0.4],
+          "population": 3200000
+        }
+      ]
+    },
+    "uganda": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Uganda",
+          "at": [32.5, 1.3],
+          "population": 3700000
+        }
+      ]
+    },
+    "tanganyika": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Tanganyika",
+          "at": [35, -6.3],
+          "population": 5400000
+        }
+      ]
+    },
+    "belgian_congo": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Léopoldville",
+          "at": [19, -3.8],
+          "population": 4400000
+        },
+        {
+          "name": "Stanleyville",
+          "at": [24.8, 1.8],
+          "population": 3900000
+        },
+        {
+          "name": "Katanga",
+          "at": [26, -8.4],
+          "population": 2000000
+        }
+      ]
+    },
+    "ruanda_urundi": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Ruanda-Urundi",
+          "at": [29.9, -2.7],
+          "population": 3600000
+        }
+      ]
+    },
+    "french_congo": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "French Congo",
+          "at": [13.6, -0.6],
+          "population": 1100000
+        }
+      ]
+    },
+    "ubangi_shari": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Ubangi-Shari",
+          "at": [20.5, 6.7],
+          "population": 1100000
+        }
+      ]
+    },
+    "chad": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Chad",
+          "at": [18.3, 14.5],
+          "population": 1400000
+        }
+      ]
+    },
+    "cameroon": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Cameroon",
+          "at": [12.7, 5.6],
+          "population": 3100000
+        }
+      ]
+    },
+    "nigeria": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Northern Nigeria",
+          "at": [8.4, 11.3],
+          "population": 11600000
+        },
+        {
+          "name": "Southern Nigeria",
+          "at": [6.2, 7.1],
+          "population": 9200000
+        }
+      ]
+    },
+    "dahomey": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Dahomey",
+          "at": [1.9, 9.2],
+          "population": 2000000
+        }
+      ]
+    },
+    "gold_coast": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Gold Coast",
+          "at": [-1.2, 7.5],
+          "population": 3600000
+        }
+      ]
+    },
+    "ivory_coast": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Ivory Coast",
+          "at": [-5.6, 7.2],
+          "population": 2000000
+        },
+        {
+          "name": "Upper Volta",
+          "at": [-1.7, 12.2],
+          "population": 3000000
+        }
+      ]
+    },
+    "french_sudan": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "French Sudan",
+          "at": [-4.5, 16.5],
+          "population": 3600000
+        }
+      ]
+    },
+    "niger": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Niger",
+          "at": [9.5, 16.5],
+          "population": 1750000
+        }
+      ]
+    },
+    "mauritania": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Mauritania",
+          "at": [-11, 19.5],
+          "population": 400000
+        }
+      ]
+    },
+    "senegal": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Senegal",
+          "at": [-14.6, 14.4],
+          "population": 1900000
+        }
+      ]
+    },
+    "gambia": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Gambia",
+          "at": [-15.4, 13.45],
+          "population": 200000
+        }
+      ]
+    },
+    "portuguese_guinea": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Portuguese Guinea",
+          "at": [-15, 12.1],
+          "population": 400000
+        }
+      ]
+    },
+    "french_guinea": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "French Guinea",
+          "at": [-11, 10.6],
+          "population": 2000000
+        }
+      ]
+    },
+    "sierra_leone": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Sierra Leone",
+          "at": [-11.8, 8.4],
+          "population": 1800000
+        }
+      ]
+    },
+    "liberia": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Liberia",
+          "at": [-9.4, 6.6],
+          "population": 1000000
+        }
+      ]
+    },
+    "spanish_guinea": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Spanish Guinea",
+          "at": [10.4, 1.6],
+          "population": 170000
+        }
+      ]
+    },
+    "angola": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Luanda",
+          "at": [16, -9],
+          "population": 1900000
+        },
+        {
+          "name": "Benguela",
+          "at": [16.5, -14.2],
+          "population": 1700000
+        },
+        {
+          "name": "Cabinda",
+          "at": [12.5, -5],
+          "population": 70000
+        }
+      ]
+    },
+    "mozambique": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Nampula",
+          "at": [37.2, -15.2],
+          "population": 2700000
+        },
+        {
+          "name": "Lourenço Marques",
+          "at": [33.8, -21.5],
+          "population": 1600000
+        }
+      ]
+    },
+    "northern_rhodesia": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Northern Rhodesia",
+          "at": [27.2, -13.8],
+          "population": 1400000
+        }
+      ]
+    },
+    "nyasaland": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Nyasaland",
+          "at": [34, -13.3],
+          "population": 1600000
+        }
+      ]
+    },
+    "southern_rhodesia": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Southern Rhodesia",
+          "at": [29.8, -19],
+          "population": 1300000
+        }
+      ]
+    },
+    "bechuanaland": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Bechuanaland",
+          "at": [23.8, -22.3],
+          "population": 270000
+        }
+      ]
+    },
+    "south_africa": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Cape",
+          "at": [21.2, -31.6],
+          "population": 3500000
+        },
+        {
+          "name": "Orange Free State",
+          "at": [27.8, -29.6],
+          "population": 3900000
+        },
+        {
+          "name": "Transvaal",
+          "at": [28.3, -25.3],
+          "population": 3400000
+        }
+      ]
+    },
+    "south_west_africa": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "South West Africa",
+          "at": [17.3, -21.9],
+          "population": 330000
+        }
+      ]
+    },
+    "madagascar": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Madagascar",
+          "at": [46.6, -19.3],
+          "population": 3900000
+        },
+        {
+          "name": "Kerguelen",
+          "at": [69.4, -49.3],
+          "population": 0
+        },
+        {
+          "name": "Réunion",
+          "at": [55.5, -21.1],
+          "population": 209000
+        }
+      ]
+    },
+    "mauritius": {
+      "continent": "Africa",
+      "regions": [
+        {
+          "name": "Mauritius",
+          "at": [57.5, -20.3],
+          "population": 420000
+        }
+      ]
+    },
+    "usa": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "New England",
+          "at": [-70.9, 44.2],
+          "population": 8400000
+        },
+        {
+          "name": "New York",
+          "at": [-75.3, 42.7],
+          "population": 13400000
+        },
+        {
+          "name": "Pennsylvania",
+          "at": [-77.3, 40.7],
+          "population": 14200000
+        },
+        {
+          "name": "Virginia",
+          "at": [-78.5, 37.6],
+          "population": 7800000
+        },
+        {
+          "name": "Carolinas & Georgia",
+          "at": [-82.4, 33.4],
+          "population": 7300000
+        },
+        {
+          "name": "Florida",
+          "at": [-81.8, 28.5],
+          "population": 1800000
+        },
+        {
+          "name": "Alabama",
+          "at": [-88, 32.7],
+          "population": 4900000
+        },
+        {
+          "name": "Tennessee",
+          "at": [-86.3, 36.3],
+          "population": 5700000
+        },
+        {
+          "name": "Ohio",
+          "at": [-82.9, 40.2],
+          "population": 6900000
+        },
+        {
+          "name": "Illinois",
+          "at": [-88.2, 40.2],
+          "population": 11300000
+        },
+        {
+          "name": "Michigan",
+          "at": [-85, 44],
+          "population": 5200000
+        },
+        {
+          "name": "Minnesota",
+          "at": [-92.8, 45.9],
+          "population": 5800000
+        },
+        {
+          "name": "Missouri",
+          "at": [-93.2, 40],
+          "population": 6400000
+        },
+        {
+          "name": "Louisiana",
+          "at": [-92.3, 32.6],
+          "population": 4300000
+        },
+        {
+          "name": "Texas",
+          "at": [-99.3, 31.2],
+          "population": 6300000
+        },
+        {
+          "name": "Oklahoma",
+          "at": [-98, 36.2],
+          "population": 3100000
+        },
+        {
+          "name": "Dakota",
+          "at": [-101, 44.4],
+          "population": 2700000
+        },
+        {
+          "name": "Montana",
+          "at": [-109.5, 45.8],
+          "population": 800000
+        },
+        {
+          "name": "Colorado",
+          "at": [-107, 39.6],
+          "population": 1700000
+        },
+        {
+          "name": "New Mexico",
+          "at": [-108.4, 34.2],
+          "population": 900000
+        },
+        {
+          "name": "Pacific Northwest",
+          "at": [-119, 45.6],
+          "population": 3100000
+        },
+        {
+          "name": "Northern California",
+          "at": [-119.5, 39.2],
+          "population": 3000000
+        },
+        {
+          "name": "Southern California",
+          "at": [-116.8, 34.8],
+          "population": 3900000
+        }
+      ]
+    },
+    "alaska": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Alaska",
+          "at": [-152, 64],
+          "population": 65000
+        }
+      ]
+    },
+    "hawaii": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "Hawaii",
+          "at": [-155.5, 19.6],
+          "population": 400000
+        }
+      ]
+    },
+    "puerto_rico": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Puerto Rico",
+          "at": [-66.4, 18.2],
+          "population": 1750000
+        }
+      ]
+    },
+    "canada": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "British Columbia",
+          "at": [-123.5, 53.5],
+          "population": 750000
+        },
+        {
+          "name": "Alberta",
+          "at": [-114.5, 54.5],
+          "population": 1100000
+        },
+        {
+          "name": "Manitoba",
+          "at": [-101, 54],
+          "population": 1300000
+        },
+        {
+          "name": "Northern Ontario",
+          "at": [-86.5, 50.8],
+          "population": 450000
+        },
+        {
+          "name": "Southern Ontario",
+          "at": [-79.6, 44.9],
+          "population": 3200000
+        },
+        {
+          "name": "Quebec",
+          "at": [-72.5, 47.5],
+          "population": 3100000
+        },
+        {
+          "name": "Ungava",
+          "at": [-73.5, 57],
+          "population": 10000
+        },
+        {
+          "name": "Maritimes",
+          "at": [-65.4, 46],
+          "population": 1050000
+        },
+        {
+          "name": "Yukon",
+          "at": [-135.5, 63.8],
+          "population": 4000
+        },
+        {
+          "name": "Mackenzie",
+          "at": [-117, 64.5],
+          "population": 8000
+        },
+        {
+          "name": "Keewatin",
+          "at": [-98.5, 64.5],
+          "population": 3000
+        },
+        {
+          "name": "Baffin Island",
+          "at": [-73, 69.5],
+          "population": 2000
+        },
+        {
+          "name": "Victoria Island",
+          "at": [-109, 71],
+          "population": 1000
+        },
+        {
+          "name": "Ellesmere Island",
+          "at": [-81, 79.5],
+          "population": 200
+        }
+      ]
+    },
+    "newfoundland": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Newfoundland",
+          "at": [-56.2, 48.8],
+          "population": 280000
+        },
+        {
+          "name": "Labrador",
+          "at": [-62, 54],
+          "population": 5000
+        }
+      ]
+    },
+    "mexico": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Baja California",
+          "at": [-113.5, 28],
+          "population": 130000
+        },
+        {
+          "name": "Chihuahua",
+          "at": [-105.5, 27.5],
+          "population": 3600000
+        },
+        {
+          "name": "Jalisco",
+          "at": [-102.8, 21.6],
+          "population": 5200000
+        },
+        {
+          "name": "Mexico City",
+          "at": [-98, 18.6],
+          "population": 7600000
+        },
+        {
+          "name": "Yucatán",
+          "at": [-90.8, 18.6],
+          "population": 1900000
+        }
+      ]
+    },
+    "guatemala": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Guatemala",
+          "at": [-90.5, 15.5],
+          "population": 2000000
+        }
+      ]
+    },
+    "british_honduras": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "British Honduras",
+          "at": [-88.7, 17.2],
+          "population": 55000
+        }
+      ]
+    },
+    "honduras": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Honduras",
+          "at": [-86.6, 14.8],
+          "population": 1000000
+        }
+      ]
+    },
+    "el_salvador": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "El Salvador",
+          "at": [-88.9, 13.7],
+          "population": 1600000
+        }
+      ]
+    },
+    "nicaragua": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Nicaragua",
+          "at": [-85, 12.9],
+          "population": 850000
+        }
+      ]
+    },
+    "costa_rica": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Costa Rica",
+          "at": [-84.2, 10],
+          "population": 600000
+        }
+      ]
+    },
+    "panama": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Panama",
+          "at": [-80, 8.4],
+          "population": 550000
+        }
+      ]
+    },
+    "cuba": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Cuba",
+          "at": [-78.9, 21.9],
+          "population": 4300000
+        }
+      ]
+    },
+    "haiti": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Haiti",
+          "at": [-72.6, 19],
+          "population": 2650000
+        }
+      ]
+    },
+    "dominican_republic": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Dominican Republic",
+          "at": [-70.2, 18.8],
+          "population": 1550000
+        }
+      ]
+    },
+    "british_west_indies": {
+      "continent": "North America",
+      "regions": [
+        {
+          "name": "Jamaica",
+          "at": [-77.3, 18.1],
+          "population": 1150000
+        },
+        {
+          "name": "Trinidad",
+          "at": [-61.3, 10.4],
+          "population": 850000
+        }
+      ]
+    },
+    "colombia": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Bogotá",
+          "at": [-74, 5],
+          "population": 8400000
+        }
+      ]
+    },
+    "venezuela": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Caracas",
+          "at": [-68.3, 9.4],
+          "population": 3300000
+        },
+        {
+          "name": "Guayana",
+          "at": [-63.6, 6],
+          "population": 150000
+        }
+      ]
+    },
+    "british_guiana": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "British Guiana",
+          "at": [-58.8, 5],
+          "population": 330000
+        }
+      ]
+    },
+    "dutch_guiana": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Dutch Guiana",
+          "at": [-55.9, 4.1],
+          "population": 170000
+        }
+      ]
+    },
+    "french_guiana": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "French Guiana",
+          "at": [-53.1, 3.9],
+          "population": 40000
+        }
+      ]
+    },
+    "ecuador": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Ecuador",
+          "at": [-78.6, -1.3],
+          "population": 2300000
+        }
+      ]
+    },
+    "peru": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Lima",
+          "at": [-76.8, -10],
+          "population": 3400000
+        },
+        {
+          "name": "Iquitos",
+          "at": [-74.3, -4.8],
+          "population": 500000
+        },
+        {
+          "name": "Cuzco",
+          "at": [-71.8, -14.5],
+          "population": 2600000
+        }
+      ]
+    },
+    "bolivia": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "La Paz",
+          "at": [-67, -18],
+          "population": 1900000
+        },
+        {
+          "name": "Santa Cruz",
+          "at": [-63, -15.8],
+          "population": 600000
+        }
+      ]
+    },
+    "paraguay": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Paraguay",
+          "at": [-58.3, -23],
+          "population": 1000000
+        }
+      ]
+    },
+    "uruguay": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Uruguay",
+          "at": [-56, -32.8],
+          "population": 2100000
+        }
+      ]
+    },
+    "argentina": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Buenos Aires",
+          "at": [-60.2, -36.2],
+          "population": 6400000
+        },
+        {
+          "name": "Córdoba",
+          "at": [-62, -30.8],
+          "population": 4000000
+        },
+        {
+          "name": "Tucumán",
+          "at": [-65, -25.8],
+          "population": 1500000
+        },
+        {
+          "name": "Mendoza",
+          "at": [-67.8, -33.5],
+          "population": 900000
+        },
+        {
+          "name": "Patagonia",
+          "at": [-68.8, -44],
+          "population": 230000
+        }
+      ]
+    },
+    "chile": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Antofagasta",
+          "at": [-69.7, -24],
+          "population": 700000
+        },
+        {
+          "name": "Santiago",
+          "at": [-71, -34.5],
+          "population": 3400000
+        },
+        {
+          "name": "Magallanes",
+          "at": [-73, -46.5],
+          "population": 500000
+        }
+      ]
+    },
+    "brazil": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Amazonas",
+          "at": [-65, -5],
+          "population": 600000
+        },
+        {
+          "name": "Pará",
+          "at": [-53.5, -4],
+          "population": 1100000
+        },
+        {
+          "name": "Maranhão",
+          "at": [-45, -6],
+          "population": 2600000
+        },
+        {
+          "name": "Pernambuco",
+          "at": [-38.3, -7.6],
+          "population": 7600000
+        },
+        {
+          "name": "Bahia",
+          "at": [-41.8, -12.8],
+          "population": 4800000
+        },
+        {
+          "name": "Goiás",
+          "at": [-49, -13.5],
+          "population": 900000
+        },
+        {
+          "name": "Mato Grosso",
+          "at": [-56, -14.5],
+          "population": 450000
+        },
+        {
+          "name": "Minas Gerais",
+          "at": [-45, -18.5],
+          "population": 7700000
+        },
+        {
+          "name": "Rio de Janeiro",
+          "at": [-42, -21.8],
+          "population": 4700000
+        },
+        {
+          "name": "São Paulo",
+          "at": [-49.5, -22.6],
+          "population": 8600000
+        },
+        {
+          "name": "Rio Grande do Sul",
+          "at": [-52.8, -28.6],
+          "population": 4200000
+        }
+      ]
+    },
+    "falkland_islands": {
+      "continent": "South America",
+      "regions": [
+        {
+          "name": "Falkland Islands",
+          "at": [-59, -51.7],
+          "population": 3000
+        },
+        {
+          "name": "South Georgia",
+          "at": [-36.7, -54.4],
+          "population": 500
+        }
+      ]
+    },
+    "australia": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "Western Australia",
+          "at": [119, -30],
+          "population": 440000
+        },
+        {
+          "name": "Kimberley",
+          "at": [124.5, -20],
+          "population": 10000
+        },
+        {
+          "name": "Northern Territory",
+          "at": [133.5, -18.5],
+          "population": 6000
+        },
+        {
+          "name": "South Australia",
+          "at": [135.5, -29.5],
+          "population": 590000
+        },
+        {
+          "name": "Queensland",
+          "at": [146, -22.5],
+          "population": 980000
+        },
+        {
+          "name": "New South Wales",
+          "at": [147, -32],
+          "population": 2670000
+        },
+        {
+          "name": "Victoria",
+          "at": [144.6, -37],
+          "population": 1850000
+        },
+        {
+          "name": "Tasmania",
+          "at": [146.6, -42.1],
+          "population": 230000
+        }
+      ]
+    },
+    "new_guinea": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "Papua",
+          "at": [144, -6],
+          "population": 1000000
+        },
+        {
+          "name": "New Britain",
+          "at": [151, -5.6],
+          "population": 200000
+        }
+      ]
+    },
+    "new_zealand": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "North Island",
+          "at": [175.6, -38.6],
+          "population": 1050000
+        },
+        {
+          "name": "South Island",
+          "at": [170.6, -43.9],
+          "population": 550000
+        }
+      ]
+    },
+    "solomon_islands": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "Solomon Islands",
+          "at": [159.9, -8.8],
+          "population": 95000
+        }
+      ]
+    },
+    "new_caledonia": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "New Caledonia",
+          "at": [165.4, -21.3],
+          "population": 55000
+        },
+        {
+          "name": "New Hebrides",
+          "at": [167, -15.5],
+          "population": 45000
+        }
+      ]
+    },
+    "fiji": {
+      "continent": "Oceania",
+      "regions": [
+        {
+          "name": "Fiji",
+          "at": [178, -17.8],
+          "population": 200000
+        }
+      ]
+    }
+  }
+}

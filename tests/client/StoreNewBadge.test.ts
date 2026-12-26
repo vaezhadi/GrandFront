@@ -1,14 +1,10 @@
 import type { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import type { Cosmetics } from "@openfront/shared/CosmeticSchemas";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import "../../src/client/components/DesktopNavBar";
-import "../../src/client/components/MobileNavBar";
 import {
-  fetchCosmetics,
   resolveCosmetics,
   type ResolvedCosmetic,
 } from "../../src/client/Cosmetics";
-import { COSMETICS_CHANGED } from "../../src/client/Experiments";
 import {
   markStoreNewSeen,
   resetStoreNewSeenForTest,
@@ -253,102 +249,3 @@ describe("Store NEW rule", () => {
     }
   });
 });
-
-type Mountable = HTMLElement & { updateComplete: Promise<unknown> };
-
-const storeBadge = (root: ParentNode) =>
-  root
-    .querySelector('[data-page="page-item-store"]')
-    ?.closest("div")
-    ?.querySelector("[data-new-badge]") ?? null;
-
-for (const tag of ["desktop-nav-bar", "mobile-nav-bar"]) {
-  describe(`${tag} Store NEW`, () => {
-    async function mount(): Promise<Mountable> {
-      const el = document.createElement(tag) as Mountable;
-      document.body.appendChild(el);
-      await vi.waitFor(() => expect(fetchCosmetics).toHaveBeenCalled());
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      await el.updateComplete;
-      return el;
-    }
-
-    beforeEach(() => {
-      document.body.innerHTML = "";
-      window.currentPageId = "page-play";
-      vi.mocked(fetchCosmetics).mockReset();
-      vi.mocked(fetchCosmetics).mockResolvedValue(catalog(["pattern:snowman"]));
-      resolved = [skin("snowman")];
-    });
-
-    it("shows while a seasonal item is unseen and goes when the store opens", async () => {
-      const bar = await mount();
-      expect(storeBadge(bar)).not.toBeNull();
-      markStoreNewSeen(catalog(["pattern:snowman"]));
-      await bar.updateComplete;
-      expect(storeBadge(bar)).toBeNull();
-    });
-
-    it("comes back when a new catalog brings something new", async () => {
-      markStoreNewSeen(catalog(["pattern:snowman"]));
-      const bar = await mount();
-      expect(storeBadge(bar)).toBeNull();
-      resolved = [skin("snowman"), skin("fresh", { newUntil: days(2) })];
-      document.dispatchEvent(
-        new CustomEvent(COSMETICS_CHANGED, {
-          detail: catalog(["pattern:snowman"]),
-        }),
-      );
-      await bar.updateComplete;
-      expect(storeBadge(bar)).not.toBeNull();
-    });
-
-    it("follows the catalog the store marked, not the one it connected with", async () => {
-      // The nav connected with catalog A, where "old" is new. The store
-      // refetched B on open (no COSMETICS_CHANGED), where "old" has
-      // stopped being new and "fresh" is, and marked B.
-      const a = catalog();
-      const b = catalog();
-      vi.mocked(fetchCosmetics).mockResolvedValue(a);
-      vi.mocked(resolveCosmetics).mockImplementation((cosmetics) =>
-        cosmetics === a
-          ? [skin("old", { newUntil: days(2) })]
-          : [skin("old"), skin("fresh", { newUntil: days(2) })],
-      );
-      const bar = await mount();
-      expect(storeBadge(bar)).not.toBeNull();
-      markStoreNewSeen(b);
-      await bar.updateComplete;
-      // Read against A, "old" would be unseen and NEW would come back.
-      expect(storeBadge(bar)).toBeNull();
-    });
-
-    it("clears when another tab opens the store", async () => {
-      const bar = await mount();
-      localStorage.setItem(
-        STORE_NEW_SEEN_KEY,
-        JSON.stringify({
-          [`pattern:snowman@${days(10)}`]: Date.parse(days(10)),
-        }),
-      );
-      window.dispatchEvent(
-        new StorageEvent("storage", { key: STORE_NEW_SEEN_KEY }),
-      );
-      await bar.updateComplete;
-      expect(storeBadge(bar)).toBeNull();
-    });
-
-    it("goes by itself when the last unseen item stops being new", async () => {
-      vi.mocked(fetchCosmetics).mockResolvedValue(catalog());
-      resolved = [
-        skin("soon", { newUntil: new Date(Date.now() + 400).toISOString() }),
-      ];
-      const bar = await mount();
-      expect(storeBadge(bar)).not.toBeNull();
-      // No event: the controller's own timer re-renders it.
-      await vi.waitFor(() => expect(storeBadge(bar)).toBeNull(), {
-        timeout: 3000,
-      });
-    });
-  });
-}

@@ -2,8 +2,9 @@
  * The map generator library against the shipped maps: generating a map
  * from its image.png gives the map.bin, map4x.bin, map16x.bin and manifest
  * land counts in resources/maps (tests/testdata/maps for the test maps)
- * byte for byte. CI runs the small maps; MAPGEN_PARITY=all runs every map
- * (world10000 alone takes a few seconds and ~4 GB).
+ * byte for byte. CI runs the small test maps and the stock map it ships;
+ * MAPGEN_PARITY=all runs every map (world10000 alone takes a few seconds and
+ * ~4 GB).
  */
 import { generateMap } from "@openfront/engine-lib/mapgen/GenerateMap";
 import fs from "fs";
@@ -12,6 +13,7 @@ import { describe, expect, test } from "vitest";
 import { decodePNG } from "../../../scripts/gen-maps/png";
 
 const ROOT = path.resolve(__dirname, "../../..");
+// Test-map fixtures, small enough for CI (map-generator/assets/test_maps).
 const SMALL = new Set([
   "half_land_half_ocean",
   "ocean_and_land",
@@ -24,6 +26,10 @@ const SMALL = new Set([
   "thebox",
   "onion",
 ]);
+// The stock maps to check against resources/maps. The small stock maps this
+// list used to name (tutorial, onion, ...) no longer ship, so the one stock map
+// left carries that coverage on its own.
+const STOCK = new Set(["giantworldmap"]);
 const ALL = process.env.MAPGEN_PARITY === "all";
 
 function maps(isTest: boolean): string[] {
@@ -34,7 +40,7 @@ function maps(isTest: boolean): string[] {
   );
   return fs
     .readdirSync(dir)
-    .filter((name) => ALL || SMALL.has(name))
+    .filter((name) => ALL || (isTest ? SMALL : STOCK).has(name))
     .sort();
 }
 

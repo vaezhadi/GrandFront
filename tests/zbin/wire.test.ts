@@ -51,7 +51,7 @@ function ctxPair() {
 }
 
 const CONFIG: GameConfig = {
-  gameMap: GameMapType.World,
+  gameMap: GameMapType.GiantWorldMap,
   difficulty: Difficulty.Medium,
   donateGold: true,
   donateTroops: true,
@@ -150,7 +150,7 @@ const SERVER_MESSAGES: ServerMessage[] = [
   },
   {
     type: "prestart",
-    gameMap: GameMapType.Europe,
+    gameMap: GameMapType.GiantWorldMap,
     gameMapSize: GameMapSize.Compact,
   },
   { type: "prestart", gameMap: CustomGameMap, gameMapSize: GameMapSize.Normal },

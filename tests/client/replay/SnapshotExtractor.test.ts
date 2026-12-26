@@ -70,7 +70,7 @@ describe("SnapshotExtractor", () => {
     const p2 = human(2);
 
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -148,7 +148,7 @@ describe("SnapshotExtractor", () => {
     const p1 = human(1);
 
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -226,7 +226,7 @@ describe("SnapshotExtractor", () => {
   test("removes TribeExecution and NationExecution when taking over a bot", async () => {
     const p1 = human(1);
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -314,7 +314,7 @@ describe("SnapshotExtractor", () => {
     const p1 = human(1);
     const p2 = human(2);
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -384,7 +384,7 @@ describe("SnapshotExtractor", () => {
   test("extracts playable snapshot at target tick 0 without executing turn 0", async () => {
     const p1 = human(1);
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -425,7 +425,7 @@ describe("SnapshotExtractor", () => {
     const p3 = human(3);
 
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -505,7 +505,7 @@ describe("SnapshotExtractor", () => {
     const p2 = human(2);
 
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -547,7 +547,7 @@ describe("SnapshotExtractor", () => {
     const p2 = human(2);
 
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,
@@ -613,7 +613,7 @@ describe("SnapshotExtractor", () => {
     const p2 = human(2);
 
     const gameConfig = config({
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMapSize: GameMapSize.Normal,
       gameMode: GameMode.FFA,
       gameType: GameType.Public,

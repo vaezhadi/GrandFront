@@ -70,8 +70,11 @@ export function buildReplayPalette(
   const skins = new Map<number, string>();
   const out: PlayerStatic[] = [];
   for (const p of players) {
-    const own =
-      (p.clientID === null ? undefined : cosmetics.get(p.clientID)) ?? {};
+    const own = {
+      ...(p.clientID === null ? undefined : cosmetics.get(p.clientID)),
+      // A scenario country's colour is fixed by the mod, in replays too.
+      ...(p.nationColor ? { color: { color: p.nationColor } } : {}),
+    };
     // The theme only reads id, type and team. Nobody in a replay is the
     // local player, so no border is focused.
     const themed = theme.territoryColor({

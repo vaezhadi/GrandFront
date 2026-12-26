@@ -6,6 +6,7 @@ import { BuildPreviewController } from "../controllers/BuildPreviewController";
 import { HoverHighlightController } from "../controllers/HoverHighlightController";
 import { LiveStatsController } from "../controllers/LiveStatsController";
 import { MapLayerController } from "../controllers/MapLayerController";
+import { RegionController } from "../controllers/RegionController";
 import { SoundEffectController } from "../controllers/SoundEffectController";
 import { StructureHighlightController } from "../controllers/StructureHighlightController";
 import { ViewModeController } from "../controllers/ViewModeController";
@@ -23,6 +24,7 @@ import { UserSettings } from "../UserSettings";
 import { GameView } from "../view";
 import { BottomHudTop } from "./BottomHudTop";
 import { FrameProfiler } from "./FrameProfiler";
+import { applyGrandFrontAssets } from "./grandfront/Assets";
 import { ActionableEvents } from "./layers/ActionableEvents";
 import { AlertFrame } from "./layers/AlertFrame";
 import { AttacksDisplay } from "./layers/AttacksDisplay";
@@ -30,6 +32,8 @@ import { BuildMenu } from "./layers/BuildMenu";
 import { ChatDisplay } from "./layers/ChatDisplay";
 import { ChatModal } from "./layers/ChatModal";
 import { ControlPanel } from "./layers/ControlPanel";
+import { CountryMenu } from "./layers/CountryMenu";
+import { DesktopNotice } from "./layers/DesktopNotice";
 import { EmojiTable } from "./layers/EmojiTable";
 import { EventsDisplay } from "./layers/EventsDisplay";
 import { GameLeftSidebar } from "./layers/GameLeftSidebar";
@@ -44,12 +48,14 @@ import { OnboardingOverlay } from "./layers/OnboardingOverlay";
 import { PerformanceOverlay } from "./layers/PerformanceOverlay";
 import { PlayerInfoOverlay } from "./layers/PlayerInfoOverlay";
 import { PlayerPanel } from "./layers/PlayerPanel";
+import { RegionPanel } from "./layers/RegionPanel";
 import { ReplayPanel } from "./layers/ReplayPanel";
 import { SettingsModal } from "./layers/SettingsModal";
 import { SpawnTimer } from "./layers/SpawnTimer";
 import { TutorialPanel } from "./layers/TutorialPanel";
 import { UnitDisplay } from "./layers/UnitDisplay";
 import { WinModal } from "./layers/WinModal";
+import { WorldClockBar } from "./layers/WorldClockBar";
 import { loadAllSprites } from "./SpriteLoader";
 
 export function createRenderer(
@@ -61,6 +67,9 @@ export function createRenderer(
   mapLayerController?: MapLayerController,
   visibleAt?: number,
 ): GameRenderer {
+  // The 1936 panels' textures/emblem (no-ops visually in a stock game,
+  // whose CSS never reads the variables).
+  applyGrandFrontAssets();
   const transformHandler = new TransformHandler(game, eventBus, inputEl);
   const userSettings = new UserSettings();
 
@@ -293,6 +302,34 @@ export function createRenderer(
   spawnTimer.eventBus = eventBus;
   spawnTimer.transformHandler = transformHandler;
 
+  const worldClock = document.querySelector("world-clock") as WorldClockBar;
+  if (!(worldClock instanceof WorldClockBar)) {
+    console.error("world clock not found");
+  }
+  worldClock.game = game;
+  worldClock.eventBus = eventBus;
+
+  const countryMenu = document.querySelector("country-menu") as CountryMenu;
+  if (!(countryMenu instanceof CountryMenu)) {
+    console.error("country menu not found");
+  }
+  countryMenu.game = game;
+  countryMenu.eventBus = eventBus;
+
+  const desktopNotice = document.querySelector(
+    "desktop-notice",
+  ) as DesktopNotice;
+  if (!(desktopNotice instanceof DesktopNotice)) {
+    console.error("desktop notice not found");
+  }
+
+  const regionPanel = document.querySelector("region-panel") as RegionPanel;
+  if (!(regionPanel instanceof RegionPanel)) {
+    console.error("region panel not found");
+  }
+  regionPanel.game = game;
+  regionPanel.eventBus = eventBus;
+
   const immunityTimer = document.querySelector(
     "immunity-timer",
   ) as ImmunityTimer;
@@ -341,6 +378,7 @@ export function createRenderer(
       userSettings,
     ),
     new HoverHighlightController(game, eventBus, transformHandler, view),
+    new RegionController(game, eventBus, transformHandler, view),
     new LiveStatsController(game, eventBus),
     new StructureHighlightController(eventBus, view),
     new ViewModeController(eventBus, view),
@@ -364,6 +402,10 @@ export function createRenderer(
     ),
     spawnTimer,
     immunityTimer,
+    worldClock,
+    regionPanel,
+    countryMenu,
+    desktopNotice,
     gameLeftSidebar,
     unitDisplay,
     gameRightSidebar,
@@ -392,6 +434,10 @@ export function createRenderer(
     buildMenu,
     spawnTimer,
     immunityTimer,
+    worldClock,
+    regionPanel,
+    countryMenu,
+    desktopNotice,
     gameLeftSidebar,
     unitDisplay,
     gameRightSidebar,

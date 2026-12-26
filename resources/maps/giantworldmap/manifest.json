@@ -1,6 +1,6 @@
 {
-  "categories": ["world"],
-  "hidden": true,
+  "categories": ["featured", "world"],
+  "featured_rank": 1,
   "id": "GiantWorldMap",
   "map": {
     "height": 1948,

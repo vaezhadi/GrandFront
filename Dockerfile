@@ -24,6 +24,9 @@ COPY index.html ./
 COPY client-api.json ./
 COPY resources ./resources
 COPY proprietary ./proprietary
+# Mods are public assets (mods/<id>/regions.json and friends are hashed into
+# static/_assets by PublicAssetManifest), so they must be here before the build.
+COPY mods ./mods
 COPY src ./src
 COPY packages ./packages
 # build-prod runs scripts/buildAssetHashes.ts after vite, to emit

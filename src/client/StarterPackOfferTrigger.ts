@@ -3,6 +3,7 @@ import type { Cosmetics } from "@openfront/shared/CosmeticSchemas";
 import type { StarterOfferSource } from "./components/StarterPackOfferModal";
 import { fetchCosmetics } from "./Cosmetics";
 import { gamePortal } from "./GamePortal";
+import { resolveCurrentPlayerName } from "./PlayerName";
 import { promotionsHidden } from "./Promotions";
 import { starterPackView, type StarterPackView } from "./StarterPack";
 import {
@@ -13,7 +14,6 @@ import {
   starterOfferEligible,
 } from "./StarterPackOffer";
 import { lastUserMeResponse } from "./UserMeBroadcast";
-import type { UsernameInput } from "./UsernameInput";
 import { UserSettings } from "./UserSettings";
 import { getGamesPlayed, isInIframe } from "./Utils";
 
@@ -138,11 +138,9 @@ export async function prepareOffer(
     ],
   );
   return (view, cosmetics, userMe, source) => {
-    const typed = document.querySelector<UsernameInput>("username-input");
     const username =
       (userMe === false ? undefined : userMe.player.username) ??
-      typed?.getUsername?.() ??
-      "";
+      resolveCurrentPlayerName().name;
     const progress = userMe === false ? null : userMe.player.progress;
     const badge = progress
       ? {

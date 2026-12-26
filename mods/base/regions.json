@@ -1,0 +1,7075 @@
+[
+  {
+    "id": "schleswig_holstein",
+    "name": "Schleswig-Holstein",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 287,
+    "centroid": {
+      "x": 2042,
+      "y": 366
+    },
+    "neighbors": ["brandenburg", "hanover", "jutland"],
+    "seaCrossings": [],
+    "basePopulation": 3300000
+  },
+  {
+    "id": "hanover",
+    "name": "Hanover",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 794,
+    "centroid": {
+      "x": 2035,
+      "y": 382
+    },
+    "neighbors": [
+      "brandenburg",
+      "hesse",
+      "netherlands",
+      "saxony",
+      "schleswig_holstein",
+      "westphalia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4600000
+  },
+  {
+    "id": "westphalia",
+    "name": "Westphalia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 543,
+    "centroid": {
+      "x": 2018,
+      "y": 395
+    },
+    "neighbors": ["hanover", "hesse", "netherlands", "rhineland"],
+    "seaCrossings": [],
+    "basePopulation": 5200000
+  },
+  {
+    "id": "rhineland",
+    "name": "Rhineland",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 438,
+    "centroid": {
+      "x": 2009,
+      "y": 412
+    },
+    "neighbors": [
+      "belgium",
+      "hesse",
+      "lorraine",
+      "luxembourg",
+      "netherlands",
+      "westphalia",
+      "wurttemberg"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 8500000
+  },
+  {
+    "id": "hesse",
+    "name": "Hesse",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 615,
+    "centroid": {
+      "x": 2039,
+      "y": 409
+    },
+    "neighbors": [
+      "bavaria",
+      "hanover",
+      "rhineland",
+      "saxony",
+      "westphalia",
+      "wurttemberg"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "saxony",
+    "name": "Saxony",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 887,
+    "centroid": {
+      "x": 2065,
+      "y": 402
+    },
+    "neighbors": ["bavaria", "bohemia", "brandenburg", "hanover", "hesse"],
+    "seaCrossings": [],
+    "basePopulation": 8000000
+  },
+  {
+    "id": "brandenburg",
+    "name": "Brandenburg",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1111,
+    "centroid": {
+      "x": 2081,
+      "y": 382
+    },
+    "neighbors": [
+      "bohemia",
+      "hanover",
+      "pomerania",
+      "saxony",
+      "schleswig_holstein",
+      "silesia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 9700000
+  },
+  {
+    "id": "pomerania",
+    "name": "Pomerania",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 683,
+    "centroid": {
+      "x": 2111,
+      "y": 373
+    },
+    "neighbors": ["brandenburg", "greater_poland", "pomerelia", "silesia"],
+    "seaCrossings": ["gotaland"],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "silesia",
+    "name": "Silesia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 431,
+    "centroid": {
+      "x": 2124,
+      "y": 403
+    },
+    "neighbors": [
+      "bohemia",
+      "brandenburg",
+      "greater_poland",
+      "lesser_poland",
+      "moravia",
+      "pomerania",
+      "slovakia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4800000
+  },
+  {
+    "id": "east_prussia",
+    "name": "East Prussia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 658,
+    "centroid": {
+      "x": 2169,
+      "y": 364
+    },
+    "neighbors": ["danzig", "lithuania", "mazovia", "memel", "pomerelia"],
+    "seaCrossings": [],
+    "basePopulation": 2500000
+  },
+  {
+    "id": "wurttemberg",
+    "name": "Württemberg",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 556,
+    "centroid": {
+      "x": 2034,
+      "y": 432
+    },
+    "neighbors": [
+      "austria",
+      "bavaria",
+      "hesse",
+      "lorraine",
+      "rhineland",
+      "switzerland"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 5400000
+  },
+  {
+    "id": "bavaria",
+    "name": "Bavaria",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 658,
+    "centroid": {
+      "x": 2064,
+      "y": 431
+    },
+    "neighbors": ["austria", "bohemia", "hesse", "saxony", "wurttemberg"],
+    "seaCrossings": [],
+    "basePopulation": 7800000
+  },
+  {
+    "id": "danzig",
+    "name": "Danzig",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 33,
+    "centroid": {
+      "x": 2142,
+      "y": 364
+    },
+    "neighbors": ["east_prussia", "pomerelia"],
+    "seaCrossings": ["gotaland"],
+    "basePopulation": 400000
+  },
+  {
+    "id": "austria",
+    "name": "Austria",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1299,
+    "centroid": {
+      "x": 2090,
+      "y": 442
+    },
+    "neighbors": [
+      "bavaria",
+      "bohemia",
+      "hungary",
+      "lombardy",
+      "moravia",
+      "slovenia",
+      "switzerland",
+      "venetia",
+      "wurttemberg"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6700000
+  },
+  {
+    "id": "bohemia",
+    "name": "Bohemia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 721,
+    "centroid": {
+      "x": 2090,
+      "y": 416
+    },
+    "neighbors": [
+      "austria",
+      "bavaria",
+      "brandenburg",
+      "moravia",
+      "saxony",
+      "silesia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7100000
+  },
+  {
+    "id": "moravia",
+    "name": "Moravia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 697,
+    "centroid": {
+      "x": 2123,
+      "y": 422
+    },
+    "neighbors": ["austria", "bohemia", "hungary", "silesia", "slovakia"],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "slovakia",
+    "name": "Slovakia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 531,
+    "centroid": {
+      "x": 2154,
+      "y": 427
+    },
+    "neighbors": [
+      "carpathian_ruthenia",
+      "hungary",
+      "lesser_poland",
+      "moravia",
+      "silesia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "carpathian_ruthenia",
+    "name": "Carpathian Ruthenia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 298,
+    "centroid": {
+      "x": 2190,
+      "y": 431
+    },
+    "neighbors": [
+      "eastern_galicia",
+      "hungary",
+      "lesser_poland",
+      "slovakia",
+      "transylvania"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 750000
+  },
+  {
+    "id": "hungary",
+    "name": "Hungary",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1445,
+    "centroid": {
+      "x": 2150,
+      "y": 447
+    },
+    "neighbors": [
+      "austria",
+      "bosnia",
+      "carpathian_ruthenia",
+      "croatia",
+      "moravia",
+      "slovakia",
+      "slovenia",
+      "transylvania"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 9000000
+  },
+  {
+    "id": "switzerland",
+    "name": "Switzerland",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 633,
+    "centroid": {
+      "x": 2022,
+      "y": 452
+    },
+    "neighbors": [
+      "austria",
+      "lombardy",
+      "lorraine",
+      "piedmont",
+      "provence",
+      "wurttemberg"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4200000
+  },
+  {
+    "id": "belgium",
+    "name": "Belgium",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 527,
+    "centroid": {
+      "x": 1982,
+      "y": 406
+    },
+    "neighbors": [
+      "lorraine",
+      "luxembourg",
+      "netherlands",
+      "picardy",
+      "rhineland"
+    ],
+    "seaCrossings": ["southern_england"],
+    "basePopulation": 8300000
+  },
+  {
+    "id": "luxembourg",
+    "name": "Luxembourg",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 46,
+    "centroid": {
+      "x": 1998,
+      "y": 416
+    },
+    "neighbors": ["belgium", "lorraine", "rhineland"],
+    "seaCrossings": [],
+    "basePopulation": 300000
+  },
+  {
+    "id": "netherlands",
+    "name": "Netherlands",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 492,
+    "centroid": {
+      "x": 1994,
+      "y": 387
+    },
+    "neighbors": ["belgium", "hanover", "rhineland", "westphalia"],
+    "seaCrossings": ["southern_england"],
+    "basePopulation": 8500000
+  },
+  {
+    "id": "brittany",
+    "name": "Brittany",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 547,
+    "centroid": {
+      "x": 1902,
+      "y": 439
+    },
+    "neighbors": ["loire_valley", "normandy"],
+    "seaCrossings": ["southern_england"],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "normandy",
+    "name": "Normandy",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 772,
+    "centroid": {
+      "x": 1931,
+      "y": 430
+    },
+    "neighbors": ["brittany", "ile_de_france", "loire_valley", "picardy"],
+    "seaCrossings": ["southern_england"],
+    "basePopulation": 2800000
+  },
+  {
+    "id": "picardy",
+    "name": "Picardy",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 523,
+    "centroid": {
+      "x": 1959,
+      "y": 414
+    },
+    "neighbors": ["belgium", "ile_de_france", "lorraine", "normandy"],
+    "seaCrossings": ["southern_england"],
+    "basePopulation": 4800000
+  },
+  {
+    "id": "ile_de_france",
+    "name": "Île-de-France",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 602,
+    "centroid": {
+      "x": 1966,
+      "y": 438
+    },
+    "neighbors": [
+      "languedoc",
+      "loire_valley",
+      "lorraine",
+      "normandy",
+      "picardy",
+      "provence"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7800000
+  },
+  {
+    "id": "lorraine",
+    "name": "Lorraine",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1222,
+    "centroid": {
+      "x": 1994,
+      "y": 434
+    },
+    "neighbors": [
+      "belgium",
+      "ile_de_france",
+      "luxembourg",
+      "picardy",
+      "provence",
+      "rhineland",
+      "switzerland",
+      "wurttemberg"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4700000
+  },
+  {
+    "id": "loire_valley",
+    "name": "Loire Valley",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1211,
+    "centroid": {
+      "x": 1942,
+      "y": 456
+    },
+    "neighbors": [
+      "aquitaine",
+      "brittany",
+      "ile_de_france",
+      "languedoc",
+      "normandy"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4600000
+  },
+  {
+    "id": "aquitaine",
+    "name": "Aquitaine",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 935,
+    "centroid": {
+      "x": 1929,
+      "y": 483
+    },
+    "neighbors": ["catalonia", "languedoc", "loire_valley"],
+    "seaCrossings": [],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "languedoc",
+    "name": "Languedoc",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 956,
+    "centroid": {
+      "x": 1959,
+      "y": 483
+    },
+    "neighbors": [
+      "aquitaine",
+      "catalonia",
+      "ile_de_france",
+      "loire_valley",
+      "provence"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4100000
+  },
+  {
+    "id": "provence",
+    "name": "Provence",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1255,
+    "centroid": {
+      "x": 1991,
+      "y": 473
+    },
+    "neighbors": [
+      "ile_de_france",
+      "languedoc",
+      "lorraine",
+      "piedmont",
+      "switzerland"
+    ],
+    "seaCrossings": ["algiers", "corsica"],
+    "basePopulation": 6300000
+  },
+  {
+    "id": "corsica",
+    "name": "Corsica",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 95,
+    "centroid": {
+      "x": 2033,
+      "y": 506
+    },
+    "neighbors": [],
+    "seaCrossings": ["provence", "sardinia", "tuscany"],
+    "basePopulation": 300000
+  },
+  {
+    "id": "galicia",
+    "name": "Galicia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1007,
+    "centroid": {
+      "x": 1851,
+      "y": 504
+    },
+    "neighbors": ["andalusia", "new_castile", "old_castile", "portugal"],
+    "seaCrossings": [],
+    "basePopulation": 2300000
+  },
+  {
+    "id": "old_castile",
+    "name": "Old Castile",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1324,
+    "centroid": {
+      "x": 1887,
+      "y": 509
+    },
+    "neighbors": ["catalonia", "galicia", "new_castile", "valencia"],
+    "seaCrossings": [],
+    "basePopulation": 5000000
+  },
+  {
+    "id": "catalonia",
+    "name": "Catalonia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1083,
+    "centroid": {
+      "x": 1931,
+      "y": 509
+    },
+    "neighbors": ["aquitaine", "languedoc", "old_castile", "valencia"],
+    "seaCrossings": ["balearic_islands"],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "valencia",
+    "name": "Valencia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 861,
+    "centroid": {
+      "x": 1913,
+      "y": 540
+    },
+    "neighbors": ["catalonia", "new_castile", "old_castile"],
+    "seaCrossings": ["balearic_islands"],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "new_castile",
+    "name": "New Castile",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1238,
+    "centroid": {
+      "x": 1885,
+      "y": 543
+    },
+    "neighbors": ["andalusia", "galicia", "old_castile", "valencia"],
+    "seaCrossings": [],
+    "basePopulation": 4400000
+  },
+  {
+    "id": "andalusia",
+    "name": "Andalusia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1145,
+    "centroid": {
+      "x": 1864,
+      "y": 556
+    },
+    "neighbors": ["galicia", "new_castile", "portugal"],
+    "seaCrossings": ["canary_islands", "spanish_morocco"],
+    "basePopulation": 5000000
+  },
+  {
+    "id": "balearic_islands",
+    "name": "Balearic Islands",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 34,
+    "centroid": {
+      "x": 1962,
+      "y": 536
+    },
+    "neighbors": [],
+    "seaCrossings": ["algiers", "catalonia", "sardinia", "valencia"],
+    "basePopulation": 360000
+  },
+  {
+    "id": "canary_islands",
+    "name": "Canary Islands",
+    "continent": "Africa",
+    "terrain": "mountain",
+    "tileCount": 100,
+    "centroid": {
+      "x": 1751,
+      "y": 673
+    },
+    "neighbors": [],
+    "seaCrossings": ["andalusia", "morocco", "spanish_sahara"],
+    "basePopulation": 600000
+  },
+  {
+    "id": "portugal",
+    "name": "Portugal",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1138,
+    "centroid": {
+      "x": 1838,
+      "y": 535
+    },
+    "neighbors": ["andalusia", "galicia"],
+    "seaCrossings": [],
+    "basePopulation": 7200000
+  },
+  {
+    "id": "scotland",
+    "name": "Scotland",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1155,
+    "centroid": {
+      "x": 1885,
+      "y": 336
+    },
+    "neighbors": ["northern_england"],
+    "seaCrossings": ["iceland", "northern_ireland", "southern_norway"],
+    "basePopulation": 4900000
+  },
+  {
+    "id": "northern_england",
+    "name": "Northern England",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 586,
+    "centroid": {
+      "x": 1911,
+      "y": 365
+    },
+    "neighbors": ["midlands", "scotland", "southern_england"],
+    "seaCrossings": ["jutland"],
+    "basePopulation": 13000000
+  },
+  {
+    "id": "midlands",
+    "name": "Midlands",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 784,
+    "centroid": {
+      "x": 1900,
+      "y": 384
+    },
+    "neighbors": ["northern_england", "southern_england"],
+    "seaCrossings": ["ireland"],
+    "basePopulation": 11500000
+  },
+  {
+    "id": "southern_england",
+    "name": "Southern England",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 931,
+    "centroid": {
+      "x": 1917,
+      "y": 395
+    },
+    "neighbors": ["midlands", "northern_england"],
+    "seaCrossings": [
+      "belgium",
+      "brittany",
+      "netherlands",
+      "normandy",
+      "picardy"
+    ],
+    "basePopulation": 16300000
+  },
+  {
+    "id": "northern_ireland",
+    "name": "Northern Ireland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 233,
+    "centroid": {
+      "x": 1851,
+      "y": 359
+    },
+    "neighbors": ["ireland"],
+    "seaCrossings": ["scotland"],
+    "basePopulation": 1300000
+  },
+  {
+    "id": "ireland",
+    "name": "Ireland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1033,
+    "centroid": {
+      "x": 1837,
+      "y": 376
+    },
+    "neighbors": ["northern_ireland"],
+    "seaCrossings": ["midlands", "newfoundland"],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "jutland",
+    "name": "Jutland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 441,
+    "centroid": {
+      "x": 2037,
+      "y": 341
+    },
+    "neighbors": ["schleswig_holstein"],
+    "seaCrossings": ["northern_england", "southern_norway", "zealand"],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "zealand",
+    "name": "Zealand",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 84,
+    "centroid": {
+      "x": 2064,
+      "y": 348
+    },
+    "neighbors": [],
+    "seaCrossings": ["gotaland", "jutland"],
+    "basePopulation": 1700000
+  },
+  {
+    "id": "iceland",
+    "name": "Iceland",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 2189,
+    "centroid": {
+      "x": 1719,
+      "y": 237
+    },
+    "neighbors": [],
+    "seaCrossings": ["greenland", "scotland"],
+    "basePopulation": 117000
+  },
+  {
+    "id": "greenland",
+    "name": "Greenland",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 86870,
+    "centroid": {
+      "x": 1456,
+      "y": 120
+    },
+    "neighbors": [],
+    "seaCrossings": [
+      "baffin_island",
+      "ellesmere_island",
+      "iceland",
+      "newfoundland"
+    ],
+    "basePopulation": 17000
+  },
+  {
+    "id": "southern_norway",
+    "name": "Southern Norway",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 3726,
+    "centroid": {
+      "x": 2035,
+      "y": 282
+    },
+    "neighbors": ["gotaland", "norrland", "northern_norway"],
+    "seaCrossings": ["jutland", "scotland"],
+    "basePopulation": 2350000
+  },
+  {
+    "id": "northern_norway",
+    "name": "Northern Norway",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 2595,
+    "centroid": {
+      "x": 2168,
+      "y": 188
+    },
+    "neighbors": ["lapland", "norrland", "southern_norway"],
+    "seaCrossings": ["svalbard"],
+    "basePopulation": 500000
+  },
+  {
+    "id": "svalbard",
+    "name": "Svalbard",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 3254,
+    "centroid": {
+      "x": 2141,
+      "y": 73
+    },
+    "neighbors": [],
+    "seaCrossings": ["northern_norway"],
+    "basePopulation": 2000
+  },
+  {
+    "id": "gotaland",
+    "name": "Götaland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 3823,
+    "centroid": {
+      "x": 2095,
+      "y": 306
+    },
+    "neighbors": ["norrland", "southern_norway"],
+    "seaCrossings": [
+      "danzig",
+      "latvia",
+      "pomerania",
+      "southern_finland",
+      "zealand"
+    ],
+    "basePopulation": 4600000
+  },
+  {
+    "id": "norrland",
+    "name": "Norrland",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 6102,
+    "centroid": {
+      "x": 2135,
+      "y": 232
+    },
+    "neighbors": ["gotaland", "lapland", "northern_norway", "southern_norway"],
+    "seaCrossings": [],
+    "basePopulation": 1650000
+  },
+  {
+    "id": "southern_finland",
+    "name": "Southern Finland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 2320,
+    "centroid": {
+      "x": 2207,
+      "y": 269
+    },
+    "neighbors": ["karelia", "lapland"],
+    "seaCrossings": ["estonia", "gotaland"],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "karelia",
+    "name": "Karelia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 254,
+    "centroid": {
+      "x": 2264,
+      "y": 285
+    },
+    "neighbors": ["leningrad", "southern_finland"],
+    "seaCrossings": [],
+    "basePopulation": 550000
+  },
+  {
+    "id": "lapland",
+    "name": "Lapland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 5126,
+    "centroid": {
+      "x": 2242,
+      "y": 221
+    },
+    "neighbors": ["kola", "norrland", "northern_norway", "southern_finland"],
+    "seaCrossings": [],
+    "basePopulation": 450000
+  },
+  {
+    "id": "estonia",
+    "name": "Estonia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 834,
+    "centroid": {
+      "x": 2225,
+      "y": 312
+    },
+    "neighbors": ["latvia", "leningrad"],
+    "seaCrossings": ["southern_finland"],
+    "basePopulation": 1130000
+  },
+  {
+    "id": "latvia",
+    "name": "Latvia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1236,
+    "centroid": {
+      "x": 2214,
+      "y": 332
+    },
+    "neighbors": ["byelorussia", "estonia", "leningrad", "lithuania", "wilno"],
+    "seaCrossings": ["gotaland"],
+    "basePopulation": 1950000
+  },
+  {
+    "id": "lithuania",
+    "name": "Lithuania",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 990,
+    "centroid": {
+      "x": 2200,
+      "y": 350
+    },
+    "neighbors": ["east_prussia", "latvia", "mazovia", "memel", "wilno"],
+    "seaCrossings": [],
+    "basePopulation": 2400000
+  },
+  {
+    "id": "memel",
+    "name": "Memel",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 62,
+    "centroid": {
+      "x": 2176,
+      "y": 350
+    },
+    "neighbors": ["east_prussia", "lithuania"],
+    "seaCrossings": [],
+    "basePopulation": 150000
+  },
+  {
+    "id": "greater_poland",
+    "name": "Greater Poland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 750,
+    "centroid": {
+      "x": 2132,
+      "y": 389
+    },
+    "neighbors": ["lesser_poland", "pomerania", "pomerelia", "silesia"],
+    "seaCrossings": [],
+    "basePopulation": 4400000
+  },
+  {
+    "id": "pomerelia",
+    "name": "Pomerelia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 356,
+    "centroid": {
+      "x": 2139,
+      "y": 372
+    },
+    "neighbors": [
+      "danzig",
+      "east_prussia",
+      "greater_poland",
+      "lesser_poland",
+      "mazovia",
+      "pomerania"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "mazovia",
+    "name": "Mazovia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1250,
+    "centroid": {
+      "x": 2181,
+      "y": 384
+    },
+    "neighbors": [
+      "east_prussia",
+      "eastern_galicia",
+      "lesser_poland",
+      "lithuania",
+      "pomerelia",
+      "volhynia",
+      "wilno"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7600000
+  },
+  {
+    "id": "lesser_poland",
+    "name": "Lesser Poland",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 910,
+    "centroid": {
+      "x": 2161,
+      "y": 407
+    },
+    "neighbors": [
+      "carpathian_ruthenia",
+      "eastern_galicia",
+      "greater_poland",
+      "mazovia",
+      "pomerelia",
+      "silesia",
+      "slovakia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7800000
+  },
+  {
+    "id": "eastern_galicia",
+    "name": "Eastern Galicia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1046,
+    "centroid": {
+      "x": 2204,
+      "y": 419
+    },
+    "neighbors": [
+      "carpathian_ruthenia",
+      "kiev",
+      "lesser_poland",
+      "mazovia",
+      "moldavia",
+      "odessa",
+      "transylvania",
+      "volhynia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6400000
+  },
+  {
+    "id": "volhynia",
+    "name": "Volhynia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1287,
+    "centroid": {
+      "x": 2220,
+      "y": 396
+    },
+    "neighbors": ["byelorussia", "eastern_galicia", "kiev", "mazovia", "wilno"],
+    "seaCrossings": [],
+    "basePopulation": 3800000
+  },
+  {
+    "id": "wilno",
+    "name": "Wilno",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1120,
+    "centroid": {
+      "x": 2226,
+      "y": 364
+    },
+    "neighbors": ["byelorussia", "latvia", "lithuania", "mazovia", "volhynia"],
+    "seaCrossings": [],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "transylvania",
+    "name": "Transylvania",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1452,
+    "centroid": {
+      "x": 2193,
+      "y": 455
+    },
+    "neighbors": [
+      "bosnia",
+      "carpathian_ruthenia",
+      "eastern_galicia",
+      "hungary",
+      "moldavia",
+      "serbia",
+      "wallachia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 5700000
+  },
+  {
+    "id": "wallachia",
+    "name": "Wallachia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 830,
+    "centroid": {
+      "x": 2212,
+      "y": 476
+    },
+    "neighbors": ["bulgaria", "dobruja", "moldavia", "serbia", "transylvania"],
+    "seaCrossings": [],
+    "basePopulation": 6200000
+  },
+  {
+    "id": "moldavia",
+    "name": "Moldavia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1053,
+    "centroid": {
+      "x": 2232,
+      "y": 451
+    },
+    "neighbors": [
+      "bessarabia",
+      "dobruja",
+      "eastern_galicia",
+      "odessa",
+      "transylvania",
+      "wallachia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3500000
+  },
+  {
+    "id": "bessarabia",
+    "name": "Bessarabia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 646,
+    "centroid": {
+      "x": 2256,
+      "y": 450
+    },
+    "neighbors": ["dobruja", "moldavia", "odessa"],
+    "seaCrossings": [],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "dobruja",
+    "name": "Dobruja",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 416,
+    "centroid": {
+      "x": 2246,
+      "y": 479
+    },
+    "neighbors": ["bessarabia", "bulgaria", "moldavia", "wallachia"],
+    "seaCrossings": ["crimea"],
+    "basePopulation": 850000
+  },
+  {
+    "id": "bulgaria",
+    "name": "Bulgaria",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 1529,
+    "centroid": {
+      "x": 2214,
+      "y": 500
+    },
+    "neighbors": [
+      "dobruja",
+      "east_thrace",
+      "greek_macedonia",
+      "macedonia",
+      "serbia",
+      "wallachia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6200000
+  },
+  {
+    "id": "slovenia",
+    "name": "Slovenia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 408,
+    "centroid": {
+      "x": 2103,
+      "y": 461
+    },
+    "neighbors": ["austria", "croatia", "hungary", "venetia"],
+    "seaCrossings": [],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "croatia",
+    "name": "Croatia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 668,
+    "centroid": {
+      "x": 2119,
+      "y": 473
+    },
+    "neighbors": ["bosnia", "hungary", "slovenia"],
+    "seaCrossings": [],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "bosnia",
+    "name": "Bosnia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 970,
+    "centroid": {
+      "x": 2142,
+      "y": 482
+    },
+    "neighbors": [
+      "albania",
+      "croatia",
+      "hungary",
+      "macedonia",
+      "serbia",
+      "transylvania"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2500000
+  },
+  {
+    "id": "serbia",
+    "name": "Serbia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 799,
+    "centroid": {
+      "x": 2166,
+      "y": 484
+    },
+    "neighbors": [
+      "bosnia",
+      "bulgaria",
+      "macedonia",
+      "transylvania",
+      "wallachia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6000000
+  },
+  {
+    "id": "macedonia",
+    "name": "Macedonia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 692,
+    "centroid": {
+      "x": 2175,
+      "y": 507
+    },
+    "neighbors": ["albania", "bosnia", "bulgaria", "greek_macedonia", "serbia"],
+    "seaCrossings": [],
+    "basePopulation": 1500000
+  },
+  {
+    "id": "albania",
+    "name": "Albania",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 375,
+    "centroid": {
+      "x": 2158,
+      "y": 518
+    },
+    "neighbors": ["bosnia", "central_greece", "greek_macedonia", "macedonia"],
+    "seaCrossings": ["apulia"],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "greek_macedonia",
+    "name": "Greek Macedonia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 527,
+    "centroid": {
+      "x": 2194,
+      "y": 522
+    },
+    "neighbors": [
+      "albania",
+      "bulgaria",
+      "central_greece",
+      "east_thrace",
+      "macedonia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2200000
+  },
+  {
+    "id": "central_greece",
+    "name": "Central Greece",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 458,
+    "centroid": {
+      "x": 2177,
+      "y": 540
+    },
+    "neighbors": ["albania", "greek_macedonia", "peloponnese"],
+    "seaCrossings": ["apulia", "ionia"],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "peloponnese",
+    "name": "Peloponnese",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 265,
+    "centroid": {
+      "x": 2185,
+      "y": 559
+    },
+    "neighbors": ["central_greece"],
+    "seaCrossings": ["crete"],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "crete",
+    "name": "Crete",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 60,
+    "centroid": {
+      "x": 2211,
+      "y": 587
+    },
+    "neighbors": [],
+    "seaCrossings": ["cyrenaica", "ionia", "lower_egypt", "peloponnese"],
+    "basePopulation": 440000
+  },
+  {
+    "id": "piedmont",
+    "name": "Piedmont",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 477,
+    "centroid": {
+      "x": 2019,
+      "y": 471
+    },
+    "neighbors": ["lombardy", "provence", "switzerland"],
+    "seaCrossings": [],
+    "basePopulation": 5000000
+  },
+  {
+    "id": "lombardy",
+    "name": "Lombardy",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 691,
+    "centroid": {
+      "x": 2044,
+      "y": 468
+    },
+    "neighbors": ["austria", "piedmont", "switzerland", "tuscany", "venetia"],
+    "seaCrossings": [],
+    "basePopulation": 7000000
+  },
+  {
+    "id": "venetia",
+    "name": "Venetia",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 556,
+    "centroid": {
+      "x": 2070,
+      "y": 461
+    },
+    "neighbors": ["austria", "lombardy", "slovenia", "tuscany"],
+    "seaCrossings": [],
+    "basePopulation": 5700000
+  },
+  {
+    "id": "tuscany",
+    "name": "Tuscany",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 513,
+    "centroid": {
+      "x": 2060,
+      "y": 487
+    },
+    "neighbors": ["latium", "lombardy", "venetia"],
+    "seaCrossings": ["corsica"],
+    "basePopulation": 5600000
+  },
+  {
+    "id": "latium",
+    "name": "Latium",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 610,
+    "centroid": {
+      "x": 2078,
+      "y": 503
+    },
+    "neighbors": ["campania", "tuscany"],
+    "seaCrossings": ["sardinia"],
+    "basePopulation": 4900000
+  },
+  {
+    "id": "campania",
+    "name": "Campania",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 346,
+    "centroid": {
+      "x": 2102,
+      "y": 518
+    },
+    "neighbors": ["apulia", "latium"],
+    "seaCrossings": ["sicily"],
+    "basePopulation": 4200000
+  },
+  {
+    "id": "apulia",
+    "name": "Apulia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 391,
+    "centroid": {
+      "x": 2117,
+      "y": 532
+    },
+    "neighbors": ["campania"],
+    "seaCrossings": ["albania", "central_greece", "sicily"],
+    "basePopulation": 4700000
+  },
+  {
+    "id": "sicily",
+    "name": "Sicily",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 285,
+    "centroid": {
+      "x": 2090,
+      "y": 560
+    },
+    "neighbors": [],
+    "seaCrossings": ["apulia", "campania", "tripolitania", "tunisia"],
+    "basePopulation": 4000000
+  },
+  {
+    "id": "sardinia",
+    "name": "Sardinia",
+    "continent": "Europe",
+    "terrain": "highland",
+    "tileCount": 282,
+    "centroid": {
+      "x": 2032,
+      "y": 530
+    },
+    "neighbors": [],
+    "seaCrossings": ["balearic_islands", "corsica", "latium", "tunisia"],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "leningrad",
+    "name": "Leningrad",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 4067,
+    "centroid": {
+      "x": 2293,
+      "y": 312
+    },
+    "neighbors": [
+      "byelorussia",
+      "estonia",
+      "karelia",
+      "kola",
+      "latvia",
+      "moscow",
+      "smolensk"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6400000
+  },
+  {
+    "id": "kola",
+    "name": "Kola",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 7967,
+    "centroid": {
+      "x": 2324,
+      "y": 229
+    },
+    "neighbors": ["arkhangelsk", "lapland", "leningrad", "moscow"],
+    "seaCrossings": [],
+    "basePopulation": 600000
+  },
+  {
+    "id": "arkhangelsk",
+    "name": "Arkhangelsk",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 7888,
+    "centroid": {
+      "x": 2445,
+      "y": 247
+    },
+    "neighbors": ["gorky", "kazan", "kola", "komi", "moscow"],
+    "seaCrossings": ["novaya_zemlya"],
+    "basePopulation": 1700000
+  },
+  {
+    "id": "komi",
+    "name": "Komi",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 11456,
+    "centroid": {
+      "x": 2593,
+      "y": 229
+    },
+    "neighbors": ["arkhangelsk", "kazan", "perm", "sverdlovsk", "yugra"],
+    "seaCrossings": [],
+    "basePopulation": 400000
+  },
+  {
+    "id": "novaya_zemlya",
+    "name": "Novaya Zemlya",
+    "continent": "Europe",
+    "terrain": "mountain",
+    "tileCount": 4454,
+    "centroid": {
+      "x": 2593,
+      "y": 111
+    },
+    "neighbors": [],
+    "seaCrossings": ["arkhangelsk"],
+    "basePopulation": 300
+  },
+  {
+    "id": "smolensk",
+    "name": "Smolensk",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 2548,
+    "centroid": {
+      "x": 2311,
+      "y": 361
+    },
+    "neighbors": ["byelorussia", "kharkov", "leningrad", "moscow", "voronezh"],
+    "seaCrossings": [],
+    "basePopulation": 4000000
+  },
+  {
+    "id": "moscow",
+    "name": "Moscow",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 5632,
+    "centroid": {
+      "x": 2369,
+      "y": 334
+    },
+    "neighbors": [
+      "arkhangelsk",
+      "gorky",
+      "kola",
+      "leningrad",
+      "smolensk",
+      "stalingrad",
+      "voronezh"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 13500000
+  },
+  {
+    "id": "voronezh",
+    "name": "Voronezh",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 3410,
+    "centroid": {
+      "x": 2374,
+      "y": 394
+    },
+    "neighbors": [
+      "donbas",
+      "kharkov",
+      "kuban",
+      "moscow",
+      "smolensk",
+      "stalingrad"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 10500000
+  },
+  {
+    "id": "gorky",
+    "name": "Gorky",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 4389,
+    "centroid": {
+      "x": 2429,
+      "y": 323
+    },
+    "neighbors": ["arkhangelsk", "kazan", "moscow", "saratov", "stalingrad"],
+    "seaCrossings": [],
+    "basePopulation": 7500000
+  },
+  {
+    "id": "perm",
+    "name": "Perm",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 4051,
+    "centroid": {
+      "x": 2573,
+      "y": 307
+    },
+    "neighbors": ["kazan", "komi", "sverdlovsk"],
+    "seaCrossings": [],
+    "basePopulation": 5000000
+  },
+  {
+    "id": "kazan",
+    "name": "Kazan",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 12842,
+    "centroid": {
+      "x": 2517,
+      "y": 329
+    },
+    "neighbors": [
+      "arkhangelsk",
+      "gorky",
+      "komi",
+      "perm",
+      "saratov",
+      "sverdlovsk",
+      "western_kazakhstan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7600000
+  },
+  {
+    "id": "saratov",
+    "name": "Saratov",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1902,
+    "centroid": {
+      "x": 2469,
+      "y": 388
+    },
+    "neighbors": ["gorky", "kazan", "stalingrad", "western_kazakhstan"],
+    "seaCrossings": [],
+    "basePopulation": 5600000
+  },
+  {
+    "id": "stalingrad",
+    "name": "Stalingrad",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 3754,
+    "centroid": {
+      "x": 2443,
+      "y": 424
+    },
+    "neighbors": [
+      "gorky",
+      "kuban",
+      "moscow",
+      "north_caucasus",
+      "saratov",
+      "voronezh",
+      "western_kazakhstan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "kuban",
+    "name": "Kuban",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 2753,
+    "centroid": {
+      "x": 2391,
+      "y": 453
+    },
+    "neighbors": [
+      "donbas",
+      "georgia",
+      "north_caucasus",
+      "stalingrad",
+      "voronezh"
+    ],
+    "seaCrossings": ["crimea"],
+    "basePopulation": 5600000
+  },
+  {
+    "id": "north_caucasus",
+    "name": "North Caucasus",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 2870,
+    "centroid": {
+      "x": 2439,
+      "y": 483
+    },
+    "neighbors": ["azerbaijan", "georgia", "kuban", "stalingrad"],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "crimea",
+    "name": "Crimea",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 305,
+    "centroid": {
+      "x": 2320,
+      "y": 469
+    },
+    "neighbors": [],
+    "seaCrossings": [
+      "central_anatolia",
+      "dobruja",
+      "donbas",
+      "kuban",
+      "odessa"
+    ],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "sverdlovsk",
+    "name": "Sverdlovsk",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 8237,
+    "centroid": {
+      "x": 2632,
+      "y": 336
+    },
+    "neighbors": [
+      "akmolinsk",
+      "kazan",
+      "komi",
+      "omsk",
+      "perm",
+      "western_kazakhstan",
+      "yugra"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 8400000
+  },
+  {
+    "id": "yugra",
+    "name": "Yugra",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 24529,
+    "centroid": {
+      "x": 2757,
+      "y": 227
+    },
+    "neighbors": ["komi", "novosibirsk", "omsk", "sverdlovsk"],
+    "seaCrossings": [],
+    "basePopulation": 200000
+  },
+  {
+    "id": "omsk",
+    "name": "Omsk",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 7167,
+    "centroid": {
+      "x": 2756,
+      "y": 327
+    },
+    "neighbors": [
+      "akmolinsk",
+      "novosibirsk",
+      "semipalatinsk",
+      "sverdlovsk",
+      "yugra"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2400000
+  },
+  {
+    "id": "novosibirsk",
+    "name": "Novosibirsk",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 26278,
+    "centroid": {
+      "x": 2884,
+      "y": 302
+    },
+    "neighbors": [
+      "dzungaria",
+      "khovd",
+      "krasnoyarsk",
+      "omsk",
+      "semipalatinsk",
+      "tannu_tuva",
+      "taymyr",
+      "yugra"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6200000
+  },
+  {
+    "id": "krasnoyarsk",
+    "name": "Krasnoyarsk",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 16393,
+    "centroid": {
+      "x": 2998,
+      "y": 311
+    },
+    "neighbors": ["irkutsk", "novosibirsk", "tannu_tuva", "taymyr"],
+    "seaCrossings": [],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "taymyr",
+    "name": "Taymyr",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 38638,
+    "centroid": {
+      "x": 3055,
+      "y": 169
+    },
+    "neighbors": ["irkutsk", "krasnoyarsk", "novosibirsk", "vilyuy"],
+    "seaCrossings": [],
+    "basePopulation": 50000
+  },
+  {
+    "id": "irkutsk",
+    "name": "Irkutsk",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 15736,
+    "centroid": {
+      "x": 3127,
+      "y": 328
+    },
+    "neighbors": [
+      "khovd",
+      "krasnoyarsk",
+      "tannu_tuva",
+      "taymyr",
+      "transbaikal",
+      "ulaanbaatar",
+      "vilyuy"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "transbaikal",
+    "name": "Transbaikal",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 10197,
+    "centroid": {
+      "x": 3229,
+      "y": 381
+    },
+    "neighbors": ["amur", "hsingan", "irkutsk", "ulaanbaatar", "vilyuy"],
+    "seaCrossings": [],
+    "basePopulation": 1700000
+  },
+  {
+    "id": "vilyuy",
+    "name": "Vilyuy",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 34517,
+    "centroid": {
+      "x": 3265,
+      "y": 225
+    },
+    "neighbors": ["amur", "irkutsk", "taymyr", "transbaikal", "yakutsk"],
+    "seaCrossings": [],
+    "basePopulation": 100000
+  },
+  {
+    "id": "yakutsk",
+    "name": "Yakutsk",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 36750,
+    "centroid": {
+      "x": 3477,
+      "y": 233
+    },
+    "neighbors": ["amur", "magadan", "vilyuy"],
+    "seaCrossings": [],
+    "basePopulation": 300000
+  },
+  {
+    "id": "amur",
+    "name": "Amur",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 17898,
+    "centroid": {
+      "x": 3410,
+      "y": 360
+    },
+    "neighbors": [
+      "heilungkiang",
+      "hsingan",
+      "primorye",
+      "transbaikal",
+      "vilyuy",
+      "yakutsk"
+    ],
+    "seaCrossings": ["north_sakhalin"],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "primorye",
+    "name": "Primorye",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 5966,
+    "centroid": {
+      "x": 3480,
+      "y": 441
+    },
+    "neighbors": ["amur", "heilungkiang", "kirin", "northern_korea"],
+    "seaCrossings": ["hokkaido", "karafuto", "tohoku"],
+    "basePopulation": 900000
+  },
+  {
+    "id": "north_sakhalin",
+    "name": "North Sakhalin",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 631,
+    "centroid": {
+      "x": 3558,
+      "y": 394
+    },
+    "neighbors": ["karafuto"],
+    "seaCrossings": ["amur"],
+    "basePopulation": 100000
+  },
+  {
+    "id": "magadan",
+    "name": "Magadan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 26423,
+    "centroid": {
+      "x": 3690,
+      "y": 226
+    },
+    "neighbors": ["chukotka", "kamchatka", "yakutsk"],
+    "seaCrossings": [],
+    "basePopulation": 150000
+  },
+  {
+    "id": "chukotka",
+    "name": "Chukotka",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 17882,
+    "centroid": {
+      "x": 3915,
+      "y": 227
+    },
+    "neighbors": ["kamchatka", "magadan"],
+    "seaCrossings": ["alaska"],
+    "basePopulation": 15000
+  },
+  {
+    "id": "kamchatka",
+    "name": "Kamchatka",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 5997,
+    "centroid": {
+      "x": 3760,
+      "y": 330
+    },
+    "neighbors": ["chukotka", "magadan"],
+    "seaCrossings": ["hokkaido"],
+    "basePopulation": 100000
+  },
+  {
+    "id": "kiev",
+    "name": "Kiev",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1386,
+    "centroid": {
+      "x": 2262,
+      "y": 410
+    },
+    "neighbors": [
+      "byelorussia",
+      "eastern_galicia",
+      "kharkov",
+      "odessa",
+      "volhynia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 10700000
+  },
+  {
+    "id": "odessa",
+    "name": "Odessa",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1912,
+    "centroid": {
+      "x": 2279,
+      "y": 437
+    },
+    "neighbors": [
+      "bessarabia",
+      "donbas",
+      "eastern_galicia",
+      "kharkov",
+      "kiev",
+      "moldavia"
+    ],
+    "seaCrossings": ["crimea"],
+    "basePopulation": 4000000
+  },
+  {
+    "id": "kharkov",
+    "name": "Kharkov",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 2128,
+    "centroid": {
+      "x": 2317,
+      "y": 413
+    },
+    "neighbors": [
+      "byelorussia",
+      "donbas",
+      "kiev",
+      "odessa",
+      "smolensk",
+      "voronezh"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 8000000
+  },
+  {
+    "id": "donbas",
+    "name": "Donbas",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 1571,
+    "centroid": {
+      "x": 2354,
+      "y": 435
+    },
+    "neighbors": ["kharkov", "kuban", "odessa", "voronezh"],
+    "seaCrossings": ["crimea"],
+    "basePopulation": 8300000
+  },
+  {
+    "id": "byelorussia",
+    "name": "Byelorussia",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 2169,
+    "centroid": {
+      "x": 2265,
+      "y": 372
+    },
+    "neighbors": [
+      "kharkov",
+      "kiev",
+      "latvia",
+      "leningrad",
+      "smolensk",
+      "volhynia",
+      "wilno"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 5200000
+  },
+  {
+    "id": "georgia",
+    "name": "Georgia",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 990,
+    "centroid": {
+      "x": 2426,
+      "y": 506
+    },
+    "neighbors": [
+      "armenia",
+      "azerbaijan",
+      "eastern_anatolia",
+      "kuban",
+      "north_caucasus"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3500000
+  },
+  {
+    "id": "armenia",
+    "name": "Armenia",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 493,
+    "centroid": {
+      "x": 2442,
+      "y": 530
+    },
+    "neighbors": ["azerbaijan", "eastern_anatolia", "georgia", "tabriz"],
+    "seaCrossings": [],
+    "basePopulation": 1250000
+  },
+  {
+    "id": "azerbaijan",
+    "name": "Azerbaijan",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 1120,
+    "centroid": {
+      "x": 2472,
+      "y": 527
+    },
+    "neighbors": ["armenia", "georgia", "north_caucasus", "tabriz"],
+    "seaCrossings": ["turkmenistan"],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "western_kazakhstan",
+    "name": "Western Kazakhstan",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 11539,
+    "centroid": {
+      "x": 2555,
+      "y": 443
+    },
+    "neighbors": [
+      "akmolinsk",
+      "kazan",
+      "saratov",
+      "stalingrad",
+      "sverdlovsk",
+      "turkmenistan",
+      "uzbekistan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "akmolinsk",
+    "name": "Akmolinsk",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 13415,
+    "centroid": {
+      "x": 2691,
+      "y": 410
+    },
+    "neighbors": [
+      "alma_ata",
+      "omsk",
+      "semipalatinsk",
+      "sverdlovsk",
+      "uzbekistan",
+      "western_kazakhstan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1900000
+  },
+  {
+    "id": "semipalatinsk",
+    "name": "Semipalatinsk",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 10466,
+    "centroid": {
+      "x": 2829,
+      "y": 430
+    },
+    "neighbors": [
+      "akmolinsk",
+      "alma_ata",
+      "dzungaria",
+      "kashgaria",
+      "kirghizia",
+      "novosibirsk",
+      "omsk"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "alma_ata",
+    "name": "Alma-Ata",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 7481,
+    "centroid": {
+      "x": 2738,
+      "y": 474
+    },
+    "neighbors": ["akmolinsk", "kirghizia", "semipalatinsk", "uzbekistan"],
+    "seaCrossings": [],
+    "basePopulation": 2200000
+  },
+  {
+    "id": "uzbekistan",
+    "name": "Uzbekistan",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 6242,
+    "centroid": {
+      "x": 2649,
+      "y": 511
+    },
+    "neighbors": [
+      "afghanistan",
+      "akmolinsk",
+      "alma_ata",
+      "kirghizia",
+      "tajikistan",
+      "turkmenistan",
+      "western_kazakhstan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6200000
+  },
+  {
+    "id": "turkmenistan",
+    "name": "Turkmenistan",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 6414,
+    "centroid": {
+      "x": 2607,
+      "y": 542
+    },
+    "neighbors": [
+      "afghanistan",
+      "khorasan",
+      "tehran",
+      "uzbekistan",
+      "western_kazakhstan"
+    ],
+    "seaCrossings": ["azerbaijan"],
+    "basePopulation": 1250000
+  },
+  {
+    "id": "kirghizia",
+    "name": "Kirghizia",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2786,
+    "centroid": {
+      "x": 2780,
+      "y": 513
+    },
+    "neighbors": [
+      "alma_ata",
+      "kashgaria",
+      "semipalatinsk",
+      "tajikistan",
+      "uzbekistan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "tajikistan",
+    "name": "Tajikistan",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 1856,
+    "centroid": {
+      "x": 2740,
+      "y": 549
+    },
+    "neighbors": ["afghanistan", "kashgaria", "kirghizia", "uzbekistan"],
+    "seaCrossings": [],
+    "basePopulation": 1450000
+  },
+  {
+    "id": "bithynia",
+    "name": "Bithynia",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 832,
+    "centroid": {
+      "x": 2278,
+      "y": 528
+    },
+    "neighbors": ["central_anatolia", "ionia"],
+    "seaCrossings": ["east_thrace"],
+    "basePopulation": 3200000
+  },
+  {
+    "id": "ionia",
+    "name": "Ionia",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1733,
+    "centroid": {
+      "x": 2260,
+      "y": 552
+    },
+    "neighbors": ["bithynia", "central_anatolia"],
+    "seaCrossings": ["central_greece", "crete", "east_thrace"],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "central_anatolia",
+    "name": "Central Anatolia",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 3873,
+    "centroid": {
+      "x": 2322,
+      "y": 542
+    },
+    "neighbors": ["bithynia", "eastern_anatolia", "ionia", "syria"],
+    "seaCrossings": ["crimea", "cyprus"],
+    "basePopulation": 6100000
+  },
+  {
+    "id": "eastern_anatolia",
+    "name": "Eastern Anatolia",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 3560,
+    "centroid": {
+      "x": 2395,
+      "y": 544
+    },
+    "neighbors": [
+      "armenia",
+      "baghdad",
+      "central_anatolia",
+      "georgia",
+      "mosul",
+      "syria",
+      "tabriz"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2900000
+  },
+  {
+    "id": "east_thrace",
+    "name": "East Thrace",
+    "continent": "Europe",
+    "terrain": "plains",
+    "tileCount": 278,
+    "centroid": {
+      "x": 2240,
+      "y": 516
+    },
+    "neighbors": ["bulgaria", "greek_macedonia"],
+    "seaCrossings": ["bithynia", "ionia"],
+    "basePopulation": 1300000
+  },
+  {
+    "id": "cyprus",
+    "name": "Cyprus",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 94,
+    "centroid": {
+      "x": 2308,
+      "y": 590
+    },
+    "neighbors": [],
+    "seaCrossings": ["central_anatolia", "lower_egypt", "palestine", "syria"],
+    "basePopulation": 370000
+  },
+  {
+    "id": "syria",
+    "name": "Syria",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2556,
+    "centroid": {
+      "x": 2366,
+      "y": 591
+    },
+    "neighbors": [
+      "central_anatolia",
+      "eastern_anatolia",
+      "mosul",
+      "palestine",
+      "transjordan"
+    ],
+    "seaCrossings": ["cyprus"],
+    "basePopulation": 3200000
+  },
+  {
+    "id": "palestine",
+    "name": "Palestine",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 343,
+    "centroid": {
+      "x": 2329,
+      "y": 632
+    },
+    "neighbors": ["sinai", "syria", "transjordan"],
+    "seaCrossings": ["cyprus"],
+    "basePopulation": 1350000
+  },
+  {
+    "id": "transjordan",
+    "name": "Transjordan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1130,
+    "centroid": {
+      "x": 2348,
+      "y": 635
+    },
+    "neighbors": ["hejaz", "mosul", "nejd", "palestine", "syria"],
+    "seaCrossings": [],
+    "basePopulation": 330000
+  },
+  {
+    "id": "mosul",
+    "name": "Mosul",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2112,
+    "centroid": {
+      "x": 2407,
+      "y": 598
+    },
+    "neighbors": [
+      "baghdad",
+      "eastern_anatolia",
+      "nejd",
+      "syria",
+      "transjordan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "baghdad",
+    "name": "Baghdad",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3114,
+    "centroid": {
+      "x": 2441,
+      "y": 625
+    },
+    "neighbors": [
+      "eastern_anatolia",
+      "khuzestan",
+      "kuwait",
+      "mosul",
+      "nejd",
+      "tabriz"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2500000
+  },
+  {
+    "id": "kuwait",
+    "name": "Kuwait",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 187,
+    "centroid": {
+      "x": 2471,
+      "y": 658
+    },
+    "neighbors": ["baghdad", "nejd"],
+    "seaCrossings": [],
+    "basePopulation": 75000
+  },
+  {
+    "id": "hejaz",
+    "name": "Hejaz",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 6255,
+    "centroid": {
+      "x": 2378,
+      "y": 693
+    },
+    "neighbors": ["asir", "nejd", "transjordan"],
+    "seaCrossings": ["khartoum", "sinai", "upper_egypt"],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "nejd",
+    "name": "Nejd",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 12297,
+    "centroid": {
+      "x": 2468,
+      "y": 713
+    },
+    "neighbors": [
+      "aden",
+      "asir",
+      "baghdad",
+      "hejaz",
+      "kuwait",
+      "mosul",
+      "oman",
+      "qatar",
+      "transjordan",
+      "trucial_coast"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "asir",
+    "name": "Asir",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 4261,
+    "centroid": {
+      "x": 2439,
+      "y": 773
+    },
+    "neighbors": ["aden", "hejaz", "nejd", "yemen"],
+    "seaCrossings": ["eritrea"],
+    "basePopulation": 950000
+  },
+  {
+    "id": "yemen",
+    "name": "Yemen",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 1658,
+    "centroid": {
+      "x": 2438,
+      "y": 819
+    },
+    "neighbors": ["aden", "asir"],
+    "seaCrossings": ["eritrea", "french_somaliland"],
+    "basePopulation": 3200000
+  },
+  {
+    "id": "aden",
+    "name": "Aden",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 3342,
+    "centroid": {
+      "x": 2489,
+      "y": 813
+    },
+    "neighbors": ["asir", "nejd", "oman", "yemen"],
+    "seaCrossings": ["bombay", "british_somaliland", "french_somaliland"],
+    "basePopulation": 650000
+  },
+  {
+    "id": "oman",
+    "name": "Oman",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3495,
+    "centroid": {
+      "x": 2569,
+      "y": 760
+    },
+    "neighbors": ["aden", "nejd", "trucial_coast"],
+    "seaCrossings": ["baluchistan", "kerman"],
+    "basePopulation": 500000
+  },
+  {
+    "id": "trucial_coast",
+    "name": "Trucial Coast",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 801,
+    "centroid": {
+      "x": 2549,
+      "y": 722
+    },
+    "neighbors": ["nejd", "oman"],
+    "seaCrossings": ["fars"],
+    "basePopulation": 200000
+  },
+  {
+    "id": "qatar",
+    "name": "Qatar",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 104,
+    "centroid": {
+      "x": 2513,
+      "y": 705
+    },
+    "neighbors": ["nejd"],
+    "seaCrossings": [],
+    "basePopulation": 25000
+  },
+  {
+    "id": "tabriz",
+    "name": "Tabriz",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2682,
+    "centroid": {
+      "x": 2463,
+      "y": 569
+    },
+    "neighbors": [
+      "armenia",
+      "azerbaijan",
+      "baghdad",
+      "eastern_anatolia",
+      "khuzestan",
+      "tehran"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "tehran",
+    "name": "Tehran",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2814,
+    "centroid": {
+      "x": 2520,
+      "y": 589
+    },
+    "neighbors": ["fars", "khorasan", "khuzestan", "tabriz", "turkmenistan"],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "khuzestan",
+    "name": "Khuzestan",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2867,
+    "centroid": {
+      "x": 2501,
+      "y": 625
+    },
+    "neighbors": ["baghdad", "fars", "tabriz", "tehran"],
+    "seaCrossings": [],
+    "basePopulation": 2100000
+  },
+  {
+    "id": "fars",
+    "name": "Fars",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2621,
+    "centroid": {
+      "x": 2544,
+      "y": 656
+    },
+    "neighbors": ["kerman", "khorasan", "khuzestan", "tehran"],
+    "seaCrossings": ["trucial_coast"],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "khorasan",
+    "name": "Khorasan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 4358,
+    "centroid": {
+      "x": 2585,
+      "y": 589
+    },
+    "neighbors": ["afghanistan", "fars", "kerman", "tehran", "turkmenistan"],
+    "seaCrossings": [],
+    "basePopulation": 2300000
+  },
+  {
+    "id": "kerman",
+    "name": "Kerman",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 5433,
+    "centroid": {
+      "x": 2603,
+      "y": 661
+    },
+    "neighbors": ["afghanistan", "baluchistan", "fars", "khorasan"],
+    "seaCrossings": ["oman"],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "afghanistan",
+    "name": "Afghanistan",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 8371,
+    "centroid": {
+      "x": 2682,
+      "y": 605
+    },
+    "neighbors": [
+      "baluchistan",
+      "kashgaria",
+      "kashmir",
+      "kerman",
+      "khorasan",
+      "punjab",
+      "tajikistan",
+      "turkmenistan",
+      "uzbekistan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7200000
+  },
+  {
+    "id": "baluchistan",
+    "name": "Baluchistan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2972,
+    "centroid": {
+      "x": 2668,
+      "y": 676
+    },
+    "neighbors": ["afghanistan", "kerman", "punjab", "sind"],
+    "seaCrossings": ["oman"],
+    "basePopulation": 900000
+  },
+  {
+    "id": "kashmir",
+    "name": "Kashmir",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2133,
+    "centroid": {
+      "x": 2801,
+      "y": 599
+    },
+    "neighbors": [
+      "afghanistan",
+      "kashgaria",
+      "punjab",
+      "tibet",
+      "united_provinces"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "punjab",
+    "name": "Punjab",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 6633,
+    "centroid": {
+      "x": 2757,
+      "y": 631
+    },
+    "neighbors": [
+      "afghanistan",
+      "baluchistan",
+      "kashmir",
+      "rajputana",
+      "sind",
+      "united_provinces"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 38000000
+  },
+  {
+    "id": "sind",
+    "name": "Sind",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 2558,
+    "centroid": {
+      "x": 2716,
+      "y": 690
+    },
+    "neighbors": ["baluchistan", "gujarat", "punjab", "rajputana"],
+    "seaCrossings": [],
+    "basePopulation": 4400000
+  },
+  {
+    "id": "rajputana",
+    "name": "Rajputana",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3252,
+    "centroid": {
+      "x": 2781,
+      "y": 690
+    },
+    "neighbors": [
+      "central_provinces",
+      "gujarat",
+      "punjab",
+      "sind",
+      "united_provinces"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 12500000
+  },
+  {
+    "id": "gujarat",
+    "name": "Gujarat",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 2812,
+    "centroid": {
+      "x": 2755,
+      "y": 734
+    },
+    "neighbors": ["bombay", "central_provinces", "rajputana", "sind"],
+    "seaCrossings": [],
+    "basePopulation": 12000000
+  },
+  {
+    "id": "united_provinces",
+    "name": "United Provinces",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3633,
+    "centroid": {
+      "x": 2840,
+      "y": 674
+    },
+    "neighbors": [
+      "bihar",
+      "central_provinces",
+      "kashmir",
+      "nepal",
+      "punjab",
+      "rajputana",
+      "tibet"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 53000000
+  },
+  {
+    "id": "central_provinces",
+    "name": "Central Provinces",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 5345,
+    "centroid": {
+      "x": 2842,
+      "y": 736
+    },
+    "neighbors": [
+      "bihar",
+      "bombay",
+      "gujarat",
+      "hyderabad",
+      "rajputana",
+      "united_provinces"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 27000000
+  },
+  {
+    "id": "bihar",
+    "name": "Bihar",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3143,
+    "centroid": {
+      "x": 2905,
+      "y": 724
+    },
+    "neighbors": [
+      "assam",
+      "bengal",
+      "central_provinces",
+      "nepal",
+      "united_provinces"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 49000000
+  },
+  {
+    "id": "bengal",
+    "name": "Bengal",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1921,
+    "centroid": {
+      "x": 2955,
+      "y": 725
+    },
+    "neighbors": ["assam", "bihar", "upper_burma"],
+    "seaCrossings": ["lower_burma"],
+    "basePopulation": 58000000
+  },
+  {
+    "id": "assam",
+    "name": "Assam",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 3534,
+    "centroid": {
+      "x": 2988,
+      "y": 690
+    },
+    "neighbors": ["bengal", "bihar", "nepal", "tibet", "upper_burma"],
+    "seaCrossings": [],
+    "basePopulation": 10500000
+  },
+  {
+    "id": "bombay",
+    "name": "Bombay",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1550,
+    "centroid": {
+      "x": 2778,
+      "y": 783
+    },
+    "neighbors": ["central_provinces", "gujarat", "hyderabad"],
+    "seaCrossings": ["aden"],
+    "basePopulation": 22000000
+  },
+  {
+    "id": "hyderabad",
+    "name": "Hyderabad",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 4714,
+    "centroid": {
+      "x": 2833,
+      "y": 788
+    },
+    "neighbors": ["bombay", "central_provinces", "madras"],
+    "seaCrossings": [],
+    "basePopulation": 18000000
+  },
+  {
+    "id": "madras",
+    "name": "Madras",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 4327,
+    "centroid": {
+      "x": 2814,
+      "y": 851
+    },
+    "neighbors": ["hyderabad"],
+    "seaCrossings": ["ceylon", "lower_burma"],
+    "basePopulation": 52000000
+  },
+  {
+    "id": "upper_burma",
+    "name": "Upper Burma",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 4063,
+    "centroid": {
+      "x": 3027,
+      "y": 724
+    },
+    "neighbors": ["assam", "bengal", "lower_burma", "tibet", "yunnan"],
+    "seaCrossings": [],
+    "basePopulation": 7000000
+  },
+  {
+    "id": "lower_burma",
+    "name": "Lower Burma",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2853,
+    "centroid": {
+      "x": 3036,
+      "y": 787
+    },
+    "neighbors": ["bangkok", "kra", "laos", "upper_burma", "yunnan"],
+    "seaCrossings": ["bengal", "madras"],
+    "basePopulation": 8500000
+  },
+  {
+    "id": "ceylon",
+    "name": "Ceylon",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 642,
+    "centroid": {
+      "x": 2850,
+      "y": 914
+    },
+    "neighbors": [],
+    "seaCrossings": ["madras"],
+    "basePopulation": 5700000
+  },
+  {
+    "id": "nepal",
+    "name": "Nepal",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 1825,
+    "centroid": {
+      "x": 2887,
+      "y": 670
+    },
+    "neighbors": ["assam", "bihar", "tibet", "united_provinces"],
+    "seaCrossings": [],
+    "basePopulation": 5700000
+  },
+  {
+    "id": "hebei",
+    "name": "Hebei",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 3655,
+    "centroid": {
+      "x": 3236,
+      "y": 533
+    },
+    "neighbors": [
+      "chahar",
+      "henan",
+      "jehol",
+      "shandong",
+      "shanxi",
+      "suiyuan",
+      "ulaanbaatar",
+      "yanan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 30000000
+  },
+  {
+    "id": "shandong",
+    "name": "Shandong",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1770,
+    "centroid": {
+      "x": 3281,
+      "y": 576
+    },
+    "neighbors": ["hebei", "henan", "jiangsu"],
+    "seaCrossings": ["fengtian", "southern_korea"],
+    "basePopulation": 38000000
+  },
+  {
+    "id": "henan",
+    "name": "Henan",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3988,
+    "centroid": {
+      "x": 3225,
+      "y": 607
+    },
+    "neighbors": [
+      "gansu",
+      "hebei",
+      "hubei",
+      "jiangsu",
+      "jiangxi",
+      "shaanxi",
+      "shandong",
+      "shanxi",
+      "yanan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 34000000
+  },
+  {
+    "id": "jiangsu",
+    "name": "Jiangsu",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1843,
+    "centroid": {
+      "x": 3282,
+      "y": 620
+    },
+    "neighbors": ["henan", "jiangxi", "shandong", "zhejiang"],
+    "seaCrossings": ["kyushu"],
+    "basePopulation": 65000000
+  },
+  {
+    "id": "zhejiang",
+    "name": "Zhejiang",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1808,
+    "centroid": {
+      "x": 3294,
+      "y": 656
+    },
+    "neighbors": ["fujian", "jiangsu", "jiangxi"],
+    "seaCrossings": [],
+    "basePopulation": 21000000
+  },
+  {
+    "id": "fujian",
+    "name": "Fujian",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2064,
+    "centroid": {
+      "x": 3264,
+      "y": 703
+    },
+    "neighbors": ["guangdong", "jiangxi", "zhejiang"],
+    "seaCrossings": ["formosa"],
+    "basePopulation": 12000000
+  },
+  {
+    "id": "jiangxi",
+    "name": "Jiangxi",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1795,
+    "centroid": {
+      "x": 3247,
+      "y": 673
+    },
+    "neighbors": [
+      "fujian",
+      "guangdong",
+      "henan",
+      "hubei",
+      "hunan",
+      "jiangsu",
+      "zhejiang"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 15800000
+  },
+  {
+    "id": "hunan",
+    "name": "Hunan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2272,
+    "centroid": {
+      "x": 3202,
+      "y": 680
+    },
+    "neighbors": [
+      "guangdong",
+      "guangxi",
+      "guizhou",
+      "hubei",
+      "jiangxi",
+      "sichuan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 28000000
+  },
+  {
+    "id": "hubei",
+    "name": "Hubei",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1620,
+    "centroid": {
+      "x": 3200,
+      "y": 644
+    },
+    "neighbors": ["henan", "hunan", "jiangxi", "shaanxi", "sichuan"],
+    "seaCrossings": [],
+    "basePopulation": 25500000
+  },
+  {
+    "id": "guangdong",
+    "name": "Guangdong",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1359,
+    "centroid": {
+      "x": 3215,
+      "y": 727
+    },
+    "neighbors": ["fujian", "guangxi", "hunan", "jiangxi"],
+    "seaCrossings": ["hainan", "luzon"],
+    "basePopulation": 31800000
+  },
+  {
+    "id": "guizhou",
+    "name": "Guizhou",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2079,
+    "centroid": {
+      "x": 3148,
+      "y": 688
+    },
+    "neighbors": ["guangxi", "hunan", "sichuan", "yunnan"],
+    "seaCrossings": [],
+    "basePopulation": 10000000
+  },
+  {
+    "id": "sichuan",
+    "name": "Sichuan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 3206,
+    "centroid": {
+      "x": 3128,
+      "y": 643
+    },
+    "neighbors": [
+      "gansu",
+      "guizhou",
+      "hubei",
+      "hunan",
+      "shaanxi",
+      "xikang",
+      "yunnan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 51000000
+  },
+  {
+    "id": "xikang",
+    "name": "Xikang",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 3057,
+    "centroid": {
+      "x": 3079,
+      "y": 645
+    },
+    "neighbors": ["gansu", "qinghai", "sichuan", "tibet", "yunnan"],
+    "seaCrossings": [],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "shaanxi",
+    "name": "Shaanxi",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1949,
+    "centroid": {
+      "x": 3162,
+      "y": 614
+    },
+    "neighbors": ["gansu", "henan", "hubei", "sichuan"],
+    "seaCrossings": [],
+    "basePopulation": 9500000
+  },
+  {
+    "id": "suiyuan",
+    "name": "Suiyuan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 5766,
+    "centroid": {
+      "x": 3125,
+      "y": 526
+    },
+    "neighbors": ["gansu", "hebei", "khovd", "qinghai", "ulaanbaatar", "yanan"],
+    "seaCrossings": [],
+    "basePopulation": 2300000
+  },
+  {
+    "id": "hainan",
+    "name": "Hainan",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 326,
+    "centroid": {
+      "x": 3181,
+      "y": 777
+    },
+    "neighbors": [],
+    "seaCrossings": ["guangdong"],
+    "basePopulation": 2200000
+  },
+  {
+    "id": "shanxi",
+    "name": "Shanxi",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2067,
+    "centroid": {
+      "x": 3211,
+      "y": 560
+    },
+    "neighbors": ["hebei", "henan", "yanan"],
+    "seaCrossings": [],
+    "basePopulation": 11600000
+  },
+  {
+    "id": "yanan",
+    "name": "Yan'an",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 997,
+    "centroid": {
+      "x": 3175,
+      "y": 565
+    },
+    "neighbors": ["gansu", "hebei", "henan", "shanxi", "suiyuan"],
+    "seaCrossings": [],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "gansu",
+    "name": "Gansu",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 6451,
+    "centroid": {
+      "x": 3101,
+      "y": 576
+    },
+    "neighbors": [
+      "henan",
+      "qinghai",
+      "shaanxi",
+      "sichuan",
+      "suiyuan",
+      "xikang",
+      "yanan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7300000
+  },
+  {
+    "id": "qinghai",
+    "name": "Qinghai",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 8880,
+    "centroid": {
+      "x": 3011,
+      "y": 569
+    },
+    "neighbors": [
+      "dzungaria",
+      "gansu",
+      "kashgaria",
+      "khovd",
+      "suiyuan",
+      "tibet",
+      "xikang"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "guangxi",
+    "name": "Guangxi",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2666,
+    "centroid": {
+      "x": 3170,
+      "y": 723
+    },
+    "neighbors": ["guangdong", "guizhou", "hunan", "tonkin", "yunnan"],
+    "seaCrossings": [],
+    "basePopulation": 13400000
+  },
+  {
+    "id": "yunnan",
+    "name": "Yunnan",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 4196,
+    "centroid": {
+      "x": 3088,
+      "y": 710
+    },
+    "neighbors": [
+      "guangxi",
+      "guizhou",
+      "laos",
+      "lower_burma",
+      "sichuan",
+      "tibet",
+      "tonkin",
+      "upper_burma",
+      "xikang"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 12000000
+  },
+  {
+    "id": "dzungaria",
+    "name": "Dzungaria",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 10985,
+    "centroid": {
+      "x": 2941,
+      "y": 487
+    },
+    "neighbors": [
+      "kashgaria",
+      "khovd",
+      "novosibirsk",
+      "qinghai",
+      "semipalatinsk"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "kashgaria",
+    "name": "Kashgaria",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 12492,
+    "centroid": {
+      "x": 2866,
+      "y": 547
+    },
+    "neighbors": [
+      "afghanistan",
+      "dzungaria",
+      "kashmir",
+      "kirghizia",
+      "qinghai",
+      "semipalatinsk",
+      "tajikistan",
+      "tibet"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "tibet",
+    "name": "Tibet",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 13926,
+    "centroid": {
+      "x": 2933,
+      "y": 629
+    },
+    "neighbors": [
+      "assam",
+      "kashgaria",
+      "kashmir",
+      "nepal",
+      "qinghai",
+      "united_provinces",
+      "upper_burma",
+      "xikang",
+      "yunnan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1200000
+  },
+  {
+    "id": "chahar",
+    "name": "Chahar",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2913,
+    "centroid": {
+      "x": 3246,
+      "y": 483
+    },
+    "neighbors": ["hebei", "hsingan", "jehol", "ulaanbaatar"],
+    "seaCrossings": [],
+    "basePopulation": 600000
+  },
+  {
+    "id": "fengtian",
+    "name": "Fengtian",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 3094,
+    "centroid": {
+      "x": 3333,
+      "y": 503
+    },
+    "neighbors": ["hsingan", "jehol", "kirin", "northern_korea"],
+    "seaCrossings": ["shandong"],
+    "basePopulation": 15000000
+  },
+  {
+    "id": "kirin",
+    "name": "Kirin",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 3392,
+    "centroid": {
+      "x": 3381,
+      "y": 483
+    },
+    "neighbors": [
+      "fengtian",
+      "heilungkiang",
+      "hsingan",
+      "northern_korea",
+      "primorye"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 7500000
+  },
+  {
+    "id": "heilungkiang",
+    "name": "Heilungkiang",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 4017,
+    "centroid": {
+      "x": 3407,
+      "y": 445
+    },
+    "neighbors": ["amur", "hsingan", "kirin", "primorye"],
+    "seaCrossings": [],
+    "basePopulation": 6500000
+  },
+  {
+    "id": "hsingan",
+    "name": "Hsingan",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 7069,
+    "centroid": {
+      "x": 3323,
+      "y": 421
+    },
+    "neighbors": [
+      "amur",
+      "chahar",
+      "fengtian",
+      "heilungkiang",
+      "jehol",
+      "kirin",
+      "transbaikal",
+      "ulaanbaatar"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 500000
+  },
+  {
+    "id": "jehol",
+    "name": "Jehol",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2394,
+    "centroid": {
+      "x": 3285,
+      "y": 500
+    },
+    "neighbors": ["chahar", "fengtian", "hebei", "hsingan"],
+    "seaCrossings": [],
+    "basePopulation": 4500000
+  },
+  {
+    "id": "ulaanbaatar",
+    "name": "Ulaanbaatar",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 15001,
+    "centroid": {
+      "x": 3159,
+      "y": 453
+    },
+    "neighbors": [
+      "chahar",
+      "hebei",
+      "hsingan",
+      "irkutsk",
+      "khovd",
+      "suiyuan",
+      "transbaikal"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 520000
+  },
+  {
+    "id": "khovd",
+    "name": "Khovd",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 9675,
+    "centroid": {
+      "x": 3022,
+      "y": 448
+    },
+    "neighbors": [
+      "dzungaria",
+      "irkutsk",
+      "novosibirsk",
+      "qinghai",
+      "suiyuan",
+      "tannu_tuva",
+      "ulaanbaatar"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 220000
+  },
+  {
+    "id": "tannu_tuva",
+    "name": "Tannu Tuva",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 2884,
+    "centroid": {
+      "x": 3011,
+      "y": 395
+    },
+    "neighbors": ["irkutsk", "khovd", "krasnoyarsk", "novosibirsk"],
+    "seaCrossings": [],
+    "basePopulation": 80000
+  },
+  {
+    "id": "northern_korea",
+    "name": "Northern Korea",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1677,
+    "centroid": {
+      "x": 3381,
+      "y": 530
+    },
+    "neighbors": ["fengtian", "kirin", "primorye", "southern_korea"],
+    "seaCrossings": [],
+    "basePopulation": 8700000
+  },
+  {
+    "id": "southern_korea",
+    "name": "Southern Korea",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1040,
+    "centroid": {
+      "x": 3390,
+      "y": 574
+    },
+    "neighbors": ["northern_korea"],
+    "seaCrossings": ["kansai", "kyushu", "shandong"],
+    "basePopulation": 14200000
+  },
+  {
+    "id": "hokkaido",
+    "name": "Hokkaido",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1000,
+    "centroid": {
+      "x": 3557,
+      "y": 491
+    },
+    "neighbors": [],
+    "seaCrossings": ["kamchatka", "karafuto", "primorye", "tohoku"],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "tohoku",
+    "name": "Tohoku",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 637,
+    "centroid": {
+      "x": 3536,
+      "y": 538
+    },
+    "neighbors": ["kanto"],
+    "seaCrossings": ["hokkaido", "primorye"],
+    "basePopulation": 7000000
+  },
+  {
+    "id": "kanto",
+    "name": "Kanto",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 1251,
+    "centroid": {
+      "x": 3515,
+      "y": 574
+    },
+    "neighbors": ["kansai", "tohoku"],
+    "seaCrossings": ["hawaii"],
+    "basePopulation": 17800000
+  },
+  {
+    "id": "kansai",
+    "name": "Kansai",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 849,
+    "centroid": {
+      "x": 3466,
+      "y": 591
+    },
+    "neighbors": ["kanto"],
+    "seaCrossings": ["kyushu", "shikoku", "southern_korea"],
+    "basePopulation": 26500000
+  },
+  {
+    "id": "shikoku",
+    "name": "Shikoku",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 185,
+    "centroid": {
+      "x": 3453,
+      "y": 606
+    },
+    "neighbors": [],
+    "seaCrossings": ["kansai", "kyushu"],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "kyushu",
+    "name": "Kyushu",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 355,
+    "centroid": {
+      "x": 3424,
+      "y": 618
+    },
+    "neighbors": [],
+    "seaCrossings": [
+      "formosa",
+      "jiangsu",
+      "kansai",
+      "shikoku",
+      "southern_korea"
+    ],
+    "basePopulation": 11500000
+  },
+  {
+    "id": "karafuto",
+    "name": "Karafuto",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 429,
+    "centroid": {
+      "x": 3557,
+      "y": 431
+    },
+    "neighbors": ["north_sakhalin"],
+    "seaCrossings": ["hokkaido", "primorye"],
+    "basePopulation": 330000
+  },
+  {
+    "id": "formosa",
+    "name": "Formosa",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 364,
+    "centroid": {
+      "x": 3310,
+      "y": 723
+    },
+    "neighbors": [],
+    "seaCrossings": ["fujian", "kyushu", "luzon"],
+    "basePopulation": 5500000
+  },
+  {
+    "id": "bangkok",
+    "name": "Bangkok",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 4911,
+    "centroid": {
+      "x": 3084,
+      "y": 812
+    },
+    "neighbors": ["cambodia", "laos", "lower_burma"],
+    "seaCrossings": [],
+    "basePopulation": 13100000
+  },
+  {
+    "id": "kra",
+    "name": "Kra",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 685,
+    "centroid": {
+      "x": 3068,
+      "y": 907
+    },
+    "neighbors": ["lower_burma", "malaya"],
+    "seaCrossings": [],
+    "basePopulation": 1500000
+  },
+  {
+    "id": "tonkin",
+    "name": "Tonkin",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 1594,
+    "centroid": {
+      "x": 3127,
+      "y": 752
+    },
+    "neighbors": ["annam", "guangxi", "laos", "yunnan"],
+    "seaCrossings": [],
+    "basePopulation": 8900000
+  },
+  {
+    "id": "annam",
+    "name": "Annam",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 962,
+    "centroid": {
+      "x": 3159,
+      "y": 825
+    },
+    "neighbors": ["cambodia", "cochinchina", "laos", "tonkin"],
+    "seaCrossings": ["luzon"],
+    "basePopulation": 5700000
+  },
+  {
+    "id": "cochinchina",
+    "name": "Cochinchina",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 875,
+    "centroid": {
+      "x": 3150,
+      "y": 872
+    },
+    "neighbors": ["annam", "cambodia"],
+    "seaCrossings": ["british_borneo"],
+    "basePopulation": 4600000
+  },
+  {
+    "id": "laos",
+    "name": "Laos",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 2430,
+    "centroid": {
+      "x": 3114,
+      "y": 785
+    },
+    "neighbors": [
+      "annam",
+      "bangkok",
+      "cambodia",
+      "lower_burma",
+      "tonkin",
+      "yunnan"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "cambodia",
+    "name": "Cambodia",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1901,
+    "centroid": {
+      "x": 3126,
+      "y": 853
+    },
+    "neighbors": ["annam", "bangkok", "cochinchina", "laos"],
+    "seaCrossings": [],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "malaya",
+    "name": "Malaya",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1316,
+    "centroid": {
+      "x": 3095,
+      "y": 955
+    },
+    "neighbors": ["kra"],
+    "seaCrossings": ["british_borneo", "north_sumatra", "south_sumatra"],
+    "basePopulation": 4600000
+  },
+  {
+    "id": "british_borneo",
+    "name": "British Borneo",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 2048,
+    "centroid": {
+      "x": 3238,
+      "y": 961
+    },
+    "neighbors": ["dutch_borneo"],
+    "seaCrossings": ["cochinchina", "malaya", "mindanao", "visayas"],
+    "basePopulation": 800000
+  },
+  {
+    "id": "north_sumatra",
+    "name": "North Sumatra",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1539,
+    "centroid": {
+      "x": 3056,
+      "y": 971
+    },
+    "neighbors": ["south_sumatra"],
+    "seaCrossings": ["malaya"],
+    "basePopulation": 4600000
+  },
+  {
+    "id": "south_sumatra",
+    "name": "South Sumatra",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 2931,
+    "centroid": {
+      "x": 3107,
+      "y": 1030
+    },
+    "neighbors": ["north_sumatra"],
+    "seaCrossings": ["java", "malaya"],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1285,
+    "centroid": {
+      "x": 3187,
+      "y": 1090
+    },
+    "neighbors": [],
+    "seaCrossings": ["dutch_borneo", "lesser_sundas", "south_sumatra"],
+    "basePopulation": 43000000
+  },
+  {
+    "id": "dutch_borneo",
+    "name": "Dutch Borneo",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 5512,
+    "centroid": {
+      "x": 3230,
+      "y": 1005
+    },
+    "neighbors": ["british_borneo"],
+    "seaCrossings": ["celebes", "java"],
+    "basePopulation": 2300000
+  },
+  {
+    "id": "celebes",
+    "name": "Celebes",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 1569,
+    "centroid": {
+      "x": 3312,
+      "y": 1027
+    },
+    "neighbors": [],
+    "seaCrossings": ["dutch_borneo", "lesser_sundas", "mindanao", "moluccas"],
+    "basePopulation": 4500000
+  },
+  {
+    "id": "lesser_sundas",
+    "name": "Lesser Sundas",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 384,
+    "centroid": {
+      "x": 3310,
+      "y": 1108
+    },
+    "neighbors": ["portuguese_timor"],
+    "seaCrossings": ["celebes", "java", "kimberley"],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "moluccas",
+    "name": "Moluccas",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 279,
+    "centroid": {
+      "x": 3395,
+      "y": 1038
+    },
+    "neighbors": [],
+    "seaCrossings": ["celebes", "dutch_new_guinea", "portuguese_timor"],
+    "basePopulation": 600000
+  },
+  {
+    "id": "dutch_new_guinea",
+    "name": "Dutch New Guinea",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 3969,
+    "centroid": {
+      "x": 3500,
+      "y": 1052
+    },
+    "neighbors": ["papua"],
+    "seaCrossings": ["moluccas"],
+    "basePopulation": 400000
+  },
+  {
+    "id": "portuguese_timor",
+    "name": "Portuguese Timor",
+    "continent": "Asia",
+    "terrain": "mountain",
+    "tileCount": 122,
+    "centroid": {
+      "x": 3365,
+      "y": 1108
+    },
+    "neighbors": ["lesser_sundas"],
+    "seaCrossings": ["moluccas", "northern_territory"],
+    "basePopulation": 460000
+  },
+  {
+    "id": "luzon",
+    "name": "Luzon",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1013,
+    "centroid": {
+      "x": 3313,
+      "y": 815
+    },
+    "neighbors": [],
+    "seaCrossings": ["annam", "formosa", "guangdong", "hawaii", "visayas"],
+    "basePopulation": 7500000
+  },
+  {
+    "id": "visayas",
+    "name": "Visayas",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 192,
+    "centroid": {
+      "x": 3332,
+      "y": 880
+    },
+    "neighbors": [],
+    "seaCrossings": ["british_borneo", "luzon", "mindanao"],
+    "basePopulation": 4900000
+  },
+  {
+    "id": "mindanao",
+    "name": "Mindanao",
+    "continent": "Asia",
+    "terrain": "plains",
+    "tileCount": 1001,
+    "centroid": {
+      "x": 3355,
+      "y": 906
+    },
+    "neighbors": [],
+    "seaCrossings": ["british_borneo", "celebes", "visayas"],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "morocco",
+    "name": "Morocco",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 4870,
+    "centroid": {
+      "x": 1858,
+      "y": 629
+    },
+    "neighbors": ["algiers", "saoura", "spanish_morocco", "spanish_sahara"],
+    "seaCrossings": ["canary_islands"],
+    "basePopulation": 6300000
+  },
+  {
+    "id": "spanish_morocco",
+    "name": "Spanish Morocco",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 230,
+    "centroid": {
+      "x": 1875,
+      "y": 589
+    },
+    "neighbors": ["morocco"],
+    "seaCrossings": ["andalusia"],
+    "basePopulation": 800000
+  },
+  {
+    "id": "spanish_sahara",
+    "name": "Spanish Sahara",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 3273,
+    "centroid": {
+      "x": 1779,
+      "y": 711
+    },
+    "neighbors": ["mauritania", "morocco", "saoura"],
+    "seaCrossings": ["canary_islands"],
+    "basePopulation": 45000
+  },
+  {
+    "id": "algiers",
+    "name": "Algiers",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6155,
+    "centroid": {
+      "x": 1965,
+      "y": 600
+    },
+    "neighbors": ["hoggar", "morocco", "saoura", "tunisia"],
+    "seaCrossings": ["balearic_islands", "provence"],
+    "basePopulation": 7100000
+  },
+  {
+    "id": "saoura",
+    "name": "Saoura",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 11229,
+    "centroid": {
+      "x": 1913,
+      "y": 685
+    },
+    "neighbors": [
+      "algiers",
+      "french_sudan",
+      "hoggar",
+      "mauritania",
+      "morocco",
+      "spanish_sahara"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 100000
+  },
+  {
+    "id": "hoggar",
+    "name": "Hoggar",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 11230,
+    "centroid": {
+      "x": 2002,
+      "y": 697
+    },
+    "neighbors": [
+      "algiers",
+      "french_sudan",
+      "niger",
+      "saoura",
+      "tripolitania",
+      "tunisia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 150000
+  },
+  {
+    "id": "tunisia",
+    "name": "Tunisia",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 1985,
+    "centroid": {
+      "x": 2037,
+      "y": 602
+    },
+    "neighbors": ["algiers", "hoggar", "tripolitania"],
+    "seaCrossings": ["sardinia", "sicily"],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "tripolitania",
+    "name": "Tripolitania",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 8094,
+    "centroid": {
+      "x": 2081,
+      "y": 673
+    },
+    "neighbors": ["chad", "cyrenaica", "hoggar", "niger", "tunisia"],
+    "seaCrossings": ["sicily"],
+    "basePopulation": 630000
+  },
+  {
+    "id": "cyrenaica",
+    "name": "Cyrenaica",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 11703,
+    "centroid": {
+      "x": 2171,
+      "y": 693
+    },
+    "neighbors": [
+      "chad",
+      "darfur",
+      "khartoum",
+      "lower_egypt",
+      "tripolitania",
+      "upper_egypt"
+    ],
+    "seaCrossings": ["crete"],
+    "basePopulation": 200000
+  },
+  {
+    "id": "lower_egypt",
+    "name": "Lower Egypt",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 4504,
+    "centroid": {
+      "x": 2249,
+      "y": 663
+    },
+    "neighbors": ["cyrenaica", "sinai", "upper_egypt"],
+    "seaCrossings": ["crete", "cyprus"],
+    "basePopulation": 10000000
+  },
+  {
+    "id": "upper_egypt",
+    "name": "Upper Egypt",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6637,
+    "centroid": {
+      "x": 2277,
+      "y": 715
+    },
+    "neighbors": ["cyrenaica", "khartoum", "lower_egypt"],
+    "seaCrossings": ["hejaz"],
+    "basePopulation": 5800000
+  },
+  {
+    "id": "sinai",
+    "name": "Sinai",
+    "continent": "Asia",
+    "terrain": "highland",
+    "tileCount": 689,
+    "centroid": {
+      "x": 2313,
+      "y": 652
+    },
+    "neighbors": ["lower_egypt", "palestine"],
+    "seaCrossings": ["hejaz"],
+    "basePopulation": 20000
+  },
+  {
+    "id": "khartoum",
+    "name": "Khartoum",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 11821,
+    "centroid": {
+      "x": 2295,
+      "y": 793
+    },
+    "neighbors": [
+      "cyrenaica",
+      "darfur",
+      "eritrea",
+      "gondar",
+      "shewa",
+      "southern_sudan",
+      "upper_egypt"
+    ],
+    "seaCrossings": ["hejaz"],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "darfur",
+    "name": "Darfur",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 8940,
+    "centroid": {
+      "x": 2231,
+      "y": 847
+    },
+    "neighbors": [
+      "chad",
+      "cyrenaica",
+      "khartoum",
+      "southern_sudan",
+      "ubangi_shari"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1600000
+  },
+  {
+    "id": "southern_sudan",
+    "name": "Southern Sudan",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 6686,
+    "centroid": {
+      "x": 2281,
+      "y": 916
+    },
+    "neighbors": [
+      "darfur",
+      "kenya",
+      "khartoum",
+      "shewa",
+      "stanleyville",
+      "ubangi_shari",
+      "uganda"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1500000
+  },
+  {
+    "id": "eritrea",
+    "name": "Eritrea",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 1328,
+    "centroid": {
+      "x": 2371,
+      "y": 822
+    },
+    "neighbors": ["french_somaliland", "gondar", "khartoum"],
+    "seaCrossings": ["asir", "yemen"],
+    "basePopulation": 750000
+  },
+  {
+    "id": "shewa",
+    "name": "Shewa",
+    "continent": "Africa",
+    "terrain": "mountain",
+    "tileCount": 5592,
+    "centroid": {
+      "x": 2358,
+      "y": 914
+    },
+    "neighbors": ["gondar", "harar", "kenya", "khartoum", "southern_sudan"],
+    "seaCrossings": [],
+    "basePopulation": 7000000
+  },
+  {
+    "id": "gondar",
+    "name": "Gondar",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 3162,
+    "centroid": {
+      "x": 2375,
+      "y": 859
+    },
+    "neighbors": [
+      "british_somaliland",
+      "eritrea",
+      "french_somaliland",
+      "harar",
+      "khartoum",
+      "shewa"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4800000
+  },
+  {
+    "id": "harar",
+    "name": "Harar",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 3565,
+    "centroid": {
+      "x": 2423,
+      "y": 922
+    },
+    "neighbors": ["benadir", "british_somaliland", "gondar", "kenya", "shewa"],
+    "seaCrossings": [],
+    "basePopulation": 2200000
+  },
+  {
+    "id": "french_somaliland",
+    "name": "French Somaliland",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 223,
+    "centroid": {
+      "x": 2414,
+      "y": 865
+    },
+    "neighbors": ["british_somaliland", "eritrea", "gondar"],
+    "seaCrossings": ["aden", "yemen"],
+    "basePopulation": 50000
+  },
+  {
+    "id": "british_somaliland",
+    "name": "British Somaliland",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 1831,
+    "centroid": {
+      "x": 2457,
+      "y": 889
+    },
+    "neighbors": ["benadir", "french_somaliland", "gondar", "harar"],
+    "seaCrossings": ["aden"],
+    "basePopulation": 350000
+  },
+  {
+    "id": "benadir",
+    "name": "Benadir",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 5012,
+    "centroid": {
+      "x": 2450,
+      "y": 948
+    },
+    "neighbors": ["british_somaliland", "harar", "kenya"],
+    "seaCrossings": [],
+    "basePopulation": 1050000
+  },
+  {
+    "id": "kenya",
+    "name": "Kenya",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6291,
+    "centroid": {
+      "x": 2361,
+      "y": 997
+    },
+    "neighbors": [
+      "benadir",
+      "harar",
+      "shewa",
+      "southern_sudan",
+      "tanganyika",
+      "uganda"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3200000
+  },
+  {
+    "id": "uganda",
+    "name": "Uganda",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 2060,
+    "centroid": {
+      "x": 2298,
+      "y": 986
+    },
+    "neighbors": [
+      "kenya",
+      "ruanda_urundi",
+      "southern_sudan",
+      "stanleyville",
+      "tanganyika"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3700000
+  },
+  {
+    "id": "tanganyika",
+    "name": "Tanganyika",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 9548,
+    "centroid": {
+      "x": 2328,
+      "y": 1080
+    },
+    "neighbors": [
+      "kenya",
+      "nampula",
+      "northern_rhodesia",
+      "nyasaland",
+      "ruanda_urundi",
+      "uganda"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 5400000
+  },
+  {
+    "id": "leopoldville",
+    "name": "Léopoldville",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6822,
+    "centroid": {
+      "x": 2148,
+      "y": 1050
+    },
+    "neighbors": [
+      "cabinda",
+      "french_congo",
+      "katanga",
+      "luanda",
+      "stanleyville"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4400000
+  },
+  {
+    "id": "stanleyville",
+    "name": "Stanleyville",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 10474,
+    "centroid": {
+      "x": 2213,
+      "y": 990
+    },
+    "neighbors": [
+      "french_congo",
+      "katanga",
+      "leopoldville",
+      "ruanda_urundi",
+      "southern_sudan",
+      "ubangi_shari",
+      "uganda"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "katanga",
+    "name": "Katanga",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 7032,
+    "centroid": {
+      "x": 2225,
+      "y": 1096
+    },
+    "neighbors": [
+      "benguela",
+      "leopoldville",
+      "luanda",
+      "northern_rhodesia",
+      "ruanda_urundi",
+      "stanleyville"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "ruanda_urundi",
+    "name": "Ruanda-Urundi",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 478,
+    "centroid": {
+      "x": 2271,
+      "y": 1035
+    },
+    "neighbors": ["katanga", "stanleyville", "tanganyika", "uganda"],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "french_congo",
+    "name": "French Congo",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6414,
+    "centroid": {
+      "x": 2086,
+      "y": 1012
+    },
+    "neighbors": [
+      "cabinda",
+      "cameroon",
+      "leopoldville",
+      "spanish_guinea",
+      "stanleyville",
+      "ubangi_shari"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "ubangi_shari",
+    "name": "Ubangi-Shari",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6747,
+    "centroid": {
+      "x": 2162,
+      "y": 926
+    },
+    "neighbors": [
+      "cameroon",
+      "chad",
+      "darfur",
+      "french_congo",
+      "southern_sudan",
+      "stanleyville"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "chad",
+    "name": "Chad",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 14393,
+    "centroid": {
+      "x": 2142,
+      "y": 823
+    },
+    "neighbors": [
+      "cameroon",
+      "cyrenaica",
+      "darfur",
+      "niger",
+      "northern_nigeria",
+      "tripolitania",
+      "ubangi_shari"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "cameroon",
+    "name": "Cameroon",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 5038,
+    "centroid": {
+      "x": 2074,
+      "y": 937
+    },
+    "neighbors": [
+      "chad",
+      "french_congo",
+      "northern_nigeria",
+      "southern_nigeria",
+      "spanish_guinea",
+      "ubangi_shari"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "northern_nigeria",
+    "name": "Northern Nigeria",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 6441,
+    "centroid": {
+      "x": 2032,
+      "y": 874
+    },
+    "neighbors": ["cameroon", "chad", "dahomey", "niger", "southern_nigeria"],
+    "seaCrossings": [],
+    "basePopulation": 11600000
+  },
+  {
+    "id": "southern_nigeria",
+    "name": "Southern Nigeria",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 3178,
+    "centroid": {
+      "x": 2002,
+      "y": 919
+    },
+    "neighbors": ["cameroon", "dahomey", "northern_nigeria"],
+    "seaCrossings": [],
+    "basePopulation": 9200000
+  },
+  {
+    "id": "dahomey",
+    "name": "Dahomey",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 1895,
+    "centroid": {
+      "x": 1950,
+      "y": 894
+    },
+    "neighbors": [
+      "gold_coast",
+      "niger",
+      "northern_nigeria",
+      "southern_nigeria",
+      "upper_volta"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "gold_coast",
+    "name": "Gold Coast",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 2307,
+    "centroid": {
+      "x": 1914,
+      "y": 909
+    },
+    "neighbors": ["dahomey", "ivory_coast", "upper_volta"],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "ivory_coast",
+    "name": "Ivory Coast",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 3088,
+    "centroid": {
+      "x": 1863,
+      "y": 916
+    },
+    "neighbors": [
+      "french_guinea",
+      "french_sudan",
+      "gold_coast",
+      "liberia",
+      "upper_volta"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "upper_volta",
+    "name": "Upper Volta",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 3327,
+    "centroid": {
+      "x": 1906,
+      "y": 862
+    },
+    "neighbors": [
+      "dahomey",
+      "french_sudan",
+      "gold_coast",
+      "ivory_coast",
+      "niger"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "french_sudan",
+    "name": "French Sudan",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 14023,
+    "centroid": {
+      "x": 1889,
+      "y": 798
+    },
+    "neighbors": [
+      "french_guinea",
+      "hoggar",
+      "ivory_coast",
+      "mauritania",
+      "niger",
+      "saoura",
+      "senegal",
+      "upper_volta"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "niger",
+    "name": "Niger",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 13470,
+    "centroid": {
+      "x": 2036,
+      "y": 798
+    },
+    "neighbors": [
+      "chad",
+      "dahomey",
+      "french_sudan",
+      "hoggar",
+      "northern_nigeria",
+      "tripolitania",
+      "upper_volta"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1750000
+  },
+  {
+    "id": "mauritania",
+    "name": "Mauritania",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 12001,
+    "centroid": {
+      "x": 1811,
+      "y": 764
+    },
+    "neighbors": ["french_sudan", "saoura", "senegal", "spanish_sahara"],
+    "seaCrossings": [],
+    "basePopulation": 400000
+  },
+  {
+    "id": "senegal",
+    "name": "Senegal",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 2116,
+    "centroid": {
+      "x": 1764,
+      "y": 834
+    },
+    "neighbors": [
+      "french_guinea",
+      "french_sudan",
+      "gambia",
+      "mauritania",
+      "portuguese_guinea"
+    ],
+    "seaCrossings": ["pernambuco"],
+    "basePopulation": 1900000
+  },
+  {
+    "id": "gambia",
+    "name": "Gambia",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 92,
+    "centroid": {
+      "x": 1755,
+      "y": 844
+    },
+    "neighbors": ["senegal"],
+    "seaCrossings": [],
+    "basePopulation": 200000
+  },
+  {
+    "id": "portuguese_guinea",
+    "name": "Portuguese Guinea",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 281,
+    "centroid": {
+      "x": 1760,
+      "y": 861
+    },
+    "neighbors": ["french_guinea", "senegal"],
+    "seaCrossings": [],
+    "basePopulation": 400000
+  },
+  {
+    "id": "french_guinea",
+    "name": "French Guinea",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 2554,
+    "centroid": {
+      "x": 1804,
+      "y": 881
+    },
+    "neighbors": [
+      "french_sudan",
+      "ivory_coast",
+      "liberia",
+      "portuguese_guinea",
+      "senegal",
+      "sierra_leone"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "sierra_leone",
+    "name": "Sierra Leone",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 735,
+    "centroid": {
+      "x": 1795,
+      "y": 902
+    },
+    "neighbors": ["french_guinea", "liberia"],
+    "seaCrossings": [],
+    "basePopulation": 1800000
+  },
+  {
+    "id": "liberia",
+    "name": "Liberia",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 1001,
+    "centroid": {
+      "x": 1822,
+      "y": 927
+    },
+    "neighbors": ["french_guinea", "ivory_coast", "sierra_leone"],
+    "seaCrossings": [],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "spanish_guinea",
+    "name": "Spanish Guinea",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 247,
+    "centroid": {
+      "x": 2049,
+      "y": 985
+    },
+    "neighbors": ["cameroon", "french_congo"],
+    "seaCrossings": [],
+    "basePopulation": 170000
+  },
+  {
+    "id": "luanda",
+    "name": "Luanda",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 5235,
+    "centroid": {
+      "x": 2127,
+      "y": 1109
+    },
+    "neighbors": ["benguela", "katanga", "leopoldville"],
+    "seaCrossings": [],
+    "basePopulation": 1900000
+  },
+  {
+    "id": "benguela",
+    "name": "Benguela",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 8455,
+    "centroid": {
+      "x": 2131,
+      "y": 1174
+    },
+    "neighbors": [
+      "katanga",
+      "luanda",
+      "northern_rhodesia",
+      "south_west_africa"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1700000
+  },
+  {
+    "id": "cabinda",
+    "name": "Cabinda",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 66,
+    "centroid": {
+      "x": 2071,
+      "y": 1063
+    },
+    "neighbors": ["french_congo", "leopoldville"],
+    "seaCrossings": [],
+    "basePopulation": 70000
+  },
+  {
+    "id": "nampula",
+    "name": "Nampula",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 5538,
+    "centroid": {
+      "x": 2347,
+      "y": 1177
+    },
+    "neighbors": [
+      "lourenco_marques",
+      "northern_rhodesia",
+      "nyasaland",
+      "southern_rhodesia",
+      "tanganyika"
+    ],
+    "seaCrossings": ["madagascar"],
+    "basePopulation": 2700000
+  },
+  {
+    "id": "lourenco_marques",
+    "name": "Lourenço Marques",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 3025,
+    "centroid": {
+      "x": 2312,
+      "y": 1263
+    },
+    "neighbors": ["nampula", "southern_rhodesia", "transvaal"],
+    "seaCrossings": [],
+    "basePopulation": 1600000
+  },
+  {
+    "id": "northern_rhodesia",
+    "name": "Northern Rhodesia",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 8237,
+    "centroid": {
+      "x": 2246,
+      "y": 1162
+    },
+    "neighbors": [
+      "bechuanaland",
+      "benguela",
+      "katanga",
+      "nampula",
+      "nyasaland",
+      "south_west_africa",
+      "southern_rhodesia",
+      "tanganyika"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1400000
+  },
+  {
+    "id": "nyasaland",
+    "name": "Nyasaland",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 988,
+    "centroid": {
+      "x": 2319,
+      "y": 1163
+    },
+    "neighbors": ["nampula", "northern_rhodesia", "tanganyika"],
+    "seaCrossings": [],
+    "basePopulation": 1600000
+  },
+  {
+    "id": "southern_rhodesia",
+    "name": "Southern Rhodesia",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 4416,
+    "centroid": {
+      "x": 2270,
+      "y": 1228
+    },
+    "neighbors": [
+      "bechuanaland",
+      "lourenco_marques",
+      "nampula",
+      "northern_rhodesia",
+      "transvaal"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1300000
+  },
+  {
+    "id": "bechuanaland",
+    "name": "Bechuanaland",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 6832,
+    "centroid": {
+      "x": 2200,
+      "y": 1265
+    },
+    "neighbors": [
+      "northern_rhodesia",
+      "orange_free_state",
+      "south_west_africa",
+      "southern_rhodesia",
+      "transvaal"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 270000
+  },
+  {
+    "id": "cape",
+    "name": "Cape",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 4418,
+    "centroid": {
+      "x": 2163,
+      "y": 1371
+    },
+    "neighbors": ["orange_free_state", "south_west_africa"],
+    "seaCrossings": [],
+    "basePopulation": 3500000
+  },
+  {
+    "id": "orange_free_state",
+    "name": "Orange Free State",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6837,
+    "centroid": {
+      "x": 2228,
+      "y": 1354
+    },
+    "neighbors": ["bechuanaland", "cape", "south_west_africa", "transvaal"],
+    "seaCrossings": [],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "transvaal",
+    "name": "Transvaal",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 4074,
+    "centroid": {
+      "x": 2258,
+      "y": 1302
+    },
+    "neighbors": [
+      "bechuanaland",
+      "lourenco_marques",
+      "orange_free_state",
+      "southern_rhodesia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "south_west_africa",
+    "name": "South West Africa",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 9572,
+    "centroid": {
+      "x": 2125,
+      "y": 1264
+    },
+    "neighbors": [
+      "bechuanaland",
+      "benguela",
+      "cape",
+      "northern_rhodesia",
+      "orange_free_state"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 330000
+  },
+  {
+    "id": "madagascar",
+    "name": "Madagascar",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 6560,
+    "centroid": {
+      "x": 2462,
+      "y": 1233
+    },
+    "neighbors": [],
+    "seaCrossings": ["mauritius", "nampula"],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "kerguelen",
+    "name": "Kerguelen",
+    "continent": "Africa",
+    "terrain": "plains",
+    "tileCount": 104,
+    "centroid": {
+      "x": 2722,
+      "y": 1585
+    },
+    "neighbors": [],
+    "seaCrossings": ["mauritius"],
+    "basePopulation": 0
+  },
+  {
+    "id": "reunion",
+    "name": "Réunion",
+    "continent": "Africa",
+    "terrain": "mountain",
+    "tileCount": 37,
+    "centroid": {
+      "x": 2564,
+      "y": 1253
+    },
+    "neighbors": [],
+    "seaCrossings": ["mauritius"],
+    "basePopulation": 209000
+  },
+  {
+    "id": "mauritius",
+    "name": "Mauritius",
+    "continent": "Africa",
+    "terrain": "highland",
+    "tileCount": 31,
+    "centroid": {
+      "x": 2588,
+      "y": 1243
+    },
+    "neighbors": [],
+    "seaCrossings": ["kerguelen", "madagascar", "reunion"],
+    "basePopulation": 420000
+  },
+  {
+    "id": "new_england",
+    "name": "New England",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 2264,
+    "centroid": {
+      "x": 1123,
+      "y": 479
+    },
+    "neighbors": ["maritimes", "new_york", "quebec", "southern_ontario"],
+    "seaCrossings": [],
+    "basePopulation": 8400000
+  },
+  {
+    "id": "new_york",
+    "name": "New York",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 2058,
+    "centroid": {
+      "x": 1071,
+      "y": 499
+    },
+    "neighbors": ["new_england", "pennsylvania", "southern_ontario"],
+    "seaCrossings": [],
+    "basePopulation": 13400000
+  },
+  {
+    "id": "pennsylvania",
+    "name": "Pennsylvania",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 1638,
+    "centroid": {
+      "x": 1047,
+      "y": 524
+    },
+    "neighbors": ["new_york", "ohio", "virginia"],
+    "seaCrossings": [],
+    "basePopulation": 14200000
+  },
+  {
+    "id": "virginia",
+    "name": "Virginia",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 3825,
+    "centroid": {
+      "x": 1021,
+      "y": 566
+    },
+    "neighbors": ["carolinas_georgia", "ohio", "pennsylvania", "tennessee"],
+    "seaCrossings": [],
+    "basePopulation": 7800000
+  },
+  {
+    "id": "carolinas_georgia",
+    "name": "Carolinas & Georgia",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 2098,
+    "centroid": {
+      "x": 991,
+      "y": 603
+    },
+    "neighbors": ["alabama", "florida", "tennessee", "virginia"],
+    "seaCrossings": [],
+    "basePopulation": 7300000
+  },
+  {
+    "id": "florida",
+    "name": "Florida",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 1992,
+    "centroid": {
+      "x": 990,
+      "y": 658
+    },
+    "neighbors": ["alabama", "carolinas_georgia"],
+    "seaCrossings": ["cuba"],
+    "basePopulation": 1800000
+  },
+  {
+    "id": "alabama",
+    "name": "Alabama",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 4197,
+    "centroid": {
+      "x": 924,
+      "y": 614
+    },
+    "neighbors": [
+      "carolinas_georgia",
+      "florida",
+      "louisiana",
+      "missouri",
+      "tennessee"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4900000
+  },
+  {
+    "id": "tennessee",
+    "name": "Tennessee",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 2312,
+    "centroid": {
+      "x": 939,
+      "y": 574
+    },
+    "neighbors": [
+      "alabama",
+      "carolinas_georgia",
+      "illinois",
+      "missouri",
+      "ohio",
+      "virginia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 5700000
+  },
+  {
+    "id": "ohio",
+    "name": "Ohio",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 2262,
+    "centroid": {
+      "x": 984,
+      "y": 532
+    },
+    "neighbors": [
+      "illinois",
+      "michigan",
+      "pennsylvania",
+      "tennessee",
+      "virginia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6900000
+  },
+  {
+    "id": "illinois",
+    "name": "Illinois",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 3788,
+    "centroid": {
+      "x": 921,
+      "y": 527
+    },
+    "neighbors": ["michigan", "minnesota", "missouri", "ohio", "tennessee"],
+    "seaCrossings": [],
+    "basePopulation": 11300000
+  },
+  {
+    "id": "michigan",
+    "name": "Michigan",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 1446,
+    "centroid": {
+      "x": 962,
+      "y": 490
+    },
+    "neighbors": ["illinois", "ohio", "southern_ontario"],
+    "seaCrossings": [],
+    "basePopulation": 5200000
+  },
+  {
+    "id": "minnesota",
+    "name": "Minnesota",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 6110,
+    "centroid": {
+      "x": 873,
+      "y": 468
+    },
+    "neighbors": ["dakota", "illinois", "missouri", "northern_ontario"],
+    "seaCrossings": [],
+    "basePopulation": 5800000
+  },
+  {
+    "id": "missouri",
+    "name": "Missouri",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 3599,
+    "centroid": {
+      "x": 863,
+      "y": 534
+    },
+    "neighbors": [
+      "alabama",
+      "dakota",
+      "illinois",
+      "louisiana",
+      "minnesota",
+      "oklahoma",
+      "tennessee"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6400000
+  },
+  {
+    "id": "louisiana",
+    "name": "Louisiana",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 3188,
+    "centroid": {
+      "x": 869,
+      "y": 617
+    },
+    "neighbors": ["alabama", "missouri", "oklahoma", "texas"],
+    "seaCrossings": [],
+    "basePopulation": 4300000
+  },
+  {
+    "id": "texas",
+    "name": "Texas",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 7163,
+    "centroid": {
+      "x": 792,
+      "y": 637
+    },
+    "neighbors": [
+      "chihuahua",
+      "jalisco",
+      "louisiana",
+      "mexico_city",
+      "new_mexico",
+      "oklahoma"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 6300000
+  },
+  {
+    "id": "oklahoma",
+    "name": "Oklahoma",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 8163,
+    "centroid": {
+      "x": 792,
+      "y": 569
+    },
+    "neighbors": [
+      "colorado",
+      "dakota",
+      "louisiana",
+      "missouri",
+      "new_mexico",
+      "texas"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "dakota",
+    "name": "Dakota",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 9491,
+    "centroid": {
+      "x": 777,
+      "y": 476
+    },
+    "neighbors": [
+      "colorado",
+      "manitoba",
+      "minnesota",
+      "missouri",
+      "montana",
+      "northern_ontario",
+      "oklahoma"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 2700000
+  },
+  {
+    "id": "montana",
+    "name": "Montana",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 9862,
+    "centroid": {
+      "x": 666,
+      "y": 470
+    },
+    "neighbors": [
+      "alberta",
+      "colorado",
+      "dakota",
+      "manitoba",
+      "northern_california",
+      "pacific_northwest",
+      "southern_california"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 800000
+  },
+  {
+    "id": "colorado",
+    "name": "Colorado",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 5408,
+    "centroid": {
+      "x": 697,
+      "y": 534
+    },
+    "neighbors": [
+      "dakota",
+      "montana",
+      "new_mexico",
+      "oklahoma",
+      "southern_california"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1700000
+  },
+  {
+    "id": "new_mexico",
+    "name": "New Mexico",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 4437,
+    "centroid": {
+      "x": 693,
+      "y": 599
+    },
+    "neighbors": [
+      "chihuahua",
+      "colorado",
+      "oklahoma",
+      "southern_california",
+      "texas"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 900000
+  },
+  {
+    "id": "pacific_northwest",
+    "name": "Pacific Northwest",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 7327,
+    "centroid": {
+      "x": 563,
+      "y": 466
+    },
+    "neighbors": [
+      "alberta",
+      "british_columbia",
+      "montana",
+      "northern_california"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "northern_california",
+    "name": "Northern California",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 5357,
+    "centroid": {
+      "x": 560,
+      "y": 537
+    },
+    "neighbors": ["montana", "pacific_northwest", "southern_california"],
+    "seaCrossings": ["hawaii"],
+    "basePopulation": 3000000
+  },
+  {
+    "id": "southern_california",
+    "name": "Southern California",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 7085,
+    "centroid": {
+      "x": 618,
+      "y": 579
+    },
+    "neighbors": [
+      "baja_california",
+      "chihuahua",
+      "colorado",
+      "montana",
+      "new_mexico",
+      "northern_california"
+    ],
+    "seaCrossings": ["hawaii"],
+    "basePopulation": 3900000
+  },
+  {
+    "id": "alaska",
+    "name": "Alaska",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 34325,
+    "centroid": {
+      "x": 192,
+      "y": 241
+    },
+    "neighbors": ["british_columbia", "yukon"],
+    "seaCrossings": ["chukotka", "hawaii"],
+    "basePopulation": 65000
+  },
+  {
+    "id": "hawaii",
+    "name": "Hawaii",
+    "continent": "Oceania",
+    "terrain": "mountain",
+    "tileCount": 181,
+    "centroid": {
+      "x": 139,
+      "y": 760
+    },
+    "neighbors": [],
+    "seaCrossings": [
+      "alaska",
+      "fiji",
+      "kanto",
+      "luzon",
+      "northern_california",
+      "southern_california"
+    ],
+    "basePopulation": 400000
+  },
+  {
+    "id": "puerto_rico",
+    "name": "Puerto Rico",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 71,
+    "centroid": {
+      "x": 1170,
+      "y": 788
+    },
+    "neighbors": [],
+    "seaCrossings": ["dominican_republic", "trinidad"],
+    "basePopulation": 1750000
+  },
+  {
+    "id": "british_columbia",
+    "name": "British Columbia",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 12514,
+    "centroid": {
+      "x": 509,
+      "y": 362
+    },
+    "neighbors": [
+      "alaska",
+      "alberta",
+      "mackenzie",
+      "pacific_northwest",
+      "yukon"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 750000
+  },
+  {
+    "id": "alberta",
+    "name": "Alberta",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 13951,
+    "centroid": {
+      "x": 633,
+      "y": 359
+    },
+    "neighbors": [
+      "british_columbia",
+      "keewatin",
+      "mackenzie",
+      "manitoba",
+      "montana",
+      "pacific_northwest"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "manitoba",
+    "name": "Manitoba",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 12977,
+    "centroid": {
+      "x": 746,
+      "y": 373
+    },
+    "neighbors": [
+      "alberta",
+      "dakota",
+      "keewatin",
+      "montana",
+      "northern_ontario"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1300000
+  },
+  {
+    "id": "northern_ontario",
+    "name": "Northern Ontario",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 16836,
+    "centroid": {
+      "x": 909,
+      "y": 386
+    },
+    "neighbors": [
+      "dakota",
+      "keewatin",
+      "manitoba",
+      "minnesota",
+      "southern_ontario"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 450000
+  },
+  {
+    "id": "southern_ontario",
+    "name": "Southern Ontario",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 6819,
+    "centroid": {
+      "x": 1032,
+      "y": 443
+    },
+    "neighbors": [
+      "michigan",
+      "new_england",
+      "new_york",
+      "northern_ontario",
+      "quebec",
+      "ungava"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3200000
+  },
+  {
+    "id": "quebec",
+    "name": "Quebec",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 8294,
+    "centroid": {
+      "x": 1134,
+      "y": 416
+    },
+    "neighbors": [
+      "labrador",
+      "maritimes",
+      "new_england",
+      "southern_ontario",
+      "ungava"
+    ],
+    "seaCrossings": ["newfoundland"],
+    "basePopulation": 3100000
+  },
+  {
+    "id": "ungava",
+    "name": "Ungava",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 13942,
+    "centroid": {
+      "x": 1107,
+      "y": 333
+    },
+    "neighbors": ["labrador", "quebec", "southern_ontario"],
+    "seaCrossings": ["baffin_island"],
+    "basePopulation": 10000
+  },
+  {
+    "id": "maritimes",
+    "name": "Maritimes",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 2150,
+    "centroid": {
+      "x": 1179,
+      "y": 453
+    },
+    "neighbors": ["new_england", "quebec"],
+    "seaCrossings": ["newfoundland"],
+    "basePopulation": 1050000
+  },
+  {
+    "id": "yukon",
+    "name": "Yukon",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 19147,
+    "centroid": {
+      "x": 402,
+      "y": 245
+    },
+    "neighbors": ["alaska", "british_columbia", "mackenzie"],
+    "seaCrossings": [],
+    "basePopulation": 4000
+  },
+  {
+    "id": "mackenzie",
+    "name": "Mackenzie",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 20846,
+    "centroid": {
+      "x": 570,
+      "y": 249
+    },
+    "neighbors": ["alberta", "british_columbia", "keewatin", "yukon"],
+    "seaCrossings": ["victoria_island"],
+    "basePopulation": 8000
+  },
+  {
+    "id": "keewatin",
+    "name": "Keewatin",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 29854,
+    "centroid": {
+      "x": 815,
+      "y": 238
+    },
+    "neighbors": ["alberta", "mackenzie", "manitoba", "northern_ontario"],
+    "seaCrossings": ["baffin_island", "ellesmere_island", "victoria_island"],
+    "basePopulation": 3000
+  },
+  {
+    "id": "baffin_island",
+    "name": "Baffin Island",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 13942,
+    "centroid": {
+      "x": 1071,
+      "y": 189
+    },
+    "neighbors": [],
+    "seaCrossings": ["ellesmere_island", "greenland", "keewatin", "ungava"],
+    "basePopulation": 2000
+  },
+  {
+    "id": "victoria_island",
+    "name": "Victoria Island",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 11623,
+    "centroid": {
+      "x": 636,
+      "y": 148
+    },
+    "neighbors": [],
+    "seaCrossings": ["keewatin", "mackenzie"],
+    "basePopulation": 1000
+  },
+  {
+    "id": "ellesmere_island",
+    "name": "Ellesmere Island",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 17058,
+    "centroid": {
+      "x": 993,
+      "y": 65
+    },
+    "neighbors": [],
+    "seaCrossings": ["baffin_island", "greenland", "keewatin"],
+    "basePopulation": 200
+  },
+  {
+    "id": "newfoundland",
+    "name": "Newfoundland",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 1371,
+    "centroid": {
+      "x": 1287,
+      "y": 428
+    },
+    "neighbors": [],
+    "seaCrossings": ["greenland", "ireland", "labrador", "maritimes", "quebec"],
+    "basePopulation": 280000
+  },
+  {
+    "id": "labrador",
+    "name": "Labrador",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 4708,
+    "centroid": {
+      "x": 1221,
+      "y": 365
+    },
+    "neighbors": ["quebec", "ungava"],
+    "seaCrossings": ["newfoundland"],
+    "basePopulation": 5000
+  },
+  {
+    "id": "baja_california",
+    "name": "Baja California",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 1482,
+    "centroid": {
+      "x": 631,
+      "y": 668
+    },
+    "neighbors": ["chihuahua", "southern_california"],
+    "seaCrossings": [],
+    "basePopulation": 130000
+  },
+  {
+    "id": "chihuahua",
+    "name": "Chihuahua",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 8613,
+    "centroid": {
+      "x": 712,
+      "y": 672
+    },
+    "neighbors": [
+      "baja_california",
+      "jalisco",
+      "new_mexico",
+      "southern_california",
+      "texas"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 3600000
+  },
+  {
+    "id": "jalisco",
+    "name": "Jalisco",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 5060,
+    "centroid": {
+      "x": 761,
+      "y": 738
+    },
+    "neighbors": ["chihuahua", "mexico_city", "texas"],
+    "seaCrossings": [],
+    "basePopulation": 5200000
+  },
+  {
+    "id": "mexico_city",
+    "name": "Mexico City",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 4545,
+    "centroid": {
+      "x": 806,
+      "y": 774
+    },
+    "neighbors": ["jalisco", "texas", "yucatan"],
+    "seaCrossings": [],
+    "basePopulation": 7600000
+  },
+  {
+    "id": "yucatan",
+    "name": "Yucatán",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 2676,
+    "centroid": {
+      "x": 892,
+      "y": 786
+    },
+    "neighbors": ["british_honduras", "guatemala", "mexico_city"],
+    "seaCrossings": ["cuba"],
+    "basePopulation": 1900000
+  },
+  {
+    "id": "guatemala",
+    "name": "Guatemala",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 1134,
+    "centroid": {
+      "x": 897,
+      "y": 818
+    },
+    "neighbors": ["british_honduras", "el_salvador", "honduras", "yucatan"],
+    "seaCrossings": [],
+    "basePopulation": 2000000
+  },
+  {
+    "id": "british_honduras",
+    "name": "British Honduras",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 221,
+    "centroid": {
+      "x": 915,
+      "y": 800
+    },
+    "neighbors": ["guatemala", "yucatan"],
+    "seaCrossings": [],
+    "basePopulation": 55000
+  },
+  {
+    "id": "honduras",
+    "name": "Honduras",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 1217,
+    "centroid": {
+      "x": 939,
+      "y": 829
+    },
+    "neighbors": ["el_salvador", "guatemala", "nicaragua"],
+    "seaCrossings": [],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "el_salvador",
+    "name": "El Salvador",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 203,
+    "centroid": {
+      "x": 914,
+      "y": 841
+    },
+    "neighbors": ["guatemala", "honduras"],
+    "seaCrossings": [],
+    "basePopulation": 1600000
+  },
+  {
+    "id": "nicaragua",
+    "name": "Nicaragua",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 1222,
+    "centroid": {
+      "x": 958,
+      "y": 850
+    },
+    "neighbors": ["costa_rica", "honduras"],
+    "seaCrossings": [],
+    "basePopulation": 850000
+  },
+  {
+    "id": "costa_rica",
+    "name": "Costa Rica",
+    "continent": "North America",
+    "terrain": "mountain",
+    "tileCount": 480,
+    "centroid": {
+      "x": 968,
+      "y": 885
+    },
+    "neighbors": ["nicaragua", "panama"],
+    "seaCrossings": [],
+    "basePopulation": 600000
+  },
+  {
+    "id": "panama",
+    "name": "Panama",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 646,
+    "centroid": {
+      "x": 1014,
+      "y": 903
+    },
+    "neighbors": ["bogota", "costa_rica"],
+    "seaCrossings": [],
+    "basePopulation": 550000
+  },
+  {
+    "id": "cuba",
+    "name": "Cuba",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 1022,
+    "centroid": {
+      "x": 1029,
+      "y": 747
+    },
+    "neighbors": [],
+    "seaCrossings": ["florida", "haiti", "jamaica", "yucatan"],
+    "basePopulation": 4300000
+  },
+  {
+    "id": "haiti",
+    "name": "Haiti",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 231,
+    "centroid": {
+      "x": 1100,
+      "y": 779
+    },
+    "neighbors": ["dominican_republic"],
+    "seaCrossings": ["cuba", "jamaica"],
+    "basePopulation": 2650000
+  },
+  {
+    "id": "dominican_republic",
+    "name": "Dominican Republic",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 481,
+    "centroid": {
+      "x": 1123,
+      "y": 780
+    },
+    "neighbors": ["haiti"],
+    "seaCrossings": ["puerto_rico"],
+    "basePopulation": 1550000
+  },
+  {
+    "id": "jamaica",
+    "name": "Jamaica",
+    "continent": "North America",
+    "terrain": "highland",
+    "tileCount": 90,
+    "centroid": {
+      "x": 1046,
+      "y": 789
+    },
+    "neighbors": [],
+    "seaCrossings": ["cuba", "haiti"],
+    "basePopulation": 1150000
+  },
+  {
+    "id": "trinidad",
+    "name": "Trinidad",
+    "continent": "North America",
+    "terrain": "plains",
+    "tileCount": 30,
+    "centroid": {
+      "x": 1229,
+      "y": 880
+    },
+    "neighbors": [],
+    "seaCrossings": ["guayana", "puerto_rico"],
+    "basePopulation": 850000
+  },
+  {
+    "id": "bogota",
+    "name": "Bogotá",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 11908,
+    "centroid": {
+      "x": 1095,
+      "y": 958
+    },
+    "neighbors": [
+      "amazonas",
+      "caracas",
+      "ecuador",
+      "guayana",
+      "iquitos",
+      "panama"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 8400000
+  },
+  {
+    "id": "caracas",
+    "name": "Caracas",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 3763,
+    "centroid": {
+      "x": 1139,
+      "y": 899
+    },
+    "neighbors": ["bogota", "guayana"],
+    "seaCrossings": [],
+    "basePopulation": 3300000
+  },
+  {
+    "id": "guayana",
+    "name": "Guayana",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 5759,
+    "centroid": {
+      "x": 1195,
+      "y": 934
+    },
+    "neighbors": ["amazonas", "bogota", "british_guiana", "caracas", "para"],
+    "seaCrossings": ["trinidad"],
+    "basePopulation": 150000
+  },
+  {
+    "id": "british_guiana",
+    "name": "British Guiana",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 2275,
+    "centroid": {
+      "x": 1255,
+      "y": 948
+    },
+    "neighbors": ["dutch_guiana", "guayana", "para"],
+    "seaCrossings": [],
+    "basePopulation": 330000
+  },
+  {
+    "id": "dutch_guiana",
+    "name": "Dutch Guiana",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 1561,
+    "centroid": {
+      "x": 1290,
+      "y": 955
+    },
+    "neighbors": ["british_guiana", "french_guiana", "para"],
+    "seaCrossings": [],
+    "basePopulation": 170000
+  },
+  {
+    "id": "french_guiana",
+    "name": "French Guiana",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 876,
+    "centroid": {
+      "x": 1321,
+      "y": 958
+    },
+    "neighbors": ["dutch_guiana", "para"],
+    "seaCrossings": [],
+    "basePopulation": 40000
+  },
+  {
+    "id": "ecuador",
+    "name": "Ecuador",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 2666,
+    "centroid": {
+      "x": 1033,
+      "y": 1021
+    },
+    "neighbors": ["bogota", "iquitos"],
+    "seaCrossings": [],
+    "basePopulation": 2300000
+  },
+  {
+    "id": "lima",
+    "name": "Lima",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 4229,
+    "centroid": {
+      "x": 1068,
+      "y": 1121
+    },
+    "neighbors": ["amazonas", "cuzco", "iquitos"],
+    "seaCrossings": [],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "iquitos",
+    "name": "Iquitos",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 5226,
+    "centroid": {
+      "x": 1066,
+      "y": 1055
+    },
+    "neighbors": ["amazonas", "bogota", "ecuador", "lima"],
+    "seaCrossings": [],
+    "basePopulation": 500000
+  },
+  {
+    "id": "cuzco",
+    "name": "Cuzco",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 4247,
+    "centroid": {
+      "x": 1110,
+      "y": 1173
+    },
+    "neighbors": ["amazonas", "antofagasta", "la_paz", "lima", "santa_cruz"],
+    "seaCrossings": [],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "la_paz",
+    "name": "La Paz",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 3733,
+    "centroid": {
+      "x": 1168,
+      "y": 1232
+    },
+    "neighbors": ["antofagasta", "cuzco", "santa_cruz", "tucuman"],
+    "seaCrossings": [],
+    "basePopulation": 1900000
+  },
+  {
+    "id": "santa_cruz",
+    "name": "Santa Cruz",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 8467,
+    "centroid": {
+      "x": 1200,
+      "y": 1187
+    },
+    "neighbors": [
+      "amazonas",
+      "cuzco",
+      "la_paz",
+      "mato_grosso",
+      "paraguay",
+      "tucuman"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 600000
+  },
+  {
+    "id": "paraguay",
+    "name": "Paraguay",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 4555,
+    "centroid": {
+      "x": 1261,
+      "y": 1277
+    },
+    "neighbors": [
+      "cordoba",
+      "mato_grosso",
+      "rio_grande_do_sul",
+      "santa_cruz",
+      "tucuman"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "uruguay",
+    "name": "Uruguay",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 2244,
+    "centroid": {
+      "x": 1289,
+      "y": 1390
+    },
+    "neighbors": ["cordoba", "rio_grande_do_sul"],
+    "seaCrossings": [],
+    "basePopulation": 2100000
+  },
+  {
+    "id": "buenos_aires",
+    "name": "Buenos Aires",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 4005,
+    "centroid": {
+      "x": 1235,
+      "y": 1441
+    },
+    "neighbors": ["cordoba", "mendoza", "patagonia"],
+    "seaCrossings": [],
+    "basePopulation": 6400000
+  },
+  {
+    "id": "cordoba",
+    "name": "Córdoba",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 6219,
+    "centroid": {
+      "x": 1237,
+      "y": 1359
+    },
+    "neighbors": [
+      "buenos_aires",
+      "mendoza",
+      "paraguay",
+      "rio_grande_do_sul",
+      "tucuman",
+      "uruguay"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4000000
+  },
+  {
+    "id": "tucuman",
+    "name": "Tucumán",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 6447,
+    "centroid": {
+      "x": 1201,
+      "y": 1303
+    },
+    "neighbors": [
+      "antofagasta",
+      "cordoba",
+      "la_paz",
+      "mendoza",
+      "paraguay",
+      "santa_cruz"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1500000
+  },
+  {
+    "id": "mendoza",
+    "name": "Mendoza",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 8844,
+    "centroid": {
+      "x": 1167,
+      "y": 1400
+    },
+    "neighbors": [
+      "antofagasta",
+      "buenos_aires",
+      "cordoba",
+      "patagonia",
+      "santiago",
+      "tucuman"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 900000
+  },
+  {
+    "id": "patagonia",
+    "name": "Patagonia",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 10878,
+    "centroid": {
+      "x": 1140,
+      "y": 1530
+    },
+    "neighbors": ["buenos_aires", "magallanes", "mendoza", "santiago"],
+    "seaCrossings": ["falkland_islands"],
+    "basePopulation": 230000
+  },
+  {
+    "id": "antofagasta",
+    "name": "Antofagasta",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 2576,
+    "centroid": {
+      "x": 1138,
+      "y": 1276
+    },
+    "neighbors": ["cuzco", "la_paz", "mendoza", "santiago", "tucuman"],
+    "seaCrossings": [],
+    "basePopulation": 700000
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 3139,
+    "centroid": {
+      "x": 1113,
+      "y": 1411
+    },
+    "neighbors": ["antofagasta", "magallanes", "mendoza", "patagonia"],
+    "seaCrossings": [],
+    "basePopulation": 3400000
+  },
+  {
+    "id": "magallanes",
+    "name": "Magallanes",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 2784,
+    "centroid": {
+      "x": 1103,
+      "y": 1572
+    },
+    "neighbors": ["patagonia", "santiago"],
+    "seaCrossings": [],
+    "basePopulation": 500000
+  },
+  {
+    "id": "amazonas",
+    "name": "Amazonas",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 21972,
+    "centroid": {
+      "x": 1187,
+      "y": 1064
+    },
+    "neighbors": [
+      "bogota",
+      "cuzco",
+      "guayana",
+      "iquitos",
+      "lima",
+      "mato_grosso",
+      "para",
+      "santa_cruz"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 600000
+  },
+  {
+    "id": "para",
+    "name": "Pará",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 14468,
+    "centroid": {
+      "x": 1307,
+      "y": 1039
+    },
+    "neighbors": [
+      "amazonas",
+      "british_guiana",
+      "dutch_guiana",
+      "french_guiana",
+      "goias",
+      "guayana",
+      "maranhao",
+      "mato_grosso"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 1100000
+  },
+  {
+    "id": "maranhao",
+    "name": "Maranhão",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 7814,
+    "centroid": {
+      "x": 1417,
+      "y": 1064
+    },
+    "neighbors": ["bahia", "goias", "para", "pernambuco"],
+    "seaCrossings": [],
+    "basePopulation": 2600000
+  },
+  {
+    "id": "pernambuco",
+    "name": "Pernambuco",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 3713,
+    "centroid": {
+      "x": 1494,
+      "y": 1090
+    },
+    "neighbors": ["bahia", "maranhao"],
+    "seaCrossings": ["senegal"],
+    "basePopulation": 7600000
+  },
+  {
+    "id": "bahia",
+    "name": "Bahia",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 7644,
+    "centroid": {
+      "x": 1449,
+      "y": 1152
+    },
+    "neighbors": [
+      "goias",
+      "maranhao",
+      "minas_gerais",
+      "pernambuco",
+      "rio_de_janeiro"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 4800000
+  },
+  {
+    "id": "goias",
+    "name": "Goiás",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 7542,
+    "centroid": {
+      "x": 1363,
+      "y": 1157
+    },
+    "neighbors": [
+      "bahia",
+      "maranhao",
+      "mato_grosso",
+      "minas_gerais",
+      "para",
+      "sao_paulo"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 900000
+  },
+  {
+    "id": "mato_grosso",
+    "name": "Mato Grosso",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 10990,
+    "centroid": {
+      "x": 1289,
+      "y": 1188
+    },
+    "neighbors": [
+      "amazonas",
+      "goias",
+      "para",
+      "paraguay",
+      "rio_grande_do_sul",
+      "santa_cruz",
+      "sao_paulo"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 450000
+  },
+  {
+    "id": "minas_gerais",
+    "name": "Minas Gerais",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 4278,
+    "centroid": {
+      "x": 1416,
+      "y": 1219
+    },
+    "neighbors": ["bahia", "goias", "rio_de_janeiro", "sao_paulo"],
+    "seaCrossings": [],
+    "basePopulation": 7700000
+  },
+  {
+    "id": "rio_de_janeiro",
+    "name": "Rio de Janeiro",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 1862,
+    "centroid": {
+      "x": 1442,
+      "y": 1253
+    },
+    "neighbors": ["bahia", "minas_gerais", "sao_paulo"],
+    "seaCrossings": [],
+    "basePopulation": 4700000
+  },
+  {
+    "id": "sao_paulo",
+    "name": "São Paulo",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 4907,
+    "centroid": {
+      "x": 1361,
+      "y": 1266
+    },
+    "neighbors": [
+      "goias",
+      "mato_grosso",
+      "minas_gerais",
+      "rio_de_janeiro",
+      "rio_grande_do_sul"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 8600000
+  },
+  {
+    "id": "rio_grande_do_sul",
+    "name": "Rio Grande do Sul",
+    "continent": "South America",
+    "terrain": "highland",
+    "tileCount": 5941,
+    "centroid": {
+      "x": 1327,
+      "y": 1333
+    },
+    "neighbors": ["cordoba", "mato_grosso", "paraguay", "sao_paulo", "uruguay"],
+    "seaCrossings": [],
+    "basePopulation": 4200000
+  },
+  {
+    "id": "falkland_islands",
+    "name": "Falkland Islands",
+    "continent": "South America",
+    "terrain": "plains",
+    "tileCount": 84,
+    "centroid": {
+      "x": 1253,
+      "y": 1615
+    },
+    "neighbors": [],
+    "seaCrossings": ["patagonia", "south_georgia"],
+    "basePopulation": 3000
+  },
+  {
+    "id": "south_georgia",
+    "name": "South Georgia",
+    "continent": "South America",
+    "terrain": "mountain",
+    "tileCount": 86,
+    "centroid": {
+      "x": 1510,
+      "y": 1645
+    },
+    "neighbors": [],
+    "seaCrossings": ["falkland_islands"],
+    "basePopulation": 500
+  },
+  {
+    "id": "western_australia",
+    "name": "Western Australia",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 14357,
+    "centroid": {
+      "x": 3288,
+      "y": 1338
+    },
+    "neighbors": ["kimberley", "south_australia"],
+    "seaCrossings": [],
+    "basePopulation": 440000
+  },
+  {
+    "id": "kimberley",
+    "name": "Kimberley",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 9894,
+    "centroid": {
+      "x": 3343,
+      "y": 1262
+    },
+    "neighbors": ["northern_territory", "south_australia", "western_australia"],
+    "seaCrossings": ["lesser_sundas"],
+    "basePopulation": 10000
+  },
+  {
+    "id": "northern_territory",
+    "name": "Northern Territory",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 20132,
+    "centroid": {
+      "x": 3458,
+      "y": 1229
+    },
+    "neighbors": ["kimberley", "queensland", "south_australia"],
+    "seaCrossings": ["portuguese_timor"],
+    "basePopulation": 6000
+  },
+  {
+    "id": "south_australia",
+    "name": "South Australia",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 16657,
+    "centroid": {
+      "x": 3455,
+      "y": 1350
+    },
+    "neighbors": [
+      "kimberley",
+      "new_south_wales",
+      "northern_territory",
+      "queensland",
+      "victoria",
+      "western_australia"
+    ],
+    "seaCrossings": [],
+    "basePopulation": 590000
+  },
+  {
+    "id": "queensland",
+    "name": "Queensland",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 13311,
+    "centroid": {
+      "x": 3584,
+      "y": 1263
+    },
+    "neighbors": ["new_south_wales", "northern_territory", "south_australia"],
+    "seaCrossings": ["new_caledonia", "papua"],
+    "basePopulation": 980000
+  },
+  {
+    "id": "new_south_wales",
+    "name": "New South Wales",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 12311,
+    "centroid": {
+      "x": 3612,
+      "y": 1370
+    },
+    "neighbors": ["queensland", "south_australia", "victoria"],
+    "seaCrossings": ["north_island"],
+    "basePopulation": 2670000
+  },
+  {
+    "id": "victoria",
+    "name": "Victoria",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 3659,
+    "centroid": {
+      "x": 3569,
+      "y": 1436
+    },
+    "neighbors": ["new_south_wales", "south_australia"],
+    "seaCrossings": ["tasmania"],
+    "basePopulation": 1850000
+  },
+  {
+    "id": "tasmania",
+    "name": "Tasmania",
+    "continent": "Oceania",
+    "terrain": "highland",
+    "tileCount": 791,
+    "centroid": {
+      "x": 3602,
+      "y": 1499
+    },
+    "neighbors": [],
+    "seaCrossings": ["south_island", "victoria"],
+    "basePopulation": 230000
+  },
+  {
+    "id": "papua",
+    "name": "Papua",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 4461,
+    "centroid": {
+      "x": 3578,
+      "y": 1082
+    },
+    "neighbors": ["dutch_new_guinea"],
+    "seaCrossings": ["new_britain", "queensland"],
+    "basePopulation": 1000000
+  },
+  {
+    "id": "new_britain",
+    "name": "New Britain",
+    "continent": "Oceania",
+    "terrain": "mountain",
+    "tileCount": 780,
+    "centroid": {
+      "x": 3659,
+      "y": 1067
+    },
+    "neighbors": [],
+    "seaCrossings": ["papua", "solomon_islands"],
+    "basePopulation": 200000
+  },
+  {
+    "id": "north_island",
+    "name": "North Island",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 1343,
+    "centroid": {
+      "x": 3936,
+      "y": 1461
+    },
+    "neighbors": [],
+    "seaCrossings": ["fiji", "new_south_wales", "south_island"],
+    "basePopulation": 1050000
+  },
+  {
+    "id": "south_island",
+    "name": "South Island",
+    "continent": "Oceania",
+    "terrain": "highland",
+    "tileCount": 1961,
+    "centroid": {
+      "x": 3877,
+      "y": 1522
+    },
+    "neighbors": [],
+    "seaCrossings": ["north_island", "tasmania"],
+    "basePopulation": 550000
+  },
+  {
+    "id": "solomon_islands",
+    "name": "Solomon Islands",
+    "continent": "Oceania",
+    "terrain": "mountain",
+    "tileCount": 353,
+    "centroid": {
+      "x": 3751,
+      "y": 1104
+    },
+    "neighbors": [],
+    "seaCrossings": ["new_britain", "new_hebrides"],
+    "basePopulation": 95000
+  },
+  {
+    "id": "new_caledonia",
+    "name": "New Caledonia",
+    "continent": "Oceania",
+    "terrain": "highland",
+    "tileCount": 264,
+    "centroid": {
+      "x": 3818,
+      "y": 1256
+    },
+    "neighbors": [],
+    "seaCrossings": ["new_hebrides", "queensland"],
+    "basePopulation": 55000
+  },
+  {
+    "id": "new_hebrides",
+    "name": "New Hebrides",
+    "continent": "Oceania",
+    "terrain": "mountain",
+    "tileCount": 208,
+    "centroid": {
+      "x": 3843,
+      "y": 1200
+    },
+    "neighbors": [],
+    "seaCrossings": ["fiji", "new_caledonia", "solomon_islands"],
+    "basePopulation": 45000
+  },
+  {
+    "id": "fiji",
+    "name": "Fiji",
+    "continent": "Oceania",
+    "terrain": "plains",
+    "tileCount": 241,
+    "centroid": {
+      "x": 3965,
+      "y": 1211
+    },
+    "neighbors": [],
+    "seaCrossings": ["hawaii", "new_hebrides", "north_island"],
+    "basePopulation": 200000
+  }
+]

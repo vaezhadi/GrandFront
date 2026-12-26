@@ -255,6 +255,7 @@ export interface PlayerUpdate {
   displayName?: string;
   clanTag?: string | null;
   nationFlag?: string | null;
+  nationColor?: string | null;
   team?: Team;
   smallID?: number;
   playerType?: PlayerType;

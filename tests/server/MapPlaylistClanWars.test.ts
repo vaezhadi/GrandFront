@@ -9,18 +9,18 @@ import { describe, expect, it } from "vitest";
 import { MapPlaylist } from "../../src/server/MapPlaylist";
 
 const SMALL_MAPS = [
-  GameMapType.Australia,
-  GameMapType.Iceland,
-  GameMapType.Asia,
-  GameMapType.EuropeClassic,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
 ];
 const LARGE_MAPS = [
-  GameMapType.Europe,
-  GameMapType.Asia,
-  GameMapType.Africa,
-  GameMapType.NorthAmerica,
-  GameMapType.SouthAmerica,
-  GameMapType.Australia,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
+  GameMapType.GiantWorldMap,
 ];
 
 describe("MapPlaylist clan wars config", () => {

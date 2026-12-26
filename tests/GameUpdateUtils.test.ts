@@ -103,6 +103,20 @@ describe("diffPlayerUpdate", () => {
     expect(diff.nationFlag).toBe("pk");
   });
 
+  it("carries a changed nationColor and stays quiet when it is unchanged", () => {
+    expect(
+      diffPlayerUpdate(
+        makePlayerUpdate({ nationColor: "#3971e4" }),
+        makePlayerUpdate({ nationColor: "#3971e4" }),
+      ),
+    ).toBeNull();
+    const diff = diffPlayerUpdate(
+      makePlayerUpdate({ nationColor: null }),
+      makePlayerUpdate({ nationColor: "#c9385d" }),
+    )!;
+    expect(diff.nationColor).toBe("#c9385d");
+  });
+
   it("emits killedBy + deathPosition when a player is eliminated", () => {
     const prev = makePlayerUpdate({ killedBy: null, deathPosition: null });
     const next = makePlayerUpdate({ killedBy: "client-b", deathPosition: 3 });

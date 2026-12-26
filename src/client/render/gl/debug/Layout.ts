@@ -10,6 +10,7 @@ export function buildTree(s: RenderSettings, d: RenderSettings): DebugNode[] {
     folder("Pass Enables", [
       toggle(s.passEnabled, "terrain", d.passEnabled),
       toggle(s.passEnabled, "territory", d.passEnabled),
+      toggle(s.passEnabled, "region", d.passEnabled, "Region Borders"),
       toggle(s.passEnabled, "borderCompute", d.passEnabled),
       toggle(s.passEnabled, "borderStamp", d.passEnabled),
       toggle(s.passEnabled, "trail", d.passEnabled),

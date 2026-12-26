@@ -102,6 +102,7 @@ import {
   reportPendingSteamAuthorizations,
   sellsOnlyThroughPlay,
 } from "./Payments";
+import { resolveCurrentPlayerName } from "./PlayerName";
 import { PURCHASE_REFUSED } from "./PurchaseRefused";
 import {
   serverClockMovedFrom,
@@ -149,7 +150,6 @@ import {
   storeOpenSource,
 } from "./StoreTracking";
 import { lastUserMeResponse } from "./UserMeBroadcast";
-import type { UsernameInput } from "./UsernameInput";
 import { translateText } from "./Utils";
 
 // Matches the API's formatting of `product.price`, so a tier priced from its
@@ -2029,8 +2029,7 @@ export class StoreModal extends BaseModal {
       this.userMeResponse === false
         ? undefined
         : this.userMeResponse.player.username;
-    // Without an account name, the one the player typed on the homepage.
-    const typed = document.querySelector<UsernameInput>("username-input");
+    // Without an account name, the player's resolved name.
     // Keyed by what is sold and to whom: if either changes, an open card form
     // closes with the old card instead of going on to charge for another pack,
     // or to retry a payment that was started for another account.
@@ -2043,7 +2042,7 @@ export class StoreModal extends BaseModal {
       .cardView=${starterPackCardView(
         view,
         this.cosmetics,
-        account ?? typed?.getUsername?.() ?? "",
+        account ?? resolveCurrentPlayerName().name,
         this.cardBadge(),
       )}
       .actionContent=${

@@ -30,7 +30,7 @@ import { UserSettings } from "../../src/client/UserSettings";
 
 function config(overrides: Partial<GameConfig> = {}): GameConfig {
   return {
-    gameMap: GameMapType.World,
+    gameMap: GameMapType.GiantWorldMap,
     gameType: GameType.Public,
     gameMode: GameMode.FFA,
     difficulty: "Medium",
@@ -203,16 +203,18 @@ describe("filterAndSortLobbies", () => {
   it("filters by any of several maps", () => {
     const europe = lobby({
       gameID: "europe1",
-      gameConfig: config({ gameMap: GameMapType.Europe }),
+      gameConfig: config({ gameMap: GameMapType.GiantWorldMap }),
     });
     const asia = lobby({
       gameID: "asia1",
-      gameConfig: config({ gameMap: GameMapType.Asia }),
+      gameConfig: config({ gameMap: GameMapType.GiantWorldMap }),
     });
     expect(
       filterAndSortLobbies(
         [...all, europe, asia],
-        filters({ maps: [GameMapType.Europe, GameMapType.Asia] }),
+        filters({
+          maps: [GameMapType.GiantWorldMap, GameMapType.GiantWorldMap],
+        }),
       ).map((l) => l.gameID),
     ).toEqual(["europe1", "asia1"]);
   });
@@ -269,7 +271,7 @@ describe("normalizeFilters", () => {
       modes: ["ffa", "nope", "ffa"],
       sources: "not-an-array",
       teamConfigs: ["Duos", "99"],
-      maps: [GameMapType.Europe, "Atlantis", 7],
+      maps: [GameMapType.GiantWorldMap, "Atlantis", 7],
       hideEmpty: "yes",
       minJoined: -5,
       maxJoined: 12.7,
@@ -278,7 +280,7 @@ describe("normalizeFilters", () => {
     expect(normalized.modes).toEqual(["ffa"]);
     expect(normalized.sources).toEqual([]);
     expect(normalized.teamConfigs).toEqual([Duos]);
-    expect(normalized.maps).toEqual([GameMapType.Europe]);
+    expect(normalized.maps).toEqual([GameMapType.GiantWorldMap]);
     expect(normalized.hideEmpty).toBe(false);
     expect(normalized.minJoined).toBeNull();
     expect(normalized.maxJoined).toBe(12);

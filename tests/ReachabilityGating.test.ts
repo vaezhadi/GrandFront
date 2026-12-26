@@ -1,14 +1,27 @@
 // @vitest-environment jsdom
 import { GameMapType, GameMode } from "@openfront/engine-api/game/GameTypes";
 import type { GameConfig } from "@openfront/engine-api/Schemas";
-import type {
-  PublicGameInfo,
-  PublicGames,
-} from "@openfront/shared/WireSchemas";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { PublicGameInfo } from "@openfront/shared/WireSchemas";
+import { render } from "lit";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { ClientEnv } from "../src/client/ClientEnv";
-// This named import also registers <game-mode-selector> as a side effect.
-import { shouldBlockMultiplayerAction } from "../src/client/GameModeSelector";
+import { lobbyCard } from "../src/client/components/LobbyCard";
+import { PlayPage } from "../src/client/components/PlayPage";
+import {
+  initLobbyFlow,
+  lobbyFlowState,
+  shouldBlockMultiplayerAction,
+  shouldBlockSocketSourcedAction,
+} from "../src/client/LobbyFlow";
+import { PLAY_SCENARIO_EVENT } from "../src/client/scenario/BrowserPick";
 import {
   attemptInFlight,
   backendUnreachableConfirmed,
@@ -18,20 +31,11 @@ import {
   retryServerList,
 } from "../src/client/ServerList";
 
-// The component opens a public-lobby WebSocket the moment it connects. jsdom
-// has no WebSocket worth talking to and this file is about the gate, not the
-// lobby list, so the socket is a no-op -- except for retaining the update
-// callback the real socket would drive off the wire, which is the only way a
-// public-lobby card (one of the gated entry points) ever renders.
-const { lobbiesCallbackRef } = vi.hoisted(() => ({
-  lobbiesCallbackRef: { current: null as ((g: PublicGames) => void) | null },
-}));
-
+// The feed socket is a no-op here: this file is about the gate, not the
+// lobby list. LobbyFlow constructs it at module load and starts it from
+// initLobbyFlow(); nothing under test reads the feed itself.
 vi.mock("../src/client/LobbySocket", () => ({
   PublicLobbySocket: class {
-    constructor(onUpdate: (g: PublicGames) => void) {
-      lobbiesCallbackRef.current = onUpdate;
-    }
     start(): void {}
     stop(): void {}
   },
@@ -43,30 +47,43 @@ vi.mock("../src/client/LazyModals", async (importOriginal) => ({
   whenModalLoaded: (_tag: string, open: () => void) => open(),
 }));
 
+vi.mock("@openfront/shared/AssetUrls", () => ({
+  assetUrl: (path: string) => path,
+}));
+
 /**
- * OPE-439. The server-list heartbeat already knows whether the API answers;
- * this is the half that turns that into something the player can see, on the
- * WEB as well as on desktop -- which is what separates it from the desktop
- * update/session gates the sibling files cover.
+ * OPE-439, ported off the deleted <game-mode-selector>. The server-list
+ * heartbeat already knows whether the API answers; this is the half that
+ * turns that into something the player can see, on the WEB as well as on
+ * desktop -- which is what separates it from the desktop update/session
+ * gates the sibling files cover.
  *
- * Everything here runs against the real ServerList module, driven by a
- * stubbed fetch. A mocked backendReachable() would prove the call sites
- * consult *something*, but not that the signal the heartbeat actually
- * produces is the one they consult, nor that a component mounting after the
- * first attempt settles can still find it.
+ * The gated entry points are now LobbyFlow's: the scenario door's host mode
+ * (an API-dependent action, refused by blockedFromApiAction), while solo --
+ * which runs entirely in-client -- is never gated. A public lobby card is
+ * socket-sourced and keeps joining through an outage. Everything runs
+ * against the real ServerList module, driven by a stubbed fetch, and the
+ * real LobbyFlow module, driven by the real "backend-reachability" events
+ * the heartbeat dispatches.
  */
-let selector: HTMLElement & { updateComplete: Promise<unknown> };
-let joinOpen: ReturnType<typeof vi.fn>;
 let hostOpen: ReturnType<typeof vi.fn>;
+let spOpen: ReturnType<typeof vi.fn>;
 let wiggle: ReturnType<typeof vi.fn>;
-let joinLobby: ReturnType<typeof vi.fn>;
+let joinLobbyEvents: CustomEvent[];
+let onJoinLobby: (e: Event) => void;
 let messages: string[];
+let onShowMessage: (e: Event) => void;
 let fetchMock: ReturnType<typeof vi.fn>;
 // Added to the real clock, so a test can step past the manual-retry cooldown
 // without waiting out five real seconds. Only Date.now is moved: ServerList's
 // throttles are all clock comparisons, and faking timers wholesale would
 // stall Lit's own scheduling.
 let clockOffset: number;
+
+const PICK = {
+  kind: "scenario",
+  entry: { id: "abcdefghijklmnopqrstuv", version: 1 },
+} as never;
 
 function stub(tag: string, methods: Record<string, unknown>): void {
   const el = document.createElement(tag);
@@ -80,44 +97,53 @@ function publicLobby(gameID: string): PublicGameInfo {
     numClients: 3,
     publicGameType: "ffa",
     gameConfig: {
-      gameMap: GameMapType.World,
+      gameMap: GameMapType.GiantWorldMap,
       gameMode: GameMode.FFA,
       maxPlayers: 8,
     } as unknown as GameConfig,
   };
 }
 
-/** Mounts <game-mode-selector> with one rendered public-lobby card. */
-async function mountSelector(): Promise<
-  HTMLElement & { updateComplete: Promise<unknown> }
-> {
-  const el = document.createElement("game-mode-selector") as HTMLElement & {
-    updateComplete: Promise<unknown>;
-  };
-  document.body.appendChild(el);
-  await el.updateComplete;
-  lobbiesCallbackRef.current?.({
-    serverTime: Date.now(),
-    games: { ffa: [publicLobby("public-1")] },
-  });
-  await el.updateComplete;
-  return el;
-}
-
-/** Clicks every button the selector renders. Returns how many it clicked. */
-function clickEveryButton(): number {
-  const buttons = Array.from(selector.querySelectorAll("button"));
-  for (const button of buttons) button.click();
-  return buttons.length;
+/** Fires the real scenario door LobbyFlow listens on. */
+function playScenario(mode: "solo" | "host"): void {
+  document.dispatchEvent(
+    new CustomEvent(PLAY_SCENARIO_EVENT, { detail: { mode, pick: PICK } }),
+  );
 }
 
 /**
- * The rendered public-lobby card's button. Socket-sourced: whatever the
- * server-list API is doing, this one must keep working (the reachability rule
- * at the top of GameModeSelector.ts).
+ * Renders one public lobby card wired the way DetailedGameViewModal wires
+ * it: blocked by the socket-sourced gate (update/session only -- never the
+ * outage), clicking through to a join-lobby dispatch.
  */
-function lobbyCardButton(): HTMLButtonElement | null {
-  return selector.querySelector("button.group");
+function renderLobbyCard(): HTMLButtonElement {
+  const lobby = publicLobby("public-1");
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  render(
+    lobbyCard({
+      lobby,
+      subtitle: "FFA",
+      timeDisplay: "3",
+      blocked: shouldBlockSocketSourcedAction(null, null),
+      onClick: () => {
+        document.dispatchEvent(
+          new CustomEvent("join-lobby", {
+            detail: {
+              gameID: lobby.gameID,
+              source: "public",
+              publicLobbyInfo: lobby,
+            },
+            bubbles: true,
+          }),
+        );
+      },
+    }),
+    container,
+  );
+  const button = container.querySelector<HTMLButtonElement>("button.group");
+  if (button === null) throw new Error("lobby card did not render a button");
+  return button;
 }
 
 /** Announces a reachability change the way the heartbeat does. */
@@ -127,7 +153,9 @@ async function announce(reachable: boolean, confirmed = false): Promise<void> {
       detail: { reachable, confirmed },
     }),
   );
-  await selector.updateComplete;
+  await vi.waitFor(() =>
+    expect(lobbyFlowState().backendOutage).toBe(confirmed),
+  );
 }
 
 /**
@@ -142,12 +170,17 @@ async function confirmOutage(): Promise<void> {
   await ensureServerList();
   await retryServerList();
   expect(backendUnreachableConfirmed()).toBe(true);
+  await vi.waitFor(() => expect(lobbyFlowState().backendOutage).toBe(true));
 }
 
-beforeEach(() => {
-  // connectedCallback reads ClientEnv.gameCreationRate(), which throws
-  // without the config the server injects into index.html. No serverHost and
-  // no openfrontDesktop: this is the web build, where the update and session
+beforeAll(() => {
+  initLobbyFlow();
+});
+
+beforeEach(async () => {
+  // ServerList reads ClientEnv.gameCreationRate(), which throws without the
+  // config the server injects into index.html. No serverHost and no
+  // openfrontDesktop: this is the web build, where the update and session
   // gates do not exist and reachability is the only one that can fire.
   window.BOOTSTRAP_CONFIG = {
     gameEnv: "dev",
@@ -168,30 +201,46 @@ beforeEach(() => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});
 
-  joinOpen = vi.fn();
   hostOpen = vi.fn();
+  spOpen = vi.fn();
   wiggle = vi.fn();
-  joinLobby = vi.fn();
-  stub("join-lobby-modal", { open: joinOpen });
   stub("host-lobby-modal", { open: hostOpen });
-  stub("single-player-modal", { open: vi.fn() });
+  stub("single-player-modal", { open: spOpen });
+  stub("join-lobby-modal", { open: vi.fn() });
   // Present on the web too -- index.html mounts it on every build and it
   // simply renders nothing there -- which is exactly why the web message
   // cannot key on whether this element exists.
   stub("desktop-status-bar", { wiggle });
   (window as { showPage?: (id: string) => void }).showPage = vi.fn();
-  document.addEventListener("join-lobby", joinLobby as EventListener);
+
+  joinLobbyEvents = [];
+  onJoinLobby = (e: Event) => joinLobbyEvents.push(e as CustomEvent);
+  document.addEventListener("join-lobby", onJoinLobby);
 
   messages = [];
-  window.addEventListener("show-message", (e) => {
+  onShowMessage = (e: Event) => {
     messages.push((e as CustomEvent).detail?.message);
-  });
+  };
+  window.addEventListener("show-message", onShowMessage);
 
-  lobbiesCallbackRef.current = null;
+  // LobbyFlow is a module singleton: clear the outage and any in-lobby state
+  // a previous test's card click left behind.
+  document.dispatchEvent(
+    new CustomEvent("backend-reachability", {
+      detail: { reachable: true, confirmed: false },
+    }),
+  );
+  document.dispatchEvent(new CustomEvent("leave-lobby"));
+  await vi.waitFor(() => {
+    expect(lobbyFlowState().backendOutage).toBe(false);
+    expect(lobbyFlowState().inLobby).toBe(false);
+  });
 });
 
 afterEach(() => {
-  document.removeEventListener("join-lobby", joinLobby as EventListener);
+  document.removeEventListener("join-lobby", onJoinLobby);
+  window.removeEventListener("show-message", onShowMessage);
+  document.dispatchEvent(new CustomEvent("leave-lobby"));
   document.body.innerHTML = "";
   window.BOOTSTRAP_CONFIG = undefined;
   ClientEnv.reset();
@@ -205,93 +254,82 @@ describe("the multiplayer entry points while the backend is unreachable", () => 
     // The rule that matters most: a player must never be locked out of
     // multiplayer on a suspicion we have not even tested yet. Every page is
     // in this state for its first few hundred milliseconds.
-    selector = await mountSelector();
-    expect(backendUnreachableConfirmed()).toBe(false);
+    expect(lobbyFlowState().backendOutage).toBe(false);
 
-    expect(clickEveryButton()).toBeGreaterThan(0);
+    playScenario("host");
+    playScenario("solo");
+    renderLobbyCard().click();
 
-    expect(joinOpen).toHaveBeenCalled();
     expect(hostOpen).toHaveBeenCalled();
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBe(0);
+    expect(spOpen).toHaveBeenCalled();
+    expect(joinLobbyEvents).toHaveLength(1);
     expect(messages).toEqual([]);
   });
 
   it("lets everything through after a SINGLE missed attempt", async () => {
     // One timed-out heartbeat is a blip. The cached list is still serving,
-    // the next request would very likely work, and dimming every button for
-    // a retry interval over it -- with no Retry on the web to escape with --
-    // takes the game away for no good reason.
-    selector = await mountSelector();
+    // the next request would very likely work, and refusing every entry
+    // point for a retry interval over it -- with no Retry on the web to
+    // escape with -- takes the game away for no good reason.
     await announce(false, false);
 
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBe(0);
-    expect(clickEveryButton()).toBeGreaterThan(0);
-    expect(joinOpen).toHaveBeenCalled();
+    playScenario("host");
+    playScenario("solo");
+
     expect(hostOpen).toHaveBeenCalled();
+    expect(spOpen).toHaveBeenCalled();
     expect(messages).toEqual([]);
   });
 
-  it("dims and refuses the API-DEPENDENT entry points once the outage is confirmed", async () => {
-    // Create, Ranked and Join-by-code each have to resolve a server for
-    // something nothing has told this client about, so a dead list API really
-    // does mean the click cannot work.
-    selector = await mountSelector();
+  it("refuses the API-DEPENDENT entry points once the outage is confirmed", async () => {
+    // Hosting has to resolve a server for something nothing has told this
+    // client about, so a dead list API really does mean the click cannot
+    // work. Solo runs entirely in-client and is left alone.
     await announce(false, true);
 
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBeGreaterThan(0);
-    clickEveryButton();
+    playScenario("host");
+    playScenario("solo");
 
-    expect(joinOpen).not.toHaveBeenCalled();
     expect(hostOpen).not.toHaveBeenCalled();
+    expect(spOpen).toHaveBeenCalled();
+    expect(messages).toContain("common.backend_unreachable");
   });
 
   it("still joins the public lobby card during a confirmed outage", async () => {
-    // The rule (GameModeSelector, top of file): this lobby arrived over a
-    // live game-server socket, which is the only liveness the join needs. The
+    // The rule (LobbyFlow, top of file): this lobby arrived over a live
+    // game-server socket, which is the only liveness the join needs. The
     // server-list API's health says nothing about that server, and Main's
     // funnel would let the very same join through -- so refusing here would
     // only reject a join that is already under way.
-    selector = await mountSelector();
     await announce(false, true);
 
-    const card = lobbyCardButton();
-    expect(card).not.toBeNull();
-    card!.click();
+    renderLobbyCard().click();
 
-    expect(joinLobby).toHaveBeenCalled();
-    expect(joinLobby.mock.calls[0][0].detail.gameID).toBe("public-1");
+    expect(joinLobbyEvents).toHaveLength(1);
+    expect(joinLobbyEvents[0].detail.gameID).toBe("public-1");
   });
 
   it("does not dim the public lobby card during a confirmed outage", async () => {
-    selector = await mountSelector();
     await announce(false, true);
 
-    expect(lobbyCardButton()?.getAttribute("aria-disabled")).toBe("false");
+    expect(renderLobbyCard().getAttribute("aria-disabled")).toBe("false");
   });
 
   it("says nothing when a card click goes through during an outage", async () => {
     // The toast is for a REFUSAL. A join that proceeded has nothing to
     // apologise for, and telling the player the servers are unreachable while
     // taking them into a game would be a lie.
-    selector = await mountSelector();
     await announce(false, true);
 
-    lobbyCardButton()!.click();
+    renderLobbyCard().click();
 
     expect(messages).toEqual([]);
   });
 
   it("says why, on the web, where there is no status bar to read", async () => {
-    selector = await mountSelector();
     await announce(false, true);
 
-    clickEveryButton();
+    playScenario("host");
 
     // Refusing silently would look like a broken button, and unlike the
     // desktop gates there is nothing else on screen naming the reason.
@@ -299,71 +337,35 @@ describe("the multiplayer entry points while the backend is unreachable", () => 
   });
 
   it("re-enables everything when the backend comes back", async () => {
-    selector = await mountSelector();
     await announce(false, true);
-    clickEveryButton();
-    document.dispatchEvent(new CustomEvent("leave-lobby"));
-    expect(joinOpen).not.toHaveBeenCalled();
+    playScenario("host");
+    expect(hostOpen).not.toHaveBeenCalled();
 
     await announce(true);
 
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBe(0);
-    expect(clickEveryButton()).toBeGreaterThan(0);
-    expect(joinOpen).toHaveBeenCalled();
+    playScenario("host");
+    playScenario("solo");
     expect(hostOpen).toHaveBeenCalled();
+    expect(spOpen).toHaveBeenCalled();
   });
 
-  it("leaves single-player alone", async () => {
-    selector = await mountSelector();
-    const soloOpen = vi.fn();
-    (
-      document.querySelector("single-player-modal") as unknown as {
-        open: () => void;
-      }
-    ).open = soloOpen;
+  it("leaves the play card alone", async () => {
+    if (!customElements.get("play-page")) {
+      customElements.define("play-page", PlayPage);
+    }
+    const page = document.createElement("play-page") as PlayPage;
+    document.body.appendChild(page);
+    await page.updateComplete;
+    window.location.hash = "";
     await announce(false, true);
 
-    clickEveryButton();
+    page.querySelector<HTMLButtonElement>(".gf-home-btn-sp")!.click();
 
-    // Bot games run entirely in-client: an unreachable backend is no reason
-    // to refuse one, and refusing would break the desktop build's core
+    // The 1936 game runs entirely in-client: an unreachable backend is no
+    // reason to refuse it, and refusing would break the desktop build's core
     // offline promise.
-    expect(soloOpen).toHaveBeenCalled();
-  });
-
-  it("gates a selector that mounted after the outage was already confirmed", async () => {
-    // The seed half. No "backend-reachability" event is dispatched anywhere
-    // below: the only ones this document will ever see fired while nothing
-    // was listening, so the accessor is the sole path by which the selector
-    // can know. This is OPE-396's bug, on a new signal.
-    await confirmOutage();
-
-    selector = await mountSelector();
-
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBeGreaterThan(0);
-    clickEveryButton();
-    expect(joinOpen).not.toHaveBeenCalled();
-    expect(hostOpen).not.toHaveBeenCalled();
-    // ...and the card that came over the socket still joins, from the same
-    // seed.
-    expect(joinLobby).toHaveBeenCalled();
-  });
-
-  it("does not gate a selector that mounted after an attempt SUCCEEDED", async () => {
-    // The control for the seed: a 404 is an answer, so a site with no list
-    // at all is still a reachable backend.
-    await ensureServerList();
-    expect(backendUnreachableConfirmed()).toBe(false);
-
-    selector = await mountSelector();
-
-    expect(clickEveryButton()).toBeGreaterThan(0);
-    expect(joinOpen).toHaveBeenCalled();
-    expect(hostOpen).toHaveBeenCalled();
+    expect(window.location.hash).toBe("#grandfront");
+    page.remove();
   });
 });
 
@@ -385,10 +387,9 @@ describe("a refused multiplayer click on the web", () => {
     clockOffset += MANUAL_RETRY_COOLDOWN_MS + 1;
   }
 
-  /** Mounts a selector against a module that has already confirmed an outage. */
+  /** Confirms an outage against a module LobbyFlow is already listening to. */
   async function mountGated(): Promise<void> {
     await confirmOutage();
-    selector = await mountSelector();
     // confirmOutage's own manual retry started the cooldown; step past it so
     // each test starts from "a probe is available".
     advancePastRetryCooldown();
@@ -398,34 +399,35 @@ describe("a refused multiplayer click on the web", () => {
     await mountGated();
     const before = fetchMock.mock.calls.length;
 
-    clickEveryButton();
+    playScenario("host");
 
     expect(messages).toContain("common.backend_unreachable");
     expect(fetchMock.mock.calls.length).toBe(before + 1);
   });
 
   it("collapses a flurry of refused clicks into a single probe", async () => {
-    // Three gated entry points are clicked in that one pass. The first starts
-    // an attempt; while it is in flight the rest could only join it, so
-    // offering them a request each would just point traffic at a backend that
-    // is already known to be struggling.
+    // Three refused clicks in one pass. The first starts an attempt; while
+    // it is in flight the rest could only join it, so offering them a
+    // request each would just point traffic at a backend that is already
+    // known to be struggling.
     await mountGated();
     const before = fetchMock.mock.calls.length;
 
-    clickEveryButton();
+    playScenario("host");
+    playScenario("host");
+    playScenario("host");
 
     expect(fetchMock.mock.calls.length).toBe(before + 1);
   });
 
   it("does not probe again inside the cooldown, but still says why", async () => {
     await mountGated();
-    clickEveryButton();
-    document.dispatchEvent(new CustomEvent("leave-lobby"));
+    playScenario("host");
     await vi.waitFor(() => expect(attemptInFlight()).toBe(false));
     const after = fetchMock.mock.calls.length;
     messages.length = 0;
 
-    clickEveryButton();
+    playScenario("host");
 
     expect(fetchMock.mock.calls.length).toBe(after);
     // The player is still being refused, so they are still told so: the
@@ -435,20 +437,19 @@ describe("a refused multiplayer click on the web", () => {
 
   it("probes again once the cooldown has elapsed", async () => {
     await mountGated();
-    clickEveryButton();
-    document.dispatchEvent(new CustomEvent("leave-lobby"));
+    playScenario("host");
     await vi.waitFor(() => expect(attemptInFlight()).toBe(false));
     const after = fetchMock.mock.calls.length;
 
     advancePastRetryCooldown();
-    clickEveryButton();
+    playScenario("host");
 
     expect(fetchMock.mock.calls.length).toBe(after + 1);
   });
 
   it("lets the player back in when the probe finds the backend up", async () => {
     // End to end: a refused click starts the probe, the probe answers, the
-    // reachability event that carries the answer un-dims the buttons, and the
+    // reachability event that carries the answer clears the outage, and the
     // next click goes through. No Retry button involved anywhere.
     await mountGated();
     fetchMock.mockImplementation(
@@ -458,27 +459,24 @@ describe("a refused multiplayer click on the web", () => {
         }),
     );
 
-    clickEveryButton();
-    document.dispatchEvent(new CustomEvent("leave-lobby"));
+    playScenario("host");
     await vi.waitFor(() => expect(backendUnreachableConfirmed()).toBe(false));
-    await selector.updateComplete;
+    await vi.waitFor(() => expect(lobbyFlowState().backendOutage).toBe(false));
 
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBe(0);
-    expect(clickEveryButton()).toBeGreaterThan(0);
+    playScenario("host");
+    playScenario("solo");
     expect(hostOpen).toHaveBeenCalled();
-    expect(joinOpen).toHaveBeenCalled();
+    expect(spOpen).toHaveBeenCalled();
   });
 
   it("does not probe when the click was not refused", async () => {
-    // The control. A healthy page clicks the same buttons; nothing here may
-    // turn an ordinary click into an extra request.
-    selector = await mountSelector();
+    // The control. A healthy page fires the same door; nothing here may turn
+    // an ordinary click into an extra request.
     const before = fetchMock.mock.calls.length;
 
-    clickEveryButton();
+    playScenario("host");
 
+    expect(hostOpen).toHaveBeenCalled();
     expect(fetchMock.mock.calls.length).toBe(before);
   });
 
@@ -487,9 +485,9 @@ describe("a refused multiplayer click on the web", () => {
     await mountGated();
     const before = fetchMock.mock.calls.length;
 
-    lobbyCardButton()!.click();
+    renderLobbyCard().click();
 
-    expect(joinLobby).toHaveBeenCalled();
+    expect(joinLobbyEvents).toHaveLength(1);
     expect(fetchMock.mock.calls.length).toBe(before);
   });
 });

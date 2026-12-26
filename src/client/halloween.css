@@ -137,29 +137,20 @@ body.halloween-theme:not(.in-game)
   position: relative;
 }
 
-/* --- Navigation Bars (Desktop & Mobile) & Homepage Footer --- */
-body.halloween-theme:not(.in-game) desktop-nav-bar nav,
-body.halloween-theme:not(.in-game) desktop-nav-bar > div,
-body.halloween-theme:not(.in-game) mobile-nav-bar,
-body.halloween-theme:not(.in-game) #sidebar-menu,
-body.halloween-theme:not(.in-game) play-page > div > div.fixed.bg-surface,
-body.halloween-theme:not(.in-game) page-footer footer {
+/* --- Homepage surfaces --- */
+body.halloween-theme:not(.in-game) play-page > div > div.fixed.bg-surface {
   background-color: var(--hw-purple-translucent) !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
 }
 
-/* Ensure all nav menu items (desktop & mobile, including Clans) highlight in Halloween orange */
-body.halloween-theme:not(.in-game) desktop-nav-bar .nav-menu-item:hover,
-body.halloween-theme:not(.in-game) desktop-nav-bar .nav-menu-item.active,
-body.halloween-theme:not(.in-game) mobile-nav-bar .nav-menu-item:hover,
-body.halloween-theme:not(.in-game) mobile-nav-bar .nav-menu-item.active {
+/* Ensure the home page's menu items (including Clans) highlight in Halloween orange */
+body.halloween-theme:not(.in-game) play-page .nav-menu-item:hover,
+body.halloween-theme:not(.in-game) play-page .nav-menu-item.active {
   color: var(--hw-orange) !important;
   filter: drop-shadow(0 0 16px rgba(234, 112, 8, 0.45)) !important;
 }
 
-/* Nav Bar Logo Image (Blue -> Orange with Jack-o'-Lantern candlelight flicker) */
-body.halloween-theme:not(.in-game) desktop-nav-bar img[src*="OpenFrontLogo"],
-body.halloween-theme:not(.in-game) mobile-nav-bar img[src*="OpenFrontLogo"],
+/* Logo Image (Blue -> Orange with Jack-o'-Lantern candlelight flicker) */
 body.halloween-theme:not(.in-game)
   play-page
   div.fixed
@@ -572,14 +563,6 @@ body.halloween-theme:not(.in-game)
   }
 }
 
-:where(:root.reduce-motion)
-  body.halloween-theme:not(.in-game)
-  desktop-nav-bar
-  img[src*="OpenFrontLogo"],
-:where(:root.reduce-motion)
-  body.halloween-theme:not(.in-game)
-  mobile-nav-bar
-  img[src*="OpenFrontLogo"],
 :where(:root.reduce-motion)
   body.halloween-theme:not(.in-game)
   play-page

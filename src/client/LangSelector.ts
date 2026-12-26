@@ -128,8 +128,8 @@ export class LangSelector extends LitElement {
 
     // Populate the bundled English fallback synchronously so components
     // rendering before a non-English locale finishes fetching never flash raw keys.
-    // Keep currentLang at "en" until translations arrive so listeners like
-    // UsernameInput re-validate once the target locale is actually loaded.
+    // Keep currentLang at "en" until translations arrive, so nothing renders
+    // against the wrong locale.
     const bundledEn = this.languageCache.get("en") ?? flattenTranslations(en);
     this.languageCache.set("en", bundledEn);
     this.defaultTranslations = bundledEn;
@@ -270,14 +270,11 @@ export class LangSelector extends LitElement {
       "replay-panel",
       "help-modal",
       "settings-modal",
-      "username-input",
-      "game-mode-selector",
       "graphics-preset-selector",
       "user-setting",
       "o-modal",
       "o-button",
       "inventory-boosters",
-      "home-xp-booster",
       "inventory-modal",
       "store-modal",
       "sale-banner",
@@ -309,8 +306,6 @@ export class LangSelector extends LitElement {
       "token-login",
       "tribes-panel",
       "steam-wishlist",
-      "steam-wishlist-button",
-      "streaming-now",
       "tutorial-panel",
       // Re-sends its strings to the clan map frame.
       "clan-map-view",

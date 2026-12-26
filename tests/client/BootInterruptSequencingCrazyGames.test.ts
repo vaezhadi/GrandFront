@@ -1,5 +1,4 @@
 import {
-  afterAll,
   afterEach,
   beforeAll,
   beforeEach,
@@ -9,11 +8,10 @@ import {
   vi,
 } from "vitest";
 
-// The CrazyGames half of BootInterruptSequencing.test.ts. Its own file because
-// <username-input> reads the environment once at construction and never
-// removes its document listener, so one process cannot hold both an
-// on-CrazyGames and an off-CrazyGames instance without them answering the same
-// dispatch.
+// The CrazyGames half of BootInterruptSequencing.test.ts. Its own file
+// because the player-name tracking registers its document listener once for
+// the page's lifetime: one process cannot hold both an on-CrazyGames and an
+// off-CrazyGames tracking without them answering the same dispatch.
 const { onCrazyGames, showInGameAlert, translations } = vi.hoisted(() => ({
   onCrazyGames: { value: true },
   showInGameAlert: vi.fn(async (_message: string) => true),
@@ -30,6 +28,17 @@ vi.mock("../../src/client/Utils", () => ({
     translations.loaded ? `t(${key})${vars ? JSON.stringify(vars) : ""}` : key,
   showToast: vi.fn(),
 }));
+vi.mock("../../src/client/Translate", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../../src/client/Translate")>();
+  return {
+    ...actual,
+    translateText: (key: string, vars?: Record<string, unknown>) =>
+      translations.loaded
+        ? `t(${key})${vars ? JSON.stringify(vars) : ""}`
+        : key,
+  };
+});
 vi.mock("../../src/client/CrazyGamesSDK", () => ({
   crazyGamesSDK: {
     isOnCrazyGames: () => onCrazyGames.value,
@@ -48,8 +57,10 @@ import {
   runBootInterrupt,
   type BootInterruptPorts,
 } from "../../src/client/BootInterrupts";
-import { LAPSE_NOTICE_KEY } from "../../src/client/PlayerName";
-import { UsernameInput } from "../../src/client/UsernameInput";
+import {
+  initPlayerNameTracking,
+  LAPSE_NOTICE_KEY,
+} from "../../src/client/PlayerName";
 
 // Lapsed, still inside the grace window, and holding unclaimed rewards — the
 // pair that collides.
@@ -69,8 +80,6 @@ function lapsedWithRewards(): UserMeResponse {
 }
 
 describe("boot sequencing on CrazyGames", () => {
-  let el: UsernameInput;
-
   // Main's onUserMe, reduced to the parts that decide which interrupt wins.
   // Kept in the same order as Main.ts: snapshot, dispatch, compare, sequence.
   async function boot(userMe: UserMeResponse) {
@@ -89,8 +98,6 @@ describe("boot sequencing on CrazyGames", () => {
       },
       () => localStorage.getItem(LAPSE_NOTICE_KEY),
     );
-    await el.updateComplete;
-
     const calls = { navigated: [] as string[], rewardsOpened: 0 };
     const ports: BootInterruptPorts = {
       translate: (key) => `t(${key})`,
@@ -149,21 +156,13 @@ describe("boot sequencing on CrazyGames", () => {
     return { interrupt, ...calls };
   }
 
-  // Exactly ONE element for the whole file. <username-input> registers its
-  // userMeResponse listener on `document` and never removes it, so a detached
-  // instance still announces — a second element would answer the dispatch
-  // alongside this one and write the marker under it.
-  beforeAll(async () => {
-    if (!customElements.get("username-input")) {
-      customElements.define("username-input", UsernameInput);
-    }
-    el = document.createElement("username-input") as UsernameInput;
-    document.body.appendChild(el);
-    await el.updateComplete;
-  });
-
-  afterAll(() => {
-    el?.remove();
+  // Exactly ONE tracking init for the whole file: it registers its
+  // userMeResponse listener on `document` for the page's lifetime, so a
+  // second one would answer the dispatch alongside this one and write the
+  // marker under it. (initPlayerNameTracking is itself once-only, exactly
+  // as the element's single registration was.)
+  beforeAll(() => {
+    initPlayerNameTracking();
   });
 
   beforeEach(() => {
@@ -176,7 +175,7 @@ describe("boot sequencing on CrazyGames", () => {
     localStorage.clear();
   });
 
-  // announceLapse returns before writing anything on CrazyGames, so nothing
+  // The lapse announcement returns before writing anything on CrazyGames, so nothing
   // was said. Inferring "shown" from the marker snapshot alone would have the
   // sequencer stand aside for a dialog that never opened, and the rewards
   // popup would be suppressed on every boot for the whole grace period.

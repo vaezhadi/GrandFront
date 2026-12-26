@@ -33,6 +33,7 @@ import {
 } from "../../Utils";
 import { GameView } from "../../view";
 import type { PlayerView } from "../../view/PlayerView";
+import { scenarioIcon } from "../grandfront/Icons";
 import { TutorialHighlight, TutorialHighlightEvent } from "../Tutorial";
 
 /** Why a unit can or cannot be picked: no gold for it, or something it needs is missing. */
@@ -1002,15 +1003,27 @@ export class UnitDisplay extends LitElement implements Controller {
                   : COLUMNS.countOnly
             }"
           >
-            <of-icon
-              name=${icon}
-              size="20"
-              class="${ICON} ${ICON_STATE[state]} ${
-                hotkey
-                  ? `${ICON_KEYED} ${state === "locked" ? ICON_CROWDED : ""}`
-                  : KEYLESS[state === "locked" ? "locked" : "open"]
-              }"
-            ></of-icon>
+            ${
+              // A 1936 game draws the build bar in its own icon set.
+              scenarioIcon(icon, 20) === null
+                ? html`<of-icon
+                    name=${icon}
+                    size="20"
+                    class="${ICON} ${ICON_STATE[state]} ${
+                      hotkey
+                        ? `${ICON_KEYED} ${state === "locked" ? ICON_CROWDED : ""}`
+                        : KEYLESS[state === "locked" ? "locked" : "open"]
+                    }"
+                  ></of-icon>`
+                : html`<span
+                    class="${ICON} ${ICON_STATE[state]} ${
+                      hotkey
+                        ? `${ICON_KEYED} ${state === "locked" ? ICON_CROWDED : ""}`
+                        : KEYLESS[state === "locked" ? "locked" : "open"]
+                    }"
+                    >${scenarioIcon(icon, 20)}</span
+                  >`
+            }
             ${
               hotkey
                 ? html`<span

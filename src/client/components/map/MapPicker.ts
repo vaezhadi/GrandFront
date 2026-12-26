@@ -42,7 +42,8 @@ function mapsInCategory(category: MapCategory): MapInfo[] {
 
 @customElement("map-picker")
 export class MapPicker extends LitElement {
-  @property({ type: String }) selectedMap: GameMapId = GameMapType.World;
+  @property({ type: String }) selectedMap: GameMapId =
+    GameMapType.GiantWorldMap;
   @property({ type: Boolean }) useRandomMap = false;
   @property({ type: Boolean }) showMedals = false;
   @property({ type: Boolean }) randomMapDivider = false;

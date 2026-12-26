@@ -71,7 +71,7 @@ export function testGameConfig(
   overrides: Partial<GameConfig> = {},
 ): GameConfig {
   return {
-    gameMap: GameMapType.World,
+    gameMap: GameMapType.GiantWorldMap,
     gameMapSize: GameMapSize.Normal,
     difficulty: Difficulty.Medium,
     gameType: GameType.Private,

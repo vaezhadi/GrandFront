@@ -1,0 +1,46 @@
+{
+  "sources": [
+    "Gemini_Generated_Image_31099b118d5163fa.jpeg",
+    "Gemini_Generated_Image_ea705e02de764131.png",
+    "Gemini_Generated_Image_968938b8137d4315.png"
+  ],
+  "outputs": {
+    "stage.webp": {
+      "px": [1344, 756]
+    },
+    "single-player.webp": {
+      "px": [603, 190]
+    },
+    "multiplayer.webp": {
+      "px": [603, 190]
+    },
+    "coming-soon.webp": {
+      "source_bbox_px": [765, 173, 1233, 393],
+      "output_px": [484, 235]
+    }
+  },
+  "template_px": [1344, 756],
+  "template_geometry_px": {
+    "single_player": [410, 654, 660, 727],
+    "multiplayer": [681, 654, 931, 727]
+  },
+  "css_pct": {
+    "single_player": {
+      "left_pct": 30.283,
+      "top_pct": 86.243,
+      "width_pct": 19.048,
+      "height_pct": 10.185
+    },
+    "multiplayer": {
+      "left_pct": 50.446,
+      "top_pct": 86.243,
+      "width_pct": 19.048,
+      "height_pct": 10.185
+    },
+    "coming_soon_in_multiplayer": {
+      "left_pct": 58.59,
+      "top_pct": -20.78,
+      "width_pct": 53.12
+    }
+  }
+}

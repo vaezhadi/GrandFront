@@ -171,6 +171,7 @@ export class FrameNormalizer {
         // A nation's flag comes on its first update. Players' own
         // cosmetics are in the game start info.
         if (pu.nationFlag) info.flag = `/flags/${pu.nationFlag}.svg`;
+        if (pu.nationColor) info.nationColor = pu.nationColor;
         newPlayers.push(info);
         touched.add(state.smallID);
       } else {

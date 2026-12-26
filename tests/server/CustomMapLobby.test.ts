@@ -70,7 +70,7 @@ describe("custom-map lobbies", () => {
     const game = makeGame({
       config: {
         gameType: GameType.Private,
-        gameMap: GameMapType.Europe,
+        gameMap: GameMapType.GiantWorldMap,
         gameMapSize: GameMapSize.Compact,
         gameMode: GameMode.Team,
         playerTeams: 2,
@@ -147,7 +147,7 @@ describe("custom-map lobbies", () => {
     const player = makeClient({ clientID: cid("p2"), scenarioEditor: true });
     game.joinClient(player);
     expect(setMap(game, player, PICK)).toBe(403);
-    expect(game.gameConfig.gameMap).toBe(GameMapType.Europe);
+    expect(game.gameConfig.gameMap).toBe(GameMapType.GiantWorldMap);
     expect(game.gameConfig.customMap).toBeUndefined();
   });
 
@@ -159,7 +159,7 @@ describe("custom-map lobbies", () => {
     expect(game.gameConfig.customMap?.version).toBe(3);
 
     expect(setMap(game, host, null)).toBe(200);
-    expect(game.gameConfig.gameMap).toBe(GameMapType.Europe);
+    expect(game.gameConfig.gameMap).toBe(GameMapType.GiantWorldMap);
     expect(game.gameConfig.customMap).toBeUndefined();
     expect(game.gameConfig.gameMapSize).toBe(GameMapSize.Compact);
   });
@@ -174,8 +174,8 @@ describe("custom-map lobbies", () => {
     expect(game.gameConfig.gameMap).toBe(CustomGameMap);
     expect(game.gameConfig.bots).toBe(7);
 
-    expect(update(game, { gameMap: GameMapType.World })).toBe(200);
-    expect(game.gameConfig.gameMap).toBe(GameMapType.World);
+    expect(update(game, { gameMap: GameMapType.GiantWorldMap })).toBe(200);
+    expect(game.gameConfig.gameMap).toBe(GameMapType.GiantWorldMap);
     expect(game.gameConfig.customMap).toBeUndefined();
   });
 
@@ -202,7 +202,7 @@ describe("custom-map lobbies", () => {
     // customMap isn't among the keys a patch copies.
     expect(update(game, { customMap: MAP })).toBe(200);
     expect(game.gameConfig.customMap).toBeUndefined();
-    expect(game.gameConfig.gameMap).toBe(GameMapType.Europe);
+    expect(game.gameConfig.gameMap).toBe(GameMapType.GiantWorldMap);
     // And a patch names only stock maps.
     expect(
       IntentSchema.safeParse({
@@ -229,7 +229,7 @@ describe("custom-map lobbies", () => {
 
     // Clearing the scenario gives back the stock map, not the custom one.
     expect(setScenario(game, null)).toBe(200);
-    expect(game.gameConfig.gameMap).toBe(GameMapType.Europe);
+    expect(game.gameConfig.gameMap).toBe(GameMapType.GiantWorldMap);
     expect(game.gameConfig.customMap).toBeUndefined();
   });
 

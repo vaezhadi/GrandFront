@@ -1,5 +1,6 @@
 import { GameMap } from "@openfront/engine-api/game/GameMap";
 import {
+  type GameMapId,
   Nation,
   TeamGameSpawnAreas,
 } from "@openfront/engine-api/game/GameTypes";
@@ -197,8 +198,10 @@ export function snapshotGameData(game: Game, opts: SnapshotOptions = {}): Root {
     gitCommit: opts.gitCommit ?? "",
     gameID: opts.gameID ?? null,
     tick: g.ticks(),
-    // Canonical (schema) key order, which is what a restored game holds.
-    gameConfig: GameConfigSchema.parse(g.config().gameConfig()),
+    // Canonical (schema) key order, which is what a restored game holds. Read
+    // back leniently so a game restored from a save on a since-removed map can
+    // be saved again on that same map, as it was.
+    gameConfig: SnapshotGameConfigSchema.parse(g.config().gameConfig()),
     game: gameState,
     map: w.versioned(GameMapSnapshot, (g.map() as GameMapImpl).snapshot()),
     miniMap: w.versioned(
@@ -216,6 +219,20 @@ export function snapshotGameData(game: Game, opts: SnapshotOptions = {}): Root {
     execs,
   };
 }
+
+/**
+ * A snapshot's config, which names the map the game was played on. Maps come
+ * and go: a save made on a map this build no longer ships must still read back
+ * — listed with its map's name, and restored onto files labelled with that name
+ * — rather than fail as an unreadable snapshot. Loading those files is what
+ * fails, with "Unknown map: <name>", in the layer that fetches them.
+ */
+const SnapshotGameConfigSchema = GameConfigSchema.extend({
+  gameMap: z
+    .string()
+    .min(1)
+    .transform((name) => name as GameMapId),
+});
 
 function decodeRoot(bytes: Uint8Array): Root {
   let raw: unknown;
@@ -290,7 +307,7 @@ export function readSnapshotHeader(bytes: Uint8Array): SnapshotHeader {
     gitCommit: root.gitCommit,
     gameID: root.gameID,
     tick: root.tick,
-    gameConfig: GameConfigSchema.parse(root.gameConfig),
+    gameConfig: SnapshotGameConfigSchema.parse(root.gameConfig),
     humans,
     players,
     nations: state.nations.map((n) => headerPlayer(n.playerInfo)),
@@ -330,7 +347,7 @@ export function restoreGame(bytes: Uint8Array, deps: RestoreDeps): Game {
 
 function restoreGameOnMap(bytes: Uint8Array, deps: RestoreDeps): Game {
   const root = decodeRoot(bytes);
-  const gameConfig = GameConfigSchema.parse(root.gameConfig);
+  const gameConfig = SnapshotGameConfigSchema.parse(root.gameConfig);
   const config = deps.config(gameConfig);
 
   const state = readVersioned(GameSnapshot, root.game);

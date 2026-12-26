@@ -153,7 +153,7 @@ describe("Profile Games stats navigation", () => {
     const game = await setup(
       "world",
       {
-        gameMap: GameMapType.World,
+        gameMap: GameMapType.GiantWorldMap,
         gameMode: GameMode.FFA,
         gameType: GameType.Public,
       },

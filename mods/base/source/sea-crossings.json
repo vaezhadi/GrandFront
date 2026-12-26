@@ -1,0 +1,351 @@
+{
+  "about": "Named sea links between regions. A pair listed here is linked by sea even if the regions also touch on the map. The generator adds the narrow straits that are missing, and whatever else it takes to reach every region.",
+  "crossings": [
+    {
+      "name": "English Channel",
+      "links": [
+        ["southern_england", "picardy"],
+        ["southern_england", "normandy"],
+        ["southern_england", "brittany"]
+      ]
+    },
+    {
+      "name": "North Sea",
+      "links": [
+        ["southern_england", "belgium"],
+        ["southern_england", "netherlands"],
+        ["scotland", "southern_norway"],
+        ["northern_england", "jutland"]
+      ]
+    },
+    {
+      "name": "Irish Sea",
+      "links": [
+        ["northern_ireland", "scotland"],
+        ["ireland", "midlands"]
+      ]
+    },
+    {
+      "name": "Danish Straits",
+      "links": [
+        ["jutland", "zealand"],
+        ["zealand", "gotaland"]
+      ]
+    },
+    { "name": "Skagerrak", "links": [["jutland", "southern_norway"]] },
+    { "name": "Gulf of Finland", "links": [["southern_finland", "estonia"]] },
+    {
+      "name": "Baltic Sea",
+      "links": [
+        ["gotaland", "pomerania"],
+        ["gotaland", "southern_finland"],
+        ["gotaland", "latvia"],
+        ["gotaland", "danzig"]
+      ]
+    },
+    {
+      "name": "GIUK Gap",
+      "links": [
+        ["scotland", "iceland"],
+        ["iceland", "greenland"]
+      ]
+    },
+    {
+      "name": "Barents Sea",
+      "links": [
+        ["northern_norway", "svalbard"],
+        ["novaya_zemlya", "arkhangelsk"]
+      ]
+    },
+    {
+      "name": "Strait of Gibraltar",
+      "links": [["andalusia", "spanish_morocco"]]
+    },
+    {
+      "name": "Western Mediterranean",
+      "links": [
+        ["provence", "algiers"],
+        ["provence", "corsica"],
+        ["corsica", "tuscany"],
+        ["corsica", "sardinia"],
+        ["balearic_islands", "valencia"],
+        ["balearic_islands", "catalonia"],
+        ["balearic_islands", "algiers"],
+        ["balearic_islands", "sardinia"]
+      ]
+    },
+    {
+      "name": "Tyrrhenian Sea",
+      "links": [
+        ["sardinia", "latium"],
+        ["sicily", "campania"]
+      ]
+    },
+    { "name": "Strait of Messina", "links": [["sicily", "apulia"]] },
+    {
+      "name": "Strait of Sicily",
+      "links": [
+        ["sicily", "tunisia"],
+        ["sicily", "tripolitania"],
+        ["sardinia", "tunisia"]
+      ]
+    },
+    {
+      "name": "Strait of Otranto",
+      "links": [
+        ["apulia", "albania"],
+        ["apulia", "central_greece"]
+      ]
+    },
+    {
+      "name": "Aegean Sea",
+      "links": [
+        ["central_greece", "ionia"],
+        ["crete", "peloponnese"],
+        ["crete", "ionia"]
+      ]
+    },
+    {
+      "name": "Libyan Sea",
+      "links": [
+        ["crete", "cyrenaica"],
+        ["crete", "lower_egypt"]
+      ]
+    },
+    {
+      "name": "Levantine Sea",
+      "links": [
+        ["cyprus", "central_anatolia"],
+        ["cyprus", "syria"],
+        ["cyprus", "lower_egypt"],
+        ["cyprus", "palestine"]
+      ]
+    },
+    {
+      "name": "Bosporus and Dardanelles",
+      "links": [["east_thrace", "bithynia"]]
+    },
+    {
+      "name": "Black Sea",
+      "links": [
+        ["crimea", "odessa"],
+        ["crimea", "dobruja"],
+        ["crimea", "central_anatolia"]
+      ]
+    },
+    { "name": "Kerch Strait", "links": [["crimea", "kuban"]] },
+    { "name": "Caspian Sea", "links": [["azerbaijan", "turkmenistan"]] },
+    {
+      "name": "Red Sea",
+      "links": [
+        ["upper_egypt", "hejaz"],
+        ["khartoum", "hejaz"],
+        ["eritrea", "asir"]
+      ]
+    },
+    {
+      "name": "Bab-el-Mandeb",
+      "links": [
+        ["eritrea", "yemen"],
+        ["french_somaliland", "yemen"],
+        ["french_somaliland", "aden"]
+      ]
+    },
+    { "name": "Gulf of Aden", "links": [["british_somaliland", "aden"]] },
+    {
+      "name": "Strait of Hormuz",
+      "links": [
+        ["fars", "trucial_coast"],
+        ["kerman", "oman"]
+      ]
+    },
+    {
+      "name": "Arabian Sea",
+      "links": [
+        ["baluchistan", "oman"],
+        ["bombay", "aden"]
+      ]
+    },
+    { "name": "Palk Strait", "links": [["madras", "ceylon"]] },
+    {
+      "name": "Bay of Bengal",
+      "links": [
+        ["madras", "lower_burma"],
+        ["bengal", "lower_burma"]
+      ]
+    },
+    {
+      "name": "Strait of Malacca",
+      "links": [
+        ["malaya", "north_sumatra"],
+        ["malaya", "south_sumatra"]
+      ]
+    },
+    { "name": "Sunda Strait", "links": [["south_sumatra", "java"]] },
+    {
+      "name": "Java Sea",
+      "links": [
+        ["java", "dutch_borneo"],
+        ["java", "lesser_sundas"]
+      ]
+    },
+    { "name": "Makassar Strait", "links": [["dutch_borneo", "celebes"]] },
+    {
+      "name": "Banda Sea",
+      "links": [
+        ["celebes", "moluccas"],
+        ["moluccas", "dutch_new_guinea"],
+        ["moluccas", "portuguese_timor"],
+        ["celebes", "lesser_sundas"]
+      ]
+    },
+    {
+      "name": "Timor Sea",
+      "links": [
+        ["portuguese_timor", "northern_territory"],
+        ["lesser_sundas", "kimberley"]
+      ]
+    },
+    { "name": "Torres Strait", "links": [["papua", "queensland"]] },
+    {
+      "name": "South China Sea",
+      "links": [
+        ["british_borneo", "malaya"],
+        ["british_borneo", "cochinchina"],
+        ["luzon", "annam"],
+        ["luzon", "guangdong"]
+      ]
+    },
+    {
+      "name": "Sulu Sea",
+      "links": [
+        ["british_borneo", "mindanao"],
+        ["british_borneo", "visayas"],
+        ["luzon", "visayas"],
+        ["visayas", "mindanao"]
+      ]
+    },
+    { "name": "Celebes Sea", "links": [["celebes", "mindanao"]] },
+    { "name": "Luzon Strait", "links": [["luzon", "formosa"]] },
+    { "name": "Taiwan Strait", "links": [["fujian", "formosa"]] },
+    {
+      "name": "East China Sea",
+      "links": [
+        ["jiangsu", "kyushu"],
+        ["formosa", "kyushu"]
+      ]
+    },
+    {
+      "name": "Yellow Sea",
+      "links": [
+        ["shandong", "southern_korea"],
+        ["shandong", "fengtian"]
+      ]
+    },
+    {
+      "name": "Korea Strait",
+      "links": [
+        ["southern_korea", "kyushu"],
+        ["southern_korea", "kansai"]
+      ]
+    },
+    {
+      "name": "Sea of Japan",
+      "links": [
+        ["primorye", "hokkaido"],
+        ["primorye", "tohoku"]
+      ]
+    },
+    { "name": "Kanmon Straits", "links": [["kyushu", "kansai"]] },
+    {
+      "name": "Seto Inland Sea",
+      "links": [
+        ["shikoku", "kansai"],
+        ["shikoku", "kyushu"]
+      ]
+    },
+    { "name": "Tsugaru Strait", "links": [["tohoku", "hokkaido"]] },
+    { "name": "La Pérouse Strait", "links": [["hokkaido", "karafuto"]] },
+    {
+      "name": "Strait of Tartary",
+      "links": [
+        ["north_sakhalin", "amur"],
+        ["karafuto", "primorye"]
+      ]
+    },
+    { "name": "Kuril chain", "links": [["hokkaido", "kamchatka"]] },
+    { "name": "Bering Strait", "links": [["chukotka", "alaska"]] },
+    {
+      "name": "Pacific sea lanes",
+      "links": [
+        ["hawaii", "northern_california"],
+        ["hawaii", "southern_california"],
+        ["hawaii", "kanto"],
+        ["hawaii", "alaska"],
+        ["hawaii", "fiji"],
+        ["hawaii", "luzon"],
+        ["fiji", "north_island"]
+      ]
+    },
+    {
+      "name": "Coral Sea",
+      "links": [
+        ["queensland", "new_caledonia"],
+        ["new_caledonia", "new_hebrides"],
+        ["new_hebrides", "fiji"],
+        ["new_hebrides", "solomon_islands"],
+        ["solomon_islands", "new_britain"],
+        ["new_britain", "papua"]
+      ]
+    },
+    {
+      "name": "Tasman Sea",
+      "links": [
+        ["new_south_wales", "north_island"],
+        ["tasmania", "south_island"]
+      ]
+    },
+    { "name": "Bass Strait", "links": [["victoria", "tasmania"]] },
+    { "name": "Cook Strait", "links": [["north_island", "south_island"]] },
+    { "name": "Mozambique Channel", "links": [["nampula", "madagascar"]] },
+    { "name": "Mascarenes", "links": [["madagascar", "mauritius"]] },
+    {
+      "name": "Moroccan coast",
+      "links": [
+        ["canary_islands", "spanish_sahara"],
+        ["canary_islands", "morocco"],
+        ["canary_islands", "andalusia"]
+      ]
+    },
+    { "name": "Atlantic Narrows", "links": [["pernambuco", "senegal"]] },
+    {
+      "name": "North Atlantic",
+      "links": [
+        ["newfoundland", "ireland"],
+        ["newfoundland", "greenland"]
+      ]
+    },
+    { "name": "Strait of Belle Isle", "links": [["newfoundland", "labrador"]] },
+    { "name": "Cabot Strait", "links": [["newfoundland", "maritimes"]] },
+    { "name": "Davis Strait", "links": [["greenland", "baffin_island"]] },
+    { "name": "Nares Strait", "links": [["greenland", "ellesmere_island"]] },
+    { "name": "Hudson Strait", "links": [["baffin_island", "ungava"]] },
+    { "name": "Straits of Florida", "links": [["florida", "cuba"]] },
+    { "name": "Yucatán Channel", "links": [["yucatan", "cuba"]] },
+    { "name": "Windward Passage", "links": [["cuba", "haiti"]] },
+    {
+      "name": "Jamaica Channel",
+      "links": [
+        ["jamaica", "haiti"],
+        ["jamaica", "cuba"]
+      ]
+    },
+    {
+      "name": "Mona Passage",
+      "links": [["dominican_republic", "puerto_rico"]]
+    },
+    { "name": "Lesser Antilles", "links": [["puerto_rico", "trinidad"]] },
+    { "name": "Dragon's Mouths", "links": [["trinidad", "guayana"]] },
+    { "name": "Falkland Sound", "links": [["falkland_islands", "patagonia"]] }
+  ]
+}

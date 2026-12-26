@@ -17,6 +17,8 @@ export class ReplayCamera {
   zoom = 1;
   /** Where goTo() is heading, until it gets there or the user moves. */
   private target: { x: number; y: number } | null = null;
+  /** Whether fitIfUnset has done its one fit. */
+  private fitted = false;
 
   constructor(
     private readonly mapWidth: number,
@@ -35,6 +37,16 @@ export class ReplayCamera {
     this.zoom = this.clamp(
       Math.min(viewWidth / this.mapWidth, viewHeight / this.mapHeight) * 0.9,
     );
+  }
+
+  /**
+   * Fit the map in view the first time the view has a size, and never again:
+   * a player who has zoomed in keeps their view.
+   */
+  fitIfUnset(viewWidth: number, viewHeight: number): void {
+    if (this.fitted || viewWidth <= 0 || viewHeight <= 0) return;
+    this.fitted = true;
+    this.fit(viewWidth, viewHeight);
   }
 
   /** Move by a screen distance in CSS px, so the map follows the pointer. */

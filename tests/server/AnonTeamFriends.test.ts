@@ -393,16 +393,17 @@ describe("anonymizeNames, Team mode, and myFriends privacy", () => {
   });
 
   it("aligns Public Compact nation scaling via nationCountForGame during overflow conversion and team assignment", () => {
-    // World has defaultNationCount = 70.
-    // On Public + Compact, compactMapNationCount(70) = floor(70 * 0.25) = 17.
-    // With 19 clan players and playerTeams = 2:
-    // totalPlayers = 19 + 17 = 36 -> maxTeamSize = ceil(36 / 2) = 18.
-    // So the 19th clan player overflows 18 and is converted to spectator!
-    // (Without compact scaling, 19 + 70 = 89 -> maxTeamSize = 45 -> none converted.)
+    // GiantWorldMap has defaultNationCount = 107.
+    // On Public + Compact, compactMapNationCount(107) = floor(107 * 0.25) = 26.
+    // With 28 clan players and playerTeams = 2:
+    // totalPlayers = 28 + 26 = 54 -> maxTeamSize = ceil(54 / 2) = 27.
+    // So the 28th clan player overflows 27 and is converted to spectator!
+    // (Without compact scaling, 28 + 107 = 135 -> maxTeamSize = 68 -> none
+    // converted.)
     const game = makeGame({
       config: {
         gameType: GameType.Public,
-        gameMap: GameMapType.World,
+        gameMap: GameMapType.GiantWorldMap,
         gameMapSize: GameMapSize.Compact,
         gameMode: GameMode.Team,
         playerTeams: 2,
@@ -410,7 +411,7 @@ describe("anonymizeNames, Team mode, and myFriends privacy", () => {
         anonymizeNames: true,
       },
     });
-    const clan = Array.from({ length: 19 }, (_, i) =>
+    const clan = Array.from({ length: 28 }, (_, i) =>
       makeClient({
         clientID: cid(`pc${String(i).padStart(2, "0")}`),
         clanTag: "COMP",
@@ -420,8 +421,8 @@ describe("anonymizeNames, Team mode, and myFriends privacy", () => {
     for (const c of clan) game.joinClient(c);
     startGame(game);
 
-    expect(clan.slice(0, 18).every((c) => !c.spectator)).toBe(true);
-    expect(clan[18].spectator).toBe(true);
+    expect(clan.slice(0, 27).every((c) => !c.spectator)).toBe(true);
+    expect(clan[27].spectator).toBe(true);
   });
 
   it("partially-pinned matchmakingTeams lobby resolves unpinned friends/clans into teamIndex and keeps replayWinner wireGameStartInfo stripped", async () => {

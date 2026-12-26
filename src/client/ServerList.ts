@@ -279,7 +279,7 @@ export function attemptInFlight(): boolean {
  * the API, rather than be swallowed.
  *
  * For callers that have no button of their own to disable -- the web's
- * refused multiplayer click (GameModeSelector.reportMultiplayerRefusal),
+ * refused multiplayer click (LobbyFlow.reportMultiplayerRefusal),
  * which is the web's stand-in for the desktop status bar's Retry. The bar
  * renders its own disabled state from the same two conditions, so the two
  * affordances share one policy and one clock:
@@ -588,7 +588,7 @@ export async function ensureServerList(): Promise<ServerListStatus> {
  * Try the API again right now, at the player's request (OPE-439). Three
  * callers: the Retry on the desktop status bar's offline state, and --
  * because the web has no such bar -- a refused multiplayer click on the web,
- * which doubles as that press (GameModeSelector.reportMultiplayerRefusal),
+ * which doubles as that press (LobbyFlow.reportMultiplayerRefusal),
  * both gating themselves on manualRetryAvailable()'s policy first; and the
  * desktop session Retry (DesktopSessionRecovery), which gates on nothing
  * here and relies on its own in-flight latch plus the floor below.
@@ -796,7 +796,7 @@ function randomIndex(count: number): number {
  * because someone else owns which version they are on:
  *
  * - the desktop shell: its updater owns that, and reloading would only
- *   re-run the same local overlay (GameModeSelector.handleUpdateAvailable
+ *   re-run the same local overlay (LobbyFlow.handleLobbyUpdateAvailable
  *   refuses it too);
  * - a replay shell: replay.<domain> serves the build a record was made on,
  *   so being behind is the point. Skipped here as well as in

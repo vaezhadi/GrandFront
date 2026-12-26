@@ -5,7 +5,7 @@
 // the TEMPORARY#### rename prompt, the unclaimed-name prompt this module adds,
 // the reservation lapse notice, and the unclaimed-rewards popup. Main.ts
 // resolved the first two against each other with a bare `return` and the third
-// did not participate at all — it fires from inside <username-input>, on its
+// did not participate at all — it fires from the player-name tracking (PlayerName.ts), on its
 // own listener, and neither side could see the other. Two overlays on one boot
 // was a matter of which states happened not to co-occur.
 //
@@ -206,15 +206,15 @@ function updatePending(update: DesktopUpdateState | null): boolean {
  * obvious from the call site:
  *
  * 1. `markerBefore` is a snapshot taken before the getUserMe() await, NOT read
- *    here. <username-input> calls getUserMe() from connectedCallback ahead of
- *    Main’s auth-gated call and both share the one in-flight promise, so its
- *    .then — and the marker write inside announceLapse — can already have run
- *    by the time this is called. Reading it here would always answer "already
+ *    here. The player-name tracking runs ahead of Main’s auth-gated call on
+ *    the same in-flight promise, so its userMeResponse listener — and the
+ *    marker write inside the lapse announcement — can already have run by
+ *    the time this is called. Reading it here would always answer "already
  *    shown". That is why it is a parameter and not a `readMarker()` call.
- * 2. The comparison happens AFTER the dispatch, which is what gives
- *    <username-input> the chance to announce.
+ * 2. The comparison happens AFTER the dispatch, which is what gives the
+ *    player-name tracking the chance to announce.
  * 3. Still due afterwards means nothing was written, so nothing was said.
- *    announceLapse bails without writing on a portal and when the
+ *    the lapse announcement bails without writing on a portal and when the
  *    translation files have not landed, and a notice that never opened must
  *    not make the sequencer stand aside for it.
  */
@@ -832,7 +832,7 @@ function formatGrantDate(iso: string | Date): string {
  * record written on opening spends a showing nobody saw: one of three for the
  * claim prompt, the only one for the grant notices.
  *
- * `lapse-notice` is deliberately a no-op: <username-input> owns that alert and
+ * `lapse-notice` is deliberately a no-op: the player-name tracking owns that alert and
  * has already shown it. It appears in the ordering so that naming it here is
  * what stops anything else opening on the same boot.
  */

@@ -21,6 +21,24 @@ import overlayVertSrc from "../shaders/map-overlay/overlay.vert.glsl?raw";
 import territoryFragSrc from "../shaders/map-overlay/territory.frag.glsl?raw";
 import { TileScatterPass } from "./TileScatterPass";
 
+/**
+ * Pending drip tiles at or below which a frame uploads them all at once
+ * instead of draining one bucket. Battle captures are small deltas
+ * (hundreds to thousands of tiles), and a captured tile must take its new
+ * owner's colour immediately — waiting out the bucket round-robin leaves
+ * freshly taken land showing the previous owner's colour for several
+ * frames. Massive updates (spawn, nukes, scenario starts) still stagger.
+ */
+export const TILE_FLUSH_ALL_THRESHOLD = 16384;
+
+/** Whether this frame should flush every drip bucket (see above). */
+export function shouldFlushAllDripBuckets(
+  pendingTiles: number,
+  inSpawnPhase: boolean,
+): boolean {
+  return inSpawnPhase || pendingTiles <= TILE_FLUSH_ALL_THRESHOLD;
+}
+
 export class TerritoryPass {
   private gl: WebGL2RenderingContext;
   private settings: RenderSettings;
@@ -312,6 +330,13 @@ export class TerritoryPass {
     if (any) {
       this.tilesDirty = true;
     }
+  }
+
+  /** Tiles queued in the drip buckets, waiting for their bucket's frame. */
+  pendingTileCount(): number {
+    let pending = 0;
+    for (const bucket of this.dripBuckets) pending += bucket.length;
+    return pending >> 1; // buckets hold (ref, state) pairs
   }
 
   private clearDripBuckets(): void {

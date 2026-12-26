@@ -36,6 +36,7 @@ import {
   MapManifest,
   MapMetadata,
 } from "@openfront/engine-api/game/MapFiles";
+import type { ScenarioStart } from "@openfront/engine-api/game/ScenarioStart";
 import { ClientID, GameStartInfo, Turn } from "@openfront/engine-api/Schemas";
 import { packUnitUpdates } from "@openfront/engine-lib/game/PackedUnitUpdates";
 import { loadTerrainMap } from "@openfront/engine-lib/game/TerrainMapLoader";
@@ -57,6 +58,10 @@ import { humanDisconnects, humanStatsSnapshot } from "./game/HumanStats";
 import { placeName, placeSpawnName } from "./game/NameBoxCalculator";
 import { createNationsForGame } from "./game/NationCreation";
 import {
+  applyScenarioStart,
+  createScenarioNations,
+} from "./game/ScenarioStart";
+import {
   readSnapshotHeader,
   restoreGame,
   snapshotGame,
@@ -70,31 +75,42 @@ export async function createGameRunner(
   // The scenario editor's engine never ticks, so it gets none of the
   // executions init() adds.
   editor = false,
+  // A scenario's starting position (see game/ScenarioStart.ts): its countries
+  // replace the map's nations and its tiles are the game's tick 0.
+  scenario?: ScenarioStart,
 ): Promise<GameRunner> {
   const config = new EngineConfig(gameStart.config, false, gameStart.listed);
   const gameMap = await loadGameMap(gameStart.config, map);
   const random = new PseudoRandom(simpleHash(gameStart.gameID));
 
-  const humans = gameStart.players.map((p) => {
-    return new PlayerInfo(
-      p.username,
-      PlayerType.Human,
-      p.clientID,
-      random.nextID(),
-      p.isLobbyCreator ?? false,
-      p.clanTag,
-      p.friends ?? [],
-      p.teamIndex ?? null,
-    );
-  });
+  // A scenario game's humans are its own: each country is a nation until the
+  // player takes one over, so the game starts with no human players.
+  const humans =
+    scenario === undefined
+      ? gameStart.players.map((p) => {
+          return new PlayerInfo(
+            p.username,
+            PlayerType.Human,
+            p.clientID,
+            random.nextID(),
+            p.isLobbyCreator ?? false,
+            p.clanTag,
+            p.friends ?? [],
+            p.teamIndex ?? null,
+          );
+        })
+      : [];
 
-  const nations = createNationsForGame(
-    gameStart,
-    gameMap.nations,
-    gameMap.additionalNations,
-    humans.length,
-    random,
-  );
+  const nations =
+    scenario === undefined
+      ? createNationsForGame(
+          gameStart,
+          gameMap.nations,
+          gameMap.additionalNations,
+          humans.length,
+          random,
+        )
+      : createScenarioNations(scenario, random);
 
   const game: Game = createGame(
     humans,
@@ -104,6 +120,18 @@ export async function createGameRunner(
     config,
     gameMap.teamGameSpawnAreas,
   );
+
+  if (scenario !== undefined) {
+    const players = applyScenarioStart(game, scenario, nations);
+    const playAs = players[scenario.playAs];
+    if (playAs === undefined) {
+      throw new Error(`the scenario has no country ${scenario.playAs}`);
+    }
+    if (clientID !== undefined) {
+      // The country keeps its name, flag and id; only the hand on it changes.
+      game.takeoverPlayer(playAs, clientID);
+    }
+  }
 
   const gr = new GameRunner(
     game,

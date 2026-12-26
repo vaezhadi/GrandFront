@@ -269,11 +269,6 @@ export class MapPlaylist {
       excludedModifiers.push("isRandomSpawn");
     }
 
-    // No gold multi on FourIslands team games - Too high chance of 3h long stalemates
-    if (map === GameMapType.FourIslands && mode === GameMode.Team) {
-      excludedModifiers.push("goldMultiplier");
-    }
-
     // Hard nations modifier only applies when nations are present (not HvN, which is always hard)
     if (mode === GameMode.Team) {
       excludedModifiers.push("isHardNations");
@@ -514,18 +509,11 @@ export class MapPlaylist {
   public get1v1Config({
     ranked = true,
   }: { ranked?: boolean } = {}): GameConfig {
-    const maps = [
-      GameMapType.Australia, // 40%
-      GameMapType.Australia,
-      GameMapType.Iceland, // 20%
-      GameMapType.Asia, // 20%
-      GameMapType.EuropeClassic, // 20%
-    ];
     const isCompact = Math.random() < 0.2;
     return {
       donateGold: false,
       donateTroops: false,
-      gameMap: maps[Math.floor(Math.random() * maps.length)],
+      gameMap: GameMapType.GiantWorldMap,
       maxPlayers: 2,
       gameType: GameType.Public,
       gameMapSize: isCompact ? GameMapSize.Compact : GameMapSize.Normal,
@@ -549,18 +537,11 @@ export class MapPlaylist {
   public get2v2Config({
     ranked = true,
   }: { ranked?: boolean } = {}): GameConfig {
-    const maps = [
-      GameMapType.Australia, // 40%
-      GameMapType.Australia,
-      GameMapType.Iceland, // 20%
-      GameMapType.Asia, // 20%
-      GameMapType.EuropeClassic, // 20%
-    ];
     const isCompact = Math.random() < 0.5;
     return {
       donateGold: true,
       donateTroops: true,
-      gameMap: maps[Math.floor(Math.random() * maps.length)],
+      gameMap: GameMapType.GiantWorldMap,
       maxPlayers: 4,
       gameType: GameType.Public,
       gameMapSize: isCompact ? GameMapSize.Compact : GameMapSize.Normal,
@@ -582,29 +563,13 @@ export class MapPlaylist {
   }
 
   // A clan wars match is teamCount clans of playerCount / teamCount players
-  // each (2v2 up to four teams of 5). Small matches play the ranked 2v2 maps;
-  // bigger ones the continent maps.
+  // each (2v2 up to four teams of 5). Small matches get the shorter timer.
   public getClanWarsConfig(teamCount: number, playerCount: number): GameConfig {
     const small = playerCount <= 6;
-    const maps = small
-      ? [
-          GameMapType.Australia,
-          GameMapType.Iceland,
-          GameMapType.Asia,
-          GameMapType.EuropeClassic,
-        ]
-      : [
-          GameMapType.Europe,
-          GameMapType.Asia,
-          GameMapType.Africa,
-          GameMapType.NorthAmerica,
-          GameMapType.SouthAmerica,
-          GameMapType.Australia,
-        ];
     return {
       donateGold: true,
       donateTroops: true,
-      gameMap: maps[Math.floor(Math.random() * maps.length)],
+      gameMap: GameMapType.GiantWorldMap,
       maxPlayers: playerCount,
       gameType: GameType.Public,
       gameMapSize: GameMapSize.Normal,
@@ -689,8 +654,9 @@ export class MapPlaylist {
     playlist: GameMapType[],
     source: GameMapType[],
   ): boolean {
-    const nonConsecutiveNum = 5;
-    const lastMaps = playlist.slice(-nonConsecutiveNum);
+    // Every other map, where there are fewer than that.
+    const nonConsecutiveNum = Math.min(5, listedMaps.length - 1);
+    const lastMaps = playlist.slice(playlist.length - nonConsecutiveNum);
 
     for (let i = 0; i < source.length; i++) {
       const map = source[i];

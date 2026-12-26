@@ -19,13 +19,13 @@ import { broadcastFreshUserMe } from "./Cosmetics";
 import { gamePortal } from "./GamePortal";
 import { openSignIn } from "./LoginTracking";
 import type { JoinLobbyEvent } from "./Main";
+import { clearStoredClanTag, storedClanTag } from "./PlayerName";
 import {
   ensureServerList,
   matchmakingSite,
   redirectToGameVersion,
 } from "./ServerList";
 import { describeSocketClose } from "./SocketClose";
-import type { UsernameInput } from "./UsernameInput";
 import { translateText } from "./Utils";
 
 // The matchmaking queues: the ranked ones (same strings as RankedType) and the
@@ -290,9 +290,7 @@ export class MatchmakingModal extends BaseModal {
     ) {
       return null;
     }
-    const selectedTag = document
-      .querySelector<UsernameInput>("username-input")
-      ?.getClanTag();
+    const selectedTag = storedClanTag();
     if (selectedTag === null || selectedTag === undefined) {
       return null;
     }
@@ -330,9 +328,7 @@ export class MatchmakingModal extends BaseModal {
         (clan) => clan.tag.toUpperCase() === rejectedClanTag.toUpperCase(),
       );
       if (!stillMember) {
-        document
-          .querySelector<UsernameInput>("username-input")
-          ?.clearClanTag(rejectedClanTag);
+        clearStoredClanTag(rejectedClanTag);
       }
     });
   }

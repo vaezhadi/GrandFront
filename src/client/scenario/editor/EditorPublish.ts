@@ -9,8 +9,7 @@ import {
 } from "../../DesktopShell";
 import { showInGameAlert } from "../../InGameModal";
 import type { JoinLobbyEvent } from "../../Main";
-import { fallbackPlayerName } from "../../PlayerName";
-import type { UsernameInput } from "../../UsernameInput";
+import { resolveCurrentPlayerName, storedClanTag } from "../../PlayerName";
 import { UserSettings } from "../../UserSettings";
 import { returnFromGameTo, translateText } from "../../Utils";
 import { publishChecks } from "../PublishChecks";
@@ -111,13 +110,10 @@ export async function testPlay(
         kinds,
       },
     );
-    const usernameInput = document.querySelector(
-      "username-input",
-    ) as UsernameInput | null;
-    const name = usernameInput?.resolvedName() ?? fallbackPlayerName();
+    const name = resolveCurrentPlayerName();
     const clanTag = new UserSettings().anonymizeToggle()
       ? null
-      : (usernameInput?.getClanTag() ?? null);
+      : storedClanTag();
     const detail = await start(bundle, id, {
       username: name.name,
       clanTag,

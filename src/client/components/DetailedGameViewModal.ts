@@ -16,14 +16,14 @@ import {
   type DesktopSessionState,
   type DesktopUpdateState,
 } from "../DesktopShell";
-import {
-  reportMultiplayerRefusal,
-  shouldBlockSocketSourcedAction,
-} from "../GameModeSelector";
 import { gamePortal } from "../GamePortal";
 import type { JoinLobbyModal } from "../JoinLobbyModal";
 import { whenModalLoaded } from "../LazyModals";
 import { all, on, whileConnected } from "../Lifecycle";
+import {
+  reportMultiplayerRefusal,
+  shouldBlockSocketSourcedAction,
+} from "../LobbyFlow";
 import { PublicLobbySocket } from "../LobbySocket";
 import { JoinLobbyEvent } from "../Main";
 import {
@@ -31,7 +31,6 @@ import {
   scenarioThumbnailUrl,
 } from "../scenario/ScenarioName";
 import { lastUserMeResponse } from "../UserMeBroadcast";
-import { UsernameInput } from "../UsernameInput";
 import { UserSettings } from "../UserSettings";
 import { prefersReducedMotion } from "../utilities/ReducedMotion";
 import {
@@ -144,7 +143,7 @@ export class DetailedGameViewModal extends BaseModal {
   @state() private desktopSessionState: DesktopSessionState | null = null;
   // No backend-reachability state, deliberately. Every lobby this browser
   // shows arrived over a live game-server socket, and by the reachability
-  // rule (GameModeSelector, top of file) the server-list API's health may not
+  // rule (LobbyFlow, top of file) the server-list API's health may not
   // gate such a join -- so there is nothing here for the signal to decide.
 
   private serverTimeOffset = 0;
@@ -943,20 +942,11 @@ export class DetailedGameViewModal extends BaseModal {
     this.defaultProfile = loadDefaultFilterProfile(this.profiles);
   }
 
-  // Silent backstop, mirroring the homepage buttons: an invalid username can't
-  // start a game, and the input itself surfaces the reason.
-  private canPlay(): boolean {
-    const usernameInput = document.querySelector(
-      "username-input",
-    ) as UsernameInput | null;
-    return usernameInput ? usernameInput.canPlay() : true;
-  }
-
   /**
    * Refuses the action and draws attention to the update bar. Returns true
    * when the caller should stop.
    *
-   * Mirrors GameModeSelector's blockedFromLobbyJoin() (deliberately not
+   * Mirrors LobbyFlow's socket-sourced block (deliberately not
    * shared: it touches this component's own state fields) -- see that file for
    * why this nudges the bar instead of relying on `disabled`, which would
    * swallow the click.
@@ -979,7 +969,6 @@ export class DetailedGameViewModal extends BaseModal {
   }
 
   private join(lobby: PublicGameInfo) {
-    if (!this.canPlay()) return;
     // Checked -- and the bar nudged -- before close(): a blocked attempt must
     // leave the modal open and tell the player why, not vanish silently. This
     // sits above the hosted/public branch below so both paths are covered.

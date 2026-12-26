@@ -11,6 +11,7 @@
 
 import type { MapLayer } from "@openfront/engine-api/game/MapFiles";
 import type { Config } from "@openfront/engine-lib/configuration/Config";
+import type { RegionGrid } from "@openfront/engine-lib/regions/RegionGrid";
 import { translateText } from "../../Utils";
 import type { SpiralRibbon } from "../frame/SpiralTrails";
 import type {
@@ -51,6 +52,7 @@ import { NukeTrajectoryPass } from "./passes/NukeTrajectoryPass";
 import { PointLightPass } from "./passes/PointLightPass";
 import { RailroadPass } from "./passes/RailroadPass";
 import { RangeCirclePass } from "./passes/RangeCirclePass";
+import { RegionPass } from "./passes/RegionPass";
 import { SAMRadiusPass } from "./passes/SamRadiusPass";
 import { SelectionBoxPass } from "./passes/SelectionBoxPass";
 import { SkinAtlasArray } from "./passes/SkinAtlasArray";
@@ -61,7 +63,10 @@ import { SpiralRibbonPass } from "./passes/SpiralRibbonPass";
 import { StructureLevelPass } from "./passes/StructureLevelPass";
 import { StructurePass } from "./passes/StructurePass";
 import { TerrainPass } from "./passes/TerrainPass";
-import { TerritoryPass } from "./passes/TerritoryPass";
+import {
+  shouldFlushAllDripBuckets,
+  TerritoryPass,
+} from "./passes/TerritoryPass";
 import { TrailPass } from "./passes/TrailPass";
 import { UnitPass } from "./passes/UnitPass";
 import { WorldTextPass } from "./passes/WorldTextPass";
@@ -171,6 +176,12 @@ export class GPURenderer {
   private storedLayers: MapLayer[] = [];
   /** Stored layer images for context-restore re-creation. */
   private storedLayerImages: Map<string, ImageBitmap> = new Map();
+
+  // Region overlay (mod regions), drawn above the territory fill.
+  private regionPass: RegionPass | null = null;
+  private regionVisible = true;
+  private regionHighlight = 0;
+  private regionHovered = 0;
 
   private paletteTex: WebGLTexture;
   private paletteData: Float32Array;
@@ -1271,7 +1282,14 @@ export class GPURenderer {
 
   private uploadTextures(): void {
     if (this.altView) this.affiliationPalette.flush();
-    if (this.inSpawnPhase) {
+    // Small deltas (battle captures) flush now so taken land immediately
+    // takes the capturer's colour; only massive updates stagger.
+    if (
+      shouldFlushAllDripBuckets(
+        this.territoryPass.pendingTileCount(),
+        this.inSpawnPhase,
+      )
+    ) {
       this.territoryPass.flushAllDripBuckets();
     } else {
       this.territoryPass.drainDripBucket();
@@ -1365,6 +1383,11 @@ export class GPURenderer {
       layerPass.draw(cam);
     }
     if (pe.territory) this.territoryPass.draw(cam);
+    // Region borders sit above the territory fill so they stay readable once
+    // players own the land; hidden in alt view like the land map layers.
+    if (pe.region && this.regionPass !== null && !this.altView) {
+      this.regionPass.draw(cam);
+    }
   }
 
   private renderOverlays(cam: Float32Array, zoom: number): void {
@@ -1485,6 +1508,44 @@ export class GPURenderer {
    */
   setLayerDestroyedMask(layerId: string, mask: Uint8Array): void {
     this.mapLayerPasses.get(layerId)?.updateDestroyedMask(mask);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Region overlay
+  // ---------------------------------------------------------------------------
+
+  /** Upload the mod region grid and (re)create the region pass. */
+  setRegionGrid(grid: RegionGrid): void {
+    this.regionPass?.dispose();
+    this.regionPass = null;
+    if (grid.width !== this.mapW || grid.height !== this.mapH) {
+      console.warn(
+        `[Renderer] region grid ${grid.width}x${grid.height} does not match map ${this.mapW}x${this.mapH}; region overlay disabled`,
+      );
+      return;
+    }
+    this.regionPass = new RegionPass(this.gl, grid, this.mapW, this.mapH);
+    this.regionPass.setVisible(this.regionVisible);
+    this.regionPass.setHighlightRegion(this.regionHighlight);
+    this.regionPass.setHoveredRegion(this.regionHovered);
+  }
+
+  /** Toggle the region overlay. */
+  setRegionVisible(visible: boolean): void {
+    this.regionVisible = visible;
+    this.regionPass?.setVisible(visible);
+  }
+
+  /** Selected region number (0 = none). */
+  setRegionHighlight(regionNumber: number): void {
+    this.regionHighlight = regionNumber;
+    this.regionPass?.setHighlightRegion(regionNumber);
+  }
+
+  /** Hovered region number (0 = none). */
+  setRegionHovered(regionNumber: number): void {
+    this.regionHovered = regionNumber;
+    this.regionPass?.setHoveredRegion(regionNumber);
   }
 
   // ---------------------------------------------------------------------------

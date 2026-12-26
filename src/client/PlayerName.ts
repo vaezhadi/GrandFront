@@ -8,13 +8,29 @@ import {
   isTemporaryUsername,
   type UserMeResponse,
 } from "@openfront/shared/ApiSchemas";
+import { gamePortal } from "./GamePortal";
+import { showInGameAlert } from "./InGameModal";
+import {
+  STEAM_GRANT_NOTICE_KEY,
+  parseSteamGrantStore,
+  steamGrantEnded,
+  steamGrantEndedShown,
+} from "./SteamGrantNotices";
+import { steamSDK } from "./SteamSDK";
+import { translateText } from "./Translate";
+import { lastUserMeResponse } from "./UserMeBroadcast";
+import { UserSettings } from "./UserSettings";
 import {
   ACCOUNT_NAME_CHAR_RE,
   MAX_ACCOUNT_USERNAME_LENGTH,
+  MAX_CLAN_TAG_LENGTH,
   MAX_USERNAME_LENGTH,
   MIN_ACCOUNT_USERNAME_LENGTH,
+  MIN_CLAN_TAG_LENGTH,
   MIN_USERNAME_LENGTH,
   validateAccountUsername,
+  validateClanTag,
+  validateUsername,
 } from "./validations/username";
 
 // What name a player plays under, resolved in one place.
@@ -352,14 +368,14 @@ function trimAtBoundary(name: string, cap: number): string {
 // the name rather than a bare "already announced" flag so a
 // resubscribe-then-lapse cycle announces the second lapse too.
 //
-// Exported so the notice's owner (UsernameInput.announceLapse) and boot
+// Exported so the notice's owner (announceVerifiedLapse below) and boot
 // sequencing (lapseNoticeDue) build the string in one place. They ran on
 // separate copies of this rule before, which is how a notice could be counted
 // as pending by one and already-shown by the other.
 /**
  * localStorage key holding the marker above. Lives here beside the two
  * functions that give it meaning, because boot sequencing has to read it
- * before <username-input> writes it.
+ * before the lapse announcement writes it.
  */
 export const LAPSE_NOTICE_KEY = "verifiedLapseNotice";
 
@@ -369,9 +385,9 @@ export function lapseNoticeMarker(grace: ClaimGrace): string {
 
 // Does this profile still owe the player a lapse notice?
 //
-// The predicate behind UsernameInput.announceLapse, extracted so boot
-// sequencing can ask the same question without firing the notice. It has to be
-// asked BEFORE the userMeResponse dispatch: announceLapse writes the marker
+// The predicate behind the lapse announcement (announceVerifiedLapse below),
+// extracted so boot sequencing can ask the same question without firing the
+// notice. It has to be asked BEFORE the userMeResponse dispatch: the announcement writes the marker
 // before opening its dialog (an unawaited alert would otherwise let a second
 // announcement through), so by the time the dispatch returns the notice looks
 // already-shown and nothing downstream could tell it was about to interrupt.
@@ -507,4 +523,369 @@ export function generateRandomPlayerName(
     crypto.getRandomValues(buffer);
   } while (buffer[0] >= limit);
   return names[buffer[0] % names.length];
+}
+
+/* ------------------------------------------------------ current player name
+ *
+ * Stateful resolution for the join paths. The identity bar that used to
+ * own this (<username-input>) was deleted with the main page; everything
+ * it fed — Main's join resolution, the single-player start, clan tags,
+ * the verified-name preference and the claim-lapse notice — is preserved
+ * here against the same localStorage keys and the same precedence, so a
+ * returning player keeps the name (and verified badge, and clan tag)
+ * they had. The only input that can no longer arrive is live typing.
+ */
+
+const USERNAME_KEY = "username";
+const USERNAME_IS_GENERATED_KEY = "usernameIsGenerated";
+const CLAN_TAG_KEY = "clanTag";
+const USE_VERIFIED_NAME_KEY = "useVerifiedName";
+const VERIFIED_DEFAULT_ALLOWED_KEY = "verifiedNameDefaultAllowed";
+const MAX_GRACE_TIMEOUT_MS = 2_147_483_647;
+
+let baseNameLoaded = false;
+let baseName = "";
+let baseNameIsGenerated = false;
+let sessionGeneratedNameCache: string | null = null;
+let anonymizedNameCache: string | null = null;
+let seededPersona: string | null = null;
+let seedPromise: Promise<void> | null = null;
+
+function onGamePortal(): boolean {
+  return gamePortal.isOnGamePortal();
+}
+
+// Whether the name is kept across page loads. Not on Poki or CrazyGames, so
+// a logout (a reload) there drops the account name. VIVERSE keeps it like
+// the web.
+function keepsStoredName(): boolean {
+  return !onGamePortal() || gamePortal.name() === "viverse";
+}
+
+// Minted once per session: the generated branch of the precedence.
+function sessionGeneratedName(): string {
+  sessionGeneratedNameCache ??= genAnonUsername();
+  return sessionGeneratedNameCache;
+}
+
+// Whether the stored name is one we generated. Installs that predate the
+// flag fall back to the name's shape (looksGenerated above).
+function storedNameIsGenerated(): boolean {
+  const stored = localStorage.getItem(USERNAME_KEY);
+  if (!stored) return true;
+  const flag = localStorage.getItem(USERNAME_IS_GENERATED_KEY);
+  return flag === null ? looksGenerated(stored) : flag === "true";
+}
+
+function persistBaseName(): void {
+  if (!keepsStoredName()) return;
+  if (!validateUsername(baseName.trim()).isValid) return;
+  localStorage.setItem(USERNAME_KEY, baseName.trim());
+  localStorage.setItem(USERNAME_IS_GENERATED_KEY, String(baseNameIsGenerated));
+}
+
+// Record, once per profile, whether the verified-name default may apply:
+// only a profile with no stored username and no answered preference is
+// "new". Must run before ensureBaseNameLoaded persists a generated name,
+// which would destroy the evidence it reads.
+function recordVerifiedDefaultCohort(): void {
+  if (onGamePortal()) return;
+  if (localStorage.getItem(VERIFIED_DEFAULT_ALLOWED_KEY) !== null) return;
+  const answered = localStorage.getItem(USE_VERIFIED_NAME_KEY) !== null;
+  const hasPlayedHere = localStorage.getItem(USERNAME_KEY) !== null;
+  localStorage.setItem(
+    VERIFIED_DEFAULT_ALLOWED_KEY,
+    String(!answered && !hasPlayedHere),
+  );
+}
+
+function ensureBaseNameLoaded(): void {
+  if (baseNameLoaded) return;
+  baseNameLoaded = true;
+  recordVerifiedDefaultCohort();
+  const stored = keepsStoredName() ? localStorage.getItem(USERNAME_KEY) : null;
+  const resolved = resolvePlayerName({
+    verifiedName: null,
+    verifiedOptIn: false,
+    storedName: stored,
+    persona: null,
+    generatedName: sessionGeneratedName(),
+  });
+  baseName = resolved.name;
+  baseNameIsGenerated = stored
+    ? storedNameIsGenerated()
+    : resolved.source === "generated";
+  persistBaseName();
+}
+
+function verifiedAccountName(): string | null {
+  return accountVerifiedName(lastUserMeResponse()?.response ?? null);
+}
+
+function anonymizeActive(): boolean {
+  return new UserSettings().anonymizeToggle();
+}
+
+function rollAnonymizedName(): string {
+  anonymizedNameCache = generateRandomPlayerName(
+    new UserSettings().randomNameStyle(),
+    anonymizedNameCache ?? baseName,
+  );
+  return anonymizedNameCache;
+}
+
+/**
+ * The name this player will play under, and where it came from. The seam
+ * the join paths read — Main and the single-player start both resolve
+ * through here so name and verified badge describe the same decision.
+ * Callers that can afford it await playerNameSeeded() first, as they
+ * awaited the old identity bar's seed.
+ */
+export function resolveCurrentPlayerName(): ResolvedPlayerName {
+  ensureBaseNameLoaded();
+  if (anonymizeActive()) {
+    return {
+      name: anonymizedNameCache ?? rollAnonymizedName(),
+      verified: false,
+      source: "generated",
+    };
+  }
+  const verifiedOptIn =
+    !onGamePortal() &&
+    verifiedNameOptIn(
+      localStorage.getItem(USE_VERIFIED_NAME_KEY),
+      localStorage.getItem(VERIFIED_DEFAULT_ALLOWED_KEY) === "true",
+    );
+  return resolvePlayerName({
+    verifiedName: verifiedAccountName(),
+    verifiedOptIn,
+    storedName: baseName,
+    persona: seededPersona,
+    generatedName: sessionGeneratedName(),
+  });
+}
+
+/** Rolls a fresh random name for the upcoming game when anonymize is active. */
+export function rerollCurrentPlayerName(): ResolvedPlayerName {
+  ensureBaseNameLoaded();
+  if (anonymizeActive()) rollAnonymizedName();
+  return resolveCurrentPlayerName();
+}
+
+function applyPortalName(username: string | null): void {
+  ensureBaseNameLoaded();
+  // Where the name is kept (VIVERSE), the account name stands in only for a
+  // name we generated, never for one the player typed.
+  if (keepsStoredName() && !baseNameIsGenerated) return;
+  if (username) {
+    baseName = clampUsername(username);
+  } else if (onGamePortal() && keepsStoredName() && !looksGenerated(baseName)) {
+    baseName = sessionGeneratedName();
+  } else {
+    return;
+  }
+  baseNameIsGenerated = keepsStoredName();
+  persistBaseName();
+}
+
+/**
+ * Starts the one-shot name seeds exactly once: the Steam persona reseed
+ * (only over a name we generated — a typed name is never overwritten) and
+ * the portal account name. Reseedable rather than one-shot, so a launch
+ * that raced ahead of the persona gets another attempt next time.
+ */
+function ensureSeedStarted(): void {
+  if (seedPromise !== null) return;
+  // Captured before load, whose persist would destroy the evidence.
+  const reseedable = steamSDK.isOnSteam() && storedNameIsGenerated();
+  ensureBaseNameLoaded();
+  const nameAtSeedStart = baseName;
+  const wasGeneratedAtSeedStart = baseNameIsGenerated;
+
+  const portalSeed = gamePortal
+    .getUsername()
+    .then((username) => {
+      if (baseName === nameAtSeedStart && wasGeneratedAtSeedStart) {
+        applyPortalName(username);
+      }
+    })
+    .catch(() => {
+      // Swallow: keep the name in hand so the player can always play.
+    });
+  if (onGamePortal()) {
+    void gamePortal.addAuthListener((user) => {
+      if (user) applyPortalName(user.username);
+    });
+  }
+  seedPromise =
+    onGamePortal() && keepsStoredName() ? portalSeed : Promise.resolve();
+
+  if (reseedable) {
+    seedPromise = steamSDK
+      .getUser()
+      .then((user) => {
+        if (baseName !== nameAtSeedStart) return;
+        if (!baseNameIsGenerated) return;
+        seededPersona = user?.name ?? null;
+        const seeded = resolvePlayerName({
+          verifiedName: null,
+          verifiedOptIn: false,
+          storedName: null,
+          persona: seededPersona,
+          generatedName: nameAtSeedStart,
+        });
+        baseName = seeded.name;
+        baseNameIsGenerated = seeded.source === "generated";
+        persistBaseName();
+      })
+      .catch(() => {
+        // Swallow: keep the generated name so the player can always play.
+      });
+  }
+}
+
+/**
+ * Resolves once the one-shot name seeds have settled (immediately when
+ * there is nothing to seed). Never rejects.
+ */
+export function playerNameSeeded(): Promise<void> {
+  ensureSeedStarted();
+  return seedPromise ?? Promise.resolve();
+}
+
+/* ---------------------------------------------------------------- clan tag */
+
+/** The clan tag stored on this device, if it is one that would be submitted. */
+export function storedClanTag(): string | null {
+  // Clans aren't supported on portals, so no tag is ever restored there.
+  if (onGamePortal()) return null;
+  const tag = localStorage.getItem(CLAN_TAG_KEY) ?? "";
+  return tag.length >= MIN_CLAN_TAG_LENGTH &&
+    tag.length <= MAX_CLAN_TAG_LENGTH &&
+    validateClanTag(tag).isValid
+    ? tag
+    : null;
+}
+
+/** Clears the stored tag, but only the one the caller saw (case-insensitive). */
+export function clearStoredClanTag(expectedTag?: string): void {
+  const current = localStorage.getItem(CLAN_TAG_KEY) ?? "";
+  if (
+    expectedTag !== undefined &&
+    current.toUpperCase() !== expectedTag.toUpperCase()
+  ) {
+    return;
+  }
+  localStorage.setItem(CLAN_TAG_KEY, "");
+}
+
+/* ---------------------------------------------------- claim-grace lapse alert
+ *
+ * The verified-name reservation notice the identity bar used to announce.
+ * Re-derived on every userMe broadcast, escalated by a timer when the
+ * reservation lapses mid-session, announced once per (name, phase) marker.
+ */
+
+let trackingUserMe: UserMeResponse | false | null = null;
+let claimGraceTimer: ReturnType<typeof setTimeout> | null = null;
+let playerTrackingInitialized = false;
+
+function formatClaimDate(date: Date): string {
+  return date.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+function announceVerifiedLapse(
+  grace: ReturnType<typeof verifiedClaimGrace>,
+): void {
+  if (onGamePortal()) return;
+  if (verifiedAccountName() !== null) {
+    localStorage.removeItem(LAPSE_NOTICE_KEY);
+    return;
+  }
+  if (grace === null) return;
+  const marker = lapseNoticeMarker(grace);
+  if (localStorage.getItem(LAPSE_NOTICE_KEY) === marker) return;
+  // A former Steam grant holder never subscribed, so "your subscription
+  // ended... resubscribe" is the wrong sentence for them; an admin comp or
+  // Discord-role grant with an end date gets the same shape without naming
+  // Steam or who granted it. The marker above is also what stops the boot
+  // sequencer (Main snapshots it before its first await) from restating
+  // this notice as its own interrupt.
+  const endedGrant = steamGrantEnded(
+    parseSteamGrantStore(localStorage.getItem(STEAM_GRANT_NOTICE_KEY)),
+    trackingUserMe,
+    Date.now(),
+  );
+  const afterGrant = endedGrant !== null;
+  const key = !afterGrant
+    ? grace.atRisk
+      ? "username.lapse_notice_at_risk"
+      : "username.lapse_notice"
+    : endedGrant.steam
+      ? grace.atRisk
+        ? "username.lapse_notice_after_grant_at_risk"
+        : "username.lapse_notice_after_grant"
+      : grace.atRisk
+        ? "username.lapse_notice_after_free_access_at_risk"
+        : "username.lapse_notice_after_free_access";
+  const message = translateText(key, {
+    name: grace.name,
+    date: formatClaimDate(grace.expiresAt),
+  });
+  // translateText echoes the key back until the language files land;
+  // announcing then would show the literal key AND burn the marker.
+  if (message === key) return;
+  localStorage.setItem(LAPSE_NOTICE_KEY, marker);
+  if (afterGrant && trackingUserMe !== null && trackingUserMe !== false) {
+    localStorage.setItem(
+      STEAM_GRANT_NOTICE_KEY,
+      JSON.stringify(
+        steamGrantEndedShown(
+          parseSteamGrantStore(localStorage.getItem(STEAM_GRANT_NOTICE_KEY)),
+          trackingUserMe.player.publicId,
+        ),
+      ),
+    );
+  }
+  void showInGameAlert(message);
+}
+
+function refreshClaimGrace(): void {
+  const grace = verifiedClaimGrace(trackingUserMe);
+  if (claimGraceTimer !== null) {
+    clearTimeout(claimGraceTimer);
+    claimGraceTimer = null;
+  }
+  if (grace !== null) {
+    // clamped below setTimeout's 32-bit field so an over-long wait fires
+    // early, re-derives to the same value, and re-arms for the remainder
+    const ms = grace.expiresAt.getTime() - Date.now();
+    if (ms > 0) {
+      claimGraceTimer = setTimeout(
+        () => refreshClaimGrace(),
+        Math.min(ms, MAX_GRACE_TIMEOUT_MS),
+      );
+    }
+  }
+  announceVerifiedLapse(grace);
+}
+
+/** Starts name seeding and claim-grace tracking. Called once at boot. */
+export function initPlayerNameTracking(): void {
+  if (playerTrackingInitialized) return;
+  playerTrackingInitialized = true;
+  ensureSeedStarted();
+  const last = lastUserMeResponse();
+  if (last !== null) {
+    trackingUserMe = last.response;
+    refreshClaimGrace();
+  }
+  document.addEventListener("userMeResponse", (e: Event) => {
+    trackingUserMe = (e as CustomEvent<UserMeResponse | false>).detail;
+    refreshClaimGrace();
+  });
 }

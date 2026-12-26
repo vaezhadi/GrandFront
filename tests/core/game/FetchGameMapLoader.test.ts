@@ -20,16 +20,16 @@ describe("FetchGameMapLoader", () => {
     const loader = new FetchGameMapLoader(
       (path) => `/_assets/maps/${path}.hashed`,
     );
-    const mapData = loader.getMapData(GameMapType.BritanniaClassic);
+    const mapData = loader.getMapData(GameMapType.GiantWorldMap);
 
     expect(mapData.webpPath).toBe(
-      "/_assets/maps/britanniaclassic/thumbnail.webp.hashed",
+      "/_assets/maps/giantworldmap/thumbnail.webp.hashed",
     );
 
     await mapData.manifest();
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/_assets/maps/britanniaclassic/manifest.json.hashed",
+      "/_assets/maps/giantworldmap/manifest.json.hashed",
     );
   });
 
@@ -47,13 +47,17 @@ describe("FetchGameMapLoader", () => {
     );
 
     const loader = new FetchGameMapLoader("/maps");
-    const mapData = loader.getMapData(GameMapType.China);
+    const mapData = loader.getMapData(GameMapType.GiantWorldMap);
 
     await expect(mapData.layerImage("label", false)).resolves.toBe(bitmap);
-    expect(fetchMock).toHaveBeenLastCalledWith("/maps/china/label.webp");
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/maps/giantworldmap/label.webp",
+    );
 
     await expect(mapData.layerImage("label", true)).resolves.toBe(bitmap);
-    expect(fetchMock).toHaveBeenLastCalledWith("/maps/china/label.4x.webp");
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      "/maps/giantworldmap/label.4x.webp",
+    );
   });
 
   test("never fetches a Custom map: it has none until a scenario is set", () => {

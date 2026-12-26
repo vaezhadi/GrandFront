@@ -19,6 +19,7 @@ import { PlayerView } from "../../view/PlayerView";
 import "../../components/OfIcon";
 import { BarGlide } from "../BarGlide";
 import { TICKS_PER_SECOND, ticksToSeconds } from "../GameTicks";
+import { scenarioIcon } from "../grandfront/Icons";
 import { OnboardingLowTroopsEvent } from "../Onboarding";
 import { TutorialHighlight, TutorialHighlightEvent } from "../Tutorial";
 // Safari before 17 has no popovers; the gold gain pop falls back to sitting
@@ -755,7 +756,16 @@ export class ControlPanel extends LitElement implements Controller {
             <span data-max-troops class="hud-caps ${MAX_TROOPS}"
               >${renderTroops(this._maxTroops)}</span
             >
-            <of-icon name="troops" size="14" class="max-lg:hidden"></of-icon>
+            ${(() => {
+              const troopsIcon = scenarioIcon("troops", 14);
+              return troopsIcon === null
+                ? html`<of-icon
+                    name="troops"
+                    size="14"
+                    class="max-lg:hidden"
+                  ></of-icon>`
+                : html`<span class="max-lg:hidden">${troopsIcon}</span>`;
+            })()}
           </span>
         </div>
       </div>
@@ -805,7 +815,10 @@ export class ControlPanel extends LitElement implements Controller {
         translate="no"
       >
         ${this.renderGoldPop()}
-        <of-icon name="gold" size="14"></of-icon>
+        ${
+          scenarioIcon("gold", 14) ??
+          html`<of-icon name="gold" size="14"></of-icon>`
+        }
         <span class="ms-auto hud-caps">${renderNumber(this._gold)}</span>
       </span>
     `;
@@ -827,7 +840,10 @@ export class ControlPanel extends LitElement implements Controller {
     // A translation without a line break lands whole on the first line.
     const [percent, ...troops] = this.attackRatioLabel().split("\n");
     return html`
-      <of-icon name="sword" size="12"></of-icon>
+      ${
+        scenarioIcon("sword", 12) ??
+        html`<of-icon name="sword" size="12"></of-icon>`
+      }
       <span
         class="flex flex-col items-end lg:flex-row lg:items-baseline lg:gap-1"
       >
@@ -922,7 +938,10 @@ export class ControlPanel extends LitElement implements Controller {
         class="absolute hidden items-center side-bar:flex ${RATIO_POPUP}"
         translate="no"
       >
-        <of-icon name="sword" size="14"></of-icon>
+        ${
+          scenarioIcon("sword", 14) ??
+          html`<of-icon name="sword" size="14"></of-icon>`
+        }
         <!-- Percent centred over the troop count, in a fixed width so the
              slider doesn't move as the numbers grow. -->
         <span

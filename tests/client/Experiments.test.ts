@@ -52,7 +52,6 @@ const { StoreTracker } = await import("../../src/client/StoreTracking");
 const { getUserMe, invalidateUserMe } = await import("../../src/client/Api");
 const { showInGameAlert } = await import("../../src/client/InGameModal");
 await import("../../src/client/components/SaleBanner");
-await import("../../src/client/components/NewsBox");
 
 const KEY = "daily_deal_depth_1";
 const DEEPER = `${KEY}.deeper`;
@@ -677,76 +676,47 @@ describe("telling the Store and the banner", () => {
   });
 
   it("moves the banner onto a new group's catalog fetched by the store", async () => {
-    // A (Deeper) is shown on the homepage.
+    const banner = document.createElement("sale-banner") as HTMLElement & {
+      sales: unknown[];
+      cosmetics: Cosmetics | null;
+      updateComplete: Promise<boolean>;
+    };
+    document.body.appendChild(banner);
+    // What a host does with a fetched catalog: hand it to the banner.
+    const showCatalog = async () => {
+      const cosmetics = Cosmetics.getCachedCosmetics();
+      banner.cosmetics = cosmetics;
+      banner.sales = cosmetics?.promotions ?? [];
+      await banner.updateComplete;
+      return banner.textContent ?? "";
+    };
+
+    // A (Deeper) is priced into the catalog the banner renders.
     experimentsRoute = () => json(200, assignments("deeper"));
     Experiments.expectExperiments();
     void Experiments.loadExperiments();
-    const box = document.createElement("news-box");
-    document.body.appendChild(box);
-    await vi.waitFor(() =>
-      expect(box.querySelector("sale-banner")?.textContent).toContain("45"),
-    );
+    await Cosmetics.fetchCosmetics();
+    await vi.waitFor(async () => expect(await showCatalog()).toContain("45"));
 
     // B (control) signs in; B's own refetch fails, so the banner keeps A's.
     vi.spyOn(console, "warn").mockImplementation(() => {});
     catalogRoute = () => json(500, {});
     experimentsRoute = () => json(200, assignments("control"));
     env.sub = "account-b";
+    const callsBefore = catalogCalls().length;
     void Experiments.loadExperiments();
-    await vi.waitFor(() => expect(catalogCalls()).toHaveLength(2));
+    await vi.waitFor(() =>
+      expect(catalogCalls().length).toBeGreaterThan(callsBefore),
+    );
     await vi.advanceTimersByTimeAsync(10);
-    expect(box.querySelector("sale-banner")?.textContent).toContain("45");
+    expect(await showCatalog()).toContain("45");
 
     // The store opens and gets B's catalog: the banner shows it too, so its
     // exposure is for what it shows.
     catalogRoute = null;
     await Cosmetics.fetchCosmetics();
     expect(Experiments.assignmentKnown()).toBe(true);
-    await vi.waitFor(() =>
-      expect(box.querySelector("sale-banner")?.textContent).toContain("35"),
-    );
-  });
-
-  it("keeps a slow first read from undoing a newer catalog on the banner", async () => {
-    // The banner's first read is slow.
-    let answerFirst!: (r: Response) => void;
-    catalogRoute = () =>
-      new Promise<Response>((resolve) => (answerFirst = resolve));
-    const box = document.createElement("news-box");
-    document.body.appendChild(box);
-    await vi.waitFor(() => expect(catalogCalls()).toHaveLength(1));
-
-    // A newer catalog reaches it first.
-    document.dispatchEvent(
-      new CustomEvent(Experiments.COSMETICS_CHANGED, { detail: catalog(45) }),
-    );
-    await vi.waitFor(() =>
-      expect(box.querySelector("sale-banner")?.textContent).toContain("45"),
-    );
-    answerFirst(json(200, catalog(35)));
-    await vi.advanceTimersByTimeAsync(10);
-    expect(box.querySelector("sale-banner")?.textContent).toContain("45");
-  });
-
-  it("rechecks when a new catalog's sale ends sooner", async () => {
-    const box = document.createElement("news-box");
-    document.body.appendChild(box);
-    await vi.waitFor(() =>
-      expect(box.querySelector("sale-banner")?.textContent).toContain("35"),
-    );
-    const before = catalogCalls().length;
-    // A catalog whose sale ends in 30 s, well before the next check.
-    const soon = catalog(45);
-    soon.promotions![0].endsAt = new Date(Date.now() + 30_000).toISOString();
-    document.dispatchEvent(
-      new CustomEvent(Experiments.COSMETICS_CHANGED, { detail: soon }),
-    );
-    await vi.advanceTimersByTimeAsync(29_000);
-    expect(catalogCalls()).toHaveLength(before);
-    await vi.advanceTimersByTimeAsync(1_500);
-    await vi.waitFor(() =>
-      expect(catalogCalls().length).toBeGreaterThan(before),
-    );
+    expect(await showCatalog()).toContain("35");
   });
 });
 
@@ -972,25 +942,38 @@ describe("exposures", () => {
     ]);
   });
 
-  it("the homepage box shows a late group's % once its catalog lands", async () => {
+  it("the banner shows a late group's % once its catalog lands", async () => {
     let answer!: (r: Response) => void;
     experimentsRoute = () =>
       new Promise<Response>((resolve) => (answer = resolve));
     Experiments.expectExperiments();
     void Experiments.loadExperiments();
-    const box = document.createElement("news-box") as HTMLElement & {
+    const banner = document.createElement("sale-banner") as HTMLElement & {
+      sales: unknown[];
+      cosmetics: Cosmetics | null;
       updateComplete: Promise<boolean>;
     };
-    document.body.appendChild(box);
+    document.body.appendChild(banner);
+    const showCatalog = async () => {
+      const cosmetics = Cosmetics.getCachedCosmetics();
+      banner.cosmetics = cosmetics;
+      banner.sales = cosmetics?.promotions ?? [];
+      await banner.updateComplete;
+      return banner.textContent ?? "";
+    };
+    // The catalog fetch waits EXPERIMENTS_WAIT_MS for the experiments
+    // answer before pricing; step past the wait so it lands at the control
+    // depth while the answer is still outstanding.
+    const fetching = Cosmetics.fetchCosmetics();
     await vi.advanceTimersByTimeAsync(Cosmetics.EXPERIMENTS_WAIT_MS);
-    await vi.waitFor(() =>
-      expect(box.querySelector("sale-banner")?.textContent).toContain("35"),
-    );
+    await fetching;
+    expect(await showCatalog()).toContain("35");
     answer(json(200, assignments("deeper")));
-    await vi.waitFor(() =>
-      expect(box.querySelector("sale-banner")?.textContent).toContain("45"),
-    );
-    expect(box.querySelector("sale-banner")?.textContent).not.toContain("35");
+    await vi.waitFor(() => expect(Experiments.assignmentKnown()).toBe(true));
+    await Cosmetics.fetchCosmetics();
+    const shown = await showCatalog();
+    expect(shown).toContain("45");
+    expect(shown).not.toContain("35");
   });
 
   it("doesn't watch the store's own (unlinked) banner", async () => {
