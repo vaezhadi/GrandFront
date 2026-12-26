@@ -84,34 +84,35 @@ import {
   isSteamShell,
   type DesktopUpdateState,
 } from "./DesktopShell";
-import "./FeaturedStream";
 import {
   claimGameClientReload,
   loadGameClient,
   prefetchGameClient,
 } from "./GameClientLoader";
-import {
-  GameModeSelector,
-  joinIsGateable,
-  reportMultiplayerRefusal,
-  shouldBlockJoin,
-} from "./GameModeSelector";
 import { gamePortal } from "./GamePortal";
 import { GameStartingModal } from "./GameStartingModal";
 import { reportStalePages } from "./GraphicsCrashMarker";
 import { syncHashedEmail } from "./HashedEmail";
 import type { HelpModal } from "./HelpModal";
-import "./HomepagePromos";
 import type { HostLobbyModal as HostPrivateLobbyModal } from "./HostLobbyModal";
 import { applyHudOpacity } from "./HudOpacity";
 import { applyHudScale } from "./HudScale";
 import { showInGameAlert, showInGameConfirm } from "./InGameModal";
 import type { JoinLobbyModal } from "./JoinLobbyModal";
+import {
+  initLobbyFlow,
+  joinIsGateable,
+  releaseRefusedJoin,
+  reportMultiplayerRefusal,
+  resetJoinState,
+  shouldBlockJoin,
+  startLobbyFeed,
+  stopLobbyFeed,
+} from "./LobbyFlow";
 // The LangSelector class is used as a type; retain this for registration.
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./LangSelector";
 import { LangSelector } from "./LangSelector";
-import { initLayout } from "./Layout";
 import { loadModal, prefetchModals, whenModalLoaded } from "./LazyModals";
 import {
   SendKickPlayerIntentEvent,
@@ -130,7 +131,14 @@ import { updateAccountNavButton } from "./NavAccountButton";
 import { initNavigation } from "./Navigation";
 import { capturePagePin } from "./PagePin";
 import { setPurchaseAccountRefresh, watchPlayPurchases } from "./Payments";
-import { fallbackPlayerName, LAPSE_NOTICE_KEY } from "./PlayerName";
+import {
+  initPlayerNameTracking,
+  LAPSE_NOTICE_KEY,
+  playerNameSeeded,
+  rerollCurrentPlayerName,
+  resolveCurrentPlayerName,
+  storedClanTag,
+} from "./PlayerName";
 import { updatePortalNavButton } from "./PortalAccountButton";
 import {
   GroupTokenTracker,
@@ -198,6 +206,10 @@ import {
 import { loadExperiments } from "./Experiments";
 import { startFeedbackPlacement } from "./FeedbackPlacement";
 import { parseGrandFrontHash } from "./grandfront/GrandFrontRoute";
+import {
+  promotionsPromptDue,
+  promotionsPromptStringsReady,
+} from "./Promotions";
 import { classicReplayHref } from "./replay/ReplayEntry";
 import {
   parseReplayViewerFollow,
@@ -208,20 +220,12 @@ import {
   parseScenarioEditorHash,
   scenarioEditorAvailable,
 } from "./scenario/ScenarioEditorRoute";
-import { tabAttention } from "./TabAttention";
 import "./UserMeBroadcast";
-// The UsernameInput class is used as a type; retain this for registration.
-// oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
-import "./UsernameInput";
-import {
-  promotionsPromptDue,
-  promotionsPromptStringsReady,
-} from "./Promotions";
 import {
   maybeOfferStarterPack,
   starterOfferDeps,
 } from "./StarterPackOfferTrigger";
-import { UsernameInput } from "./UsernameInput";
+import { tabAttention } from "./TabAttention";
 import { UserSettings } from "./UserSettings";
 import "./components/BannedModal";
 import "./components/WarningModal";
@@ -248,10 +252,7 @@ import {
 } from "./Utils";
 import { isReplayShellHost } from "./VersionedReplay";
 
-import "./components/DesktopNavBar";
-import "./components/Footer";
 import "./components/MainLayout";
-import "./components/MobileNavBar";
 import "./components/PlayPage";
 import "./components/baseComponents/Button";
 import "./components/baseComponents/Modal";
@@ -399,8 +400,6 @@ class Client {
 
   private currentUrl: string | null = null;
 
-  private usernameInput: UsernameInput | null = null;
-
   private hostModal: HostPrivateLobbyModal;
   private joinModal: JoinLobbyModal;
   private readonly gamePortal = gamePortal;
@@ -415,7 +414,6 @@ class Client {
     } as unknown as JoinLobbyModal;
   }
 
-  private gameModeSelector: GameModeSelector;
   private userSettings: UserSettings = new UserSettings();
   private storeModal: StoreModal;
   private tokenLoginModal: TokenLoginModal;
@@ -556,9 +554,11 @@ class Client {
     // Snapshot the lapse-notice marker SYNCHRONOUSLY, before the first await.
     //
     // Reading it inside onUserMe is too late, and not by a little.
-    // <username-input> calls getUserMe() from connectedCallback, ahead of the
-    // auth-gated call below, and both share the one in-flight promise — so its
-    // .then runs first, announceLapse writes the marker and opens its alert,
+    // The player-name tracking (initPlayerNameTracking, PlayerName.ts) seeds
+    // from the last userMe broadcast and announces a lapse the moment it
+    // lands — ahead of the auth-gated call below, which shares the one
+    // in-flight getUserMe() promise — so its .then runs first, the lapse
+    // notice writes the marker and opens its alert,
     // and by the time onUserMe looks the answer is always "already shown". The
     // rewards popup would then stack on top of the lapse alert, which is the
     // exact collision the sequencer exists to prevent.
@@ -702,10 +702,6 @@ class Client {
         .catch(() => {});
     }
 
-    // Wait for components to render before setting version
-    await customElements.whenDefined("mobile-nav-bar");
-    await customElements.whenDefined("desktop-nav-bar");
-
     const openFrontFont = new FontFace(
       "OpenFront",
       `url(${assetUrl("fonts/OpenFront.ttf")})`,
@@ -715,7 +711,7 @@ class Client {
 
     // The tagged version only, so a player's version reads the same across web
     // and Steam. The build's full identity -- the commit on an untagged build,
-    // and the shell version on Steam -- is in page-footer instead, where it
+    // and the shell version on Steam -- is in the home-page version line instead, where it
     // can be quoted in a bug report without a sha sitting under the logo on
     // the main menu. See renderNavVersion / taggedGameVersion (OPE-387).
     if (renderNavVersion() === 0) {
@@ -728,17 +724,6 @@ class Client {
     if (!langSelector) {
       console.warn("Lang selector element not found");
     }
-
-    this.usernameInput = document.querySelector(
-      "username-input",
-    ) as UsernameInput;
-    if (!this.usernameInput) {
-      console.warn("Username input element not found");
-    }
-
-    this.gameModeSelector = document.querySelector(
-      "game-mode-selector",
-    ) as GameModeSelector;
 
     window.addEventListener("beforeunload", async () => {
       console.log("Browser is closing");
@@ -852,15 +837,13 @@ class Client {
       });
     }
     // The help page's tutorial button starts a default solo game with the
-    // guide on, as does ?solo_guide. It doesn't start while the username
-    // can't play, so the problem stays visible.
+    // guide on, as does ?solo_guide.
     const startSolo = (start: (modal: SinglePlayerModal) => Promise<void>) => {
       // The help modal loads on demand (see LazyModals); until it has, it
       // can't be open.
       if (customElements.get("help-modal") && hlpModal?.isOpen()) {
         hlpModal.close();
       }
-      if (this.usernameInput && !this.usernameInput.canPlay()) return;
       whenModalLoaded("single-player-modal", () => {
         // A join started while the chunk loaded: this request is stale.
         if (this.gameUnderway()) return;
@@ -991,7 +974,7 @@ class Client {
         userMeResponse === false ? undefined : isAdFree,
         window.adsEnabled ? adGatekeeper : null,
       );
-      // Before the dispatch: <username-input> reads this store when it picks
+      // Before the dispatch: the player-name tracking reads this store when it picks
       // the lapse notice's wording, and the record has to be current by then.
       const grantStoreBefore = parseSteamGrantStore(
         localStorage.getItem(STEAM_GRANT_NOTICE_KEY),
@@ -1625,7 +1608,6 @@ class Client {
       "token-login",
       "steam-link-modal",
       "steam-handoff-modal",
-      "jj-pack-modal",
       "matchmaking-modal",
       "clan-modal",
       "account-settings-modal",
@@ -1633,7 +1615,6 @@ class Client {
       "subscription-modal",
       "lang-selector",
       "scenario-editor-modal",
-      "homepage-promos",
     ].forEach((tag) => {
       const modal = document.querySelector(tag) as HTMLElement & {
         close?: () => void;
@@ -1645,7 +1626,7 @@ class Client {
         modal.isModalOpen = false;
       }
     });
-    this.gameModeSelector.stop();
+    stopLobbyFeed();
     hideMenuChrome();
   }
 
@@ -2191,7 +2172,7 @@ class Client {
    * API being unreachable is no reason to refuse. The lobby cards one step
    * earlier hold to the same rule, so nothing dims or refuses on it there
    * either -- see shouldBlockJoin, and the rule at the top of
-   * GameModeSelector.ts.
+   * LobbyFlow.ts.
    *
    * Says why rather than failing silently, matching what the dimmed buttons
    * do.
@@ -2271,23 +2252,16 @@ class Client {
 
   private async handleJoinLobby(event: CustomEvent<JoinLobbyEvent>) {
     const lobby = event.detail;
-    if (this.usernameInput && !this.usernameInput.canPlay()) {
+    if (this.blockedJoin(lobby)) {
       event.preventDefault();
       if (!this.joinInFlight && this.lobbyHandle === null) {
-        this.gameModeSelector?.releaseRefusedJoin(lobby?.gameID);
+        releaseRefusedJoin(lobby?.gameID);
       }
       // The singleplayer modal shows the starting overlay before dispatching
       // join-lobby; a refused join must release it or it stays over the menu.
       const startingModal = document.querySelector("game-starting-modal");
       if (startingModal instanceof GameStartingModal) {
         startingModal.hide();
-      }
-      return;
-    }
-    if (this.blockedJoin(lobby)) {
-      event.preventDefault();
-      if (!this.joinInFlight && this.lobbyHandle === null) {
-        this.gameModeSelector?.releaseRefusedJoin(lobby?.gameID);
       }
       return;
     }
@@ -2428,11 +2402,10 @@ class Client {
     const auth = await userAuth(!isSingleplayer);
     if (joinAbort.signal.aborted) return;
     const playerRole = auth !== false ? (auth.claims.role ?? null) : null;
-    // Ensure the one-shot Steam name-seed has settled before reading
-    // getUsername(), mirroring how getClanCheck() runs in parallel with the
-    // handshake. whenSeeded() always resolves (falling back to the generated
-    // anon name on failure/timeout), so this can only delay, never block.
-    await this.usernameInput?.whenSeeded();
+    // Ensure the one-shot Steam name-seed has settled before resolving the
+    // join name. playerNameSeeded() always resolves (falling back to the
+    // generated anon name on failure), so this can only delay, never block.
+    await playerNameSeeded();
     if (joinAbort.signal.aborted) return;
     // One resolution for the whole join: the name and the verified badge have
     // to describe the same decision, so they are read together rather than
@@ -2498,7 +2471,7 @@ class Client {
       const aliasStorageKey = `openfront:anonAlias:${lobby.gameID}`;
       const resolveJoinName = (isAnonymized: boolean) => {
         if (hasPrebuiltStart) {
-          return this.usernameInput?.resolvedName() ?? fallbackPlayerName();
+          return resolveCurrentPlayerName();
         }
         if (isAnonymized) {
           try {
@@ -2510,8 +2483,7 @@ class Client {
             // Ignore private-mode / storage access errors.
           }
         }
-        const next =
-          this.usernameInput?.rerollIfAnonymized() ?? fallbackPlayerName();
+        const next = rerollCurrentPlayerName();
         if (isAnonymized) {
           try {
             sessionStorage.setItem(aliasStorageKey, next.name);
@@ -2585,8 +2557,7 @@ class Client {
             }
           : {}),
         playerName: resolvedName.name,
-        playerClanTag: this.usernameInput?.getClanTag() ?? null,
-        clanTagCheck: this.usernameInput?.getClanCheck(),
+        playerClanTag: storedClanTag(),
         playerRole,
         gameStartInfo:
           lobby.gameStartInfo ??
@@ -2659,13 +2630,6 @@ class Client {
       this.presenceInGame = true;
       this.emitPresence();
       console.log("Closing modals");
-      if (this.usernameInput) {
-        // fix edge case where username-validation-error is re-rendered and hidden tag removed
-        this.usernameInput.validationError = "";
-      }
-      document
-        .getElementById("username-validation-error")
-        ?.classList.add("hidden");
       // Disarm BOTH lobby modals before closing either: closing any
       // page-modal navigates via showPage, which force-closes the currently
       // visible page — the other lobby modal. If that one is still armed,
@@ -2691,7 +2655,7 @@ class Client {
 
     void this.lobbyHandle.join.then(() => {
       this.loadedJoinModal()?.closeWithoutLeaving();
-      this.gameModeSelector.stop();
+      stopLobbyFeed();
       incrementGamesPlayed();
 
       hideMenuChrome();
@@ -2814,8 +2778,8 @@ class Client {
       // STARTED game goes through a full location.href navigation, and it is
       // that reload -- not handleLeaveLobby -- which restores the started-game
       // teardown. Two pieces of it have no in-place restore path:
-      // gameModeSelector.stop() (line ~1139/1157) kills the public lobby
-      // socket, whose start() is only ever called from connectedCallback();
+      // stopLobbyFeed() kills the public lobby socket -- its only (re)start
+      // paths are initLobbyFlow() and the pre-start leave just below;
       // and the same block hides every .ad element, which nothing ever
       // un-hides. Leaving in place therefore stranded the player on a
       // homepage with a frozen lobby list and no ad rails whenever the join
@@ -2882,7 +2846,7 @@ class Client {
     const wasJoining = this.joinInFlight;
     this.activeJoinAbortController?.abort();
     this.activeJoinAbortController = null;
-    this.gameModeSelector?.resetJoinState();
+    resetJoinState();
     // Above the lobbyHandle guard on purpose. Presence goes to "lobby" when
     // the join starts, but lobbyHandle is only assigned once the handshake
     // finishes; a modal closed during that window dispatches leave-lobby and
@@ -2954,7 +2918,7 @@ class Client {
     // window between them. Because the gate no longer reads that signal, it
     // does not matter that setInGameSignal(false) has already run above.
     if (menuChromeIsTornDown()) {
-      this.gameModeSelector?.start();
+      startLobbyFeed();
       restoreMenuChrome();
       // The counterpart to "game-starting", and the only signal that the home
       // page is live again without a navigation. MenuMusic tore its gesture
@@ -3111,7 +3075,8 @@ const bootstrap = () => {
   // of the map. See issue #5098.
   installCtrlWheelZoomBlocker();
 
-  initLayout();
+  initLobbyFlow();
+  initPlayerNameTracking();
   void new Client().initialize();
   initNavigation();
   prefetchGameClient();

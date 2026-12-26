@@ -45,12 +45,12 @@ vi.mock("../src/client/LazyModals", async (importOriginal) => ({
   whenModalLoaded: (_tag: string, open: () => void) => open(),
 }));
 
-// Each registers its custom element as a side effect. The status bar is
-// imported FIRST on purpose: that is the order Main.ts uses, and it is the
-// whole reason the bug exists.
+// The status bar is imported FIRST on purpose: that is the order Main.ts
+// uses, and it is the whole reason the bug exists.
 import { DesktopStatusBar } from "../src/client/components/DesktopStatusBar";
 import { DetailedGameViewModal } from "../src/client/components/DetailedGameViewModal";
-import "../src/client/GameModeSelector";
+import * as LobbyFlow from "../src/client/LobbyFlow";
+import { PLAY_SCENARIO_EVENT } from "../src/client/scenario/BrowserPick";
 
 /**
  * OPE-396. The sibling wiring tests mount a consumer and THEN dispatch
@@ -59,7 +59,7 @@ import "../src/client/GameModeSelector";
  * the shell bridge replays its current state to a new subscriber
  * SYNCHRONOUSLY, so DesktopStatusBar -- the sole subscriber and therefore the
  * sole publisher of that event -- dispatches during its own upgrade, before
- * <game-mode-selector> can exist. The dispatch is one-shot, so a consumer that
+ * the lobby flow can exist. The dispatch is one-shot, so a consumer that
  * mounts afterwards used to gate on `null` forever: the bar read
  * "Update ready -- Reload" while multiplayer stayed wide open, which is
  * exactly the pair of symptoms reported from the Steam Playtest.
@@ -112,18 +112,6 @@ function publishBeforeAnyConsumerMounts(state: DesktopUpdateState): void {
   document.body.appendChild(document.createElement("desktop-status-bar"));
 }
 
-/** Mounts <game-mode-selector> and lets it render. */
-async function mountSelector(): Promise<
-  HTMLElement & { updateComplete: Promise<unknown> }
-> {
-  const selector = document.createElement(
-    "game-mode-selector",
-  ) as HTMLElement & { updateComplete: Promise<unknown> };
-  document.body.appendChild(selector);
-  await selector.updateComplete;
-  return selector;
-}
-
 /** Mounts <detailed-view-modal> with one rendered lobby card. */
 async function mountModal(): Promise<
   HTMLElement & { updateComplete: Promise<unknown> }
@@ -144,19 +132,12 @@ async function mountModal(): Promise<
   return modal;
 }
 
-/** Clicks every button a component renders. Returns how many it clicked. */
-function clickEveryButton(host: HTMLElement): number {
-  const buttons = Array.from(host.querySelectorAll("button"));
-  for (const button of buttons) button.click();
-  return buttons.length;
-}
-
 const STAGED: DesktopUpdateState = { status: "staged", bytes: 10, total: 10 };
 const CURRENT: DesktopUpdateState = { status: "current", bytes: 0, total: 0 };
 
 beforeEach(() => {
-  // GameModeSelector's connectedCallback reads ClientEnv.gameCreationRate(),
-  // which throws without the config the server injects into index.html.
+  // ClientEnv.get() throws without the config the server injects into
+  // index.html, and components in this graph read it at upgrade.
   window.BOOTSTRAP_CONFIG = {
     gameEnv: "dev",
     numWorkers: 1,
@@ -191,42 +172,42 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+function playHostScenario() {
+  document.dispatchEvent(
+    new CustomEvent(PLAY_SCENARIO_EVENT, {
+      detail: { mode: "host", pick: { kind: "scenario", entry: {} } },
+    }),
+  );
+}
+
 describe("a consumer mounting AFTER the update state was published", () => {
-  it("gates every GameModeSelector entry point on a staged update", async () => {
+  // Runs first on purpose: initLobbyFlow() is once-per-module, and this is
+  // the case that proves its seed -- not a later live event -- carried the
+  // staged state into the gate.
+  it("seeds LobbyFlow's gate from a staged update published before init", async () => {
     publishBeforeAnyConsumerMounts(STAGED);
 
-    const selector = await mountSelector();
+    // No `desktop-update-state` event reaches the lobby flow from here on:
+    // the only one this document will ever see already fired, during the
+    // status bar's upgrade above. The seed in initLobbyFlow() is the sole
+    // path by which the gate can know.
+    LobbyFlow.initLobbyFlow();
+    expect(LobbyFlow.lobbyFlowState().desktopUpdateState).toEqual(STAGED);
 
-    // No `desktop-update-state` event is dispatched anywhere below: the only
-    // one this document will ever see already fired, during the status bar's
-    // upgrade above. The seed is the sole path by which the selector can know.
-    expect(clickEveryButton(selector)).toBeGreaterThan(0);
+    playHostScenario();
 
-    expect(joinOpen).not.toHaveBeenCalled();
     expect(hostOpen).not.toHaveBeenCalled();
     // Refusing silently would look like a broken button.
     expect(wiggle).toHaveBeenCalled();
   });
 
-  it("marks the selector's multiplayer buttons aria-disabled", async () => {
-    publishBeforeAnyConsumerMounts(STAGED);
-
-    const selector = await mountSelector();
-
-    expect(
-      selector.querySelectorAll('button[aria-disabled="true"]').length,
-    ).toBeGreaterThan(0);
-  });
-
-  it("still lets the selector through when the state published was healthy", async () => {
-    // The control. Without it, a selector that gated for some unrelated reason
-    // -- or never mounted at all -- would pass the assertions above.
+  it("lets Host through when the state published was healthy", async () => {
+    // The control. Without it, a gate stuck shut for some unrelated reason
+    // -- or a door that never opened at all -- would pass the case above.
     publishBeforeAnyConsumerMounts(CURRENT);
 
-    const selector = await mountSelector();
-    expect(clickEveryButton(selector)).toBeGreaterThan(0);
+    playHostScenario();
 
-    expect(joinOpen).toHaveBeenCalled();
     expect(hostOpen).toHaveBeenCalled();
     expect(wiggle).not.toHaveBeenCalled();
   });

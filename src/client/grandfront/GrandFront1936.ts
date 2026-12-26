@@ -16,10 +16,9 @@ import { LitElement, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { GameStartingModal } from "../GameStartingModal";
 import { on } from "../Lifecycle";
-import { fallbackPlayerName } from "../PlayerName";
+import { resolveCurrentPlayerName } from "../PlayerName";
 import { loadBaseMod, type BaseMod } from "../regions/BaseMod";
 import { loadCachedTerrainMap } from "../TerrainMapFileLoader";
-import type { UsernameInput } from "../UsernameInput";
 import { homeHref } from "../Utils";
 import "./GrandFrontPicker";
 import type { GrandFrontPicker } from "./GrandFrontPicker";
@@ -154,10 +153,7 @@ export class GrandFront1936 extends LitElement {
     const country = this.pickedCountry;
     const mod = this.mod;
     if (country === null || mod === null) return;
-    const usernameInput = document.querySelector(
-      "username-input",
-    ) as UsernameInput | null;
-    const name = usernameInput?.resolvedName() ?? fallbackPlayerName();
+    const name = resolveCurrentPlayerName();
     let launch;
     try {
       launch = scenarioLaunch(mod, country.code, {

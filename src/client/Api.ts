@@ -1,8 +1,6 @@
 import type {
-  NewsItem,
   NotAvailableCode,
   StorePlacement,
-  StreamsFeed,
 } from "@openfront/shared/ApiSchemas";
 import {
   ClaimAllRewardsResponse,
@@ -16,7 +14,6 @@ import {
   IdentityTokenAudiencesResponseSchema,
   IdentityTokenResponse,
   IdentityTokenResponseSchema,
-  NewsItemSchema,
   PaymentsCheckoutResponse,
   PaymentsCheckoutResponseSchema,
   PaymentsHandoff,
@@ -52,9 +49,6 @@ import {
   SeasonStandingsResponseSchema,
   SteamFinalizeResponseSchema,
   SteamOrderResolution,
-  StreamsFeedSchema,
-  JingleJamFeed,
-  JingleJamFeedSchema,
   NotAvailableRefusalSchema,
   TribeLeaderboardResponse,
   TribeLeaderboardResponseSchema,
@@ -70,9 +64,6 @@ import {
   ArchivedAnalyticsRecordSchema,
   GameInfo,
 } from "@openfront/shared/WireSchemas";
-import jingleJamFallback from "resources/jinglejam.json";
-import newsItemsFallback from "resources/news.json";
-import streamsFallback from "resources/streams.json";
 import { z } from "zod";
 import { getApiBase, getAudience } from "./ApiBase";
 import {
@@ -3324,32 +3315,10 @@ export async function fetchTribeLeaderboard(): Promise<
   return { ...first, tribes: [...first.tribes, ...second.tribes] };
 }
 
-export async function getNews(): Promise<NewsItem[]> {
-  try {
-    const res = await fetch(`${getApiBase()}/news.json`, {
-      headers: { Accept: "application/json" },
-    });
-    if (res.status !== 200) {
-      console.warn("getNews: unexpected status", res.status);
-      return newsItemsFallback as NewsItem[];
-    }
-    const json = await res.json();
-    const parsed = z.array(NewsItemSchema).safeParse(json);
-    if (!parsed.success) {
-      console.warn("getNews: Zod validation failed", parsed.error);
-      return newsItemsFallback as NewsItem[];
-    }
-    return parsed.data;
-  } catch (err) {
-    console.warn("getNews: request failed, using fallback", err);
-    return newsItemsFallback as NewsItem[];
-  }
-}
-
-// Fetch an API-served JSON config (news.json-style: served file + bundled fallback).
-// Any error, non-200, or invalid payload falls back, parsed through the same schema so
-// the fallback is validated too. The timeout guards recurring callers (StreamsFeed polls
-// every 60s) from a fetch that never settles.
+// Fetch an API-served JSON config (served file + bundled fallback). Any error,
+// non-200, or invalid payload falls back, parsed through the same schema so the
+// fallback is validated too. The timeout guards recurring callers from a fetch
+// that never settles.
 async function getServedConfig<T>(
   name: string,
   schema: z.ZodType<T>,
@@ -3374,23 +3343,4 @@ async function getServedConfig<T>(
     console.warn(`${name}: request failed, using fallback`, err);
     return schema.parse(fallback);
   }
-}
-
-// The single verified-live feed behind both homepage streaming features (API-hosted JSON
-// + bundled fallback). Every entry has already been confirmed live server-side, so
-// callers render what this returns without probing Twitch or YouTube themselves.
-//
-// Fails closed: any error, non-200, or legacy payload lands on the bundled empty feed.
-export async function getStreams(): Promise<StreamsFeed> {
-  return getServedConfig("streams.json", StreamsFeedSchema, streamsFallback);
-}
-
-// The Jingle Jam banner and lobby tracker feed. Fails closed to the bundled "off", so a
-// broken or old API shows nothing rather than a wrong total.
-export async function getJingleJam(): Promise<JingleJamFeed> {
-  return getServedConfig(
-    "jinglejam.json",
-    JingleJamFeedSchema,
-    jingleJamFallback,
-  );
 }

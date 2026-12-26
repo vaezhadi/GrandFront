@@ -7,7 +7,7 @@ import {
   shouldBlockJoin,
   shouldBlockMultiplayerAction,
   shouldBlockSocketSourcedAction,
-} from "../src/client/GameModeSelector";
+} from "../src/client/LobbyFlow";
 
 describe("shouldBlockMultiplayerAction", () => {
   it("allows everything when no desktop update state has arrived", () => {
@@ -264,7 +264,7 @@ describe("shouldBlockJoin", () => {
 });
 
 /**
- * The other half of the reachability rule (GameModeSelector, top of file):
+ * The other half of the reachability rule (LobbyFlow, top of file):
  * whatever the server-list API is doing, it may not gate an action whose
  * target arrived over a live game-server socket -- a public or hosted lobby
  * card, in either browser. The card exists because a game server sent it over

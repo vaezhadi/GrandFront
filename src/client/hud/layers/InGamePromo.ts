@@ -2,7 +2,6 @@ import { LitElement, html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { adGatekeeper } from "../../AdGatekeeper";
 import { Controller } from "../../Controller";
-import type { HomepagePromos } from "../../HomepagePromos";
 import { GameView } from "../../view";
 
 const AD_TYPES = [
@@ -29,12 +28,6 @@ export class InGamePromo extends LitElement implements Controller {
 
   tick() {
     if (!this.game.inSpawnPhase()) {
-      // Every tick, not behind cornerAdShown: this element outlives a match,
-      // and the next one's spawn phase must end too. Cheap: it returns at
-      // once after the first call of a match.
-      (
-        document.querySelector("homepage-promos") as HomepagePromos | null
-      )?.spawnPhaseEnded?.();
       if (!this.cornerAdShown) {
         this.cornerAdShown = true;
         console.log("[InGamePromo] Spawn phase ended, triggering showAd");

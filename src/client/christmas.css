@@ -163,16 +163,11 @@
     z-index: 1;
   }
 
-  /* --- Navigation Bars (Desktop & Mobile) & Homepage Footer --- */
+  /* --- Homepage surfaces --- */
   :where(body.christmas-theme:not(.in-game))
-    :is(
-      desktop-nav-bar nav,
-      desktop-nav-bar > div,
-      mobile-nav-bar,
-      #sidebar-menu,
-      play-page > div > div.fixed.bg-surface,
-      page-footer footer
-    ) {
+    play-page
+    > div
+    > div.fixed.bg-surface {
     background-color: var(--xmas-pine-surface);
     border-color: var(--xmas-pine-border);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
@@ -182,13 +177,13 @@
 
   /* Left nav links: bright high-contrast festive red (7.6:1 on pine), warm gold hover/active */
   :where(body.christmas-theme:not(.in-game))
-    :is(desktop-nav-bar, mobile-nav-bar)
+    play-page
     .nav-menu-item:not(nav-account-menu *) {
     color: #ff8585;
   }
 
   :where(body.christmas-theme:not(.in-game))
-    :is(desktop-nav-bar, mobile-nav-bar)
+    play-page
     .nav-menu-item:not(nav-account-menu *):is(:hover, .active) {
     color: var(--xmas-gold);
     filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.45));
@@ -199,7 +194,8 @@
      Static at rest to avoid continuous main-thread background-position repaints;
      interactive shimmer opts in on hover when motion is enabled. */
   :where(body.christmas-theme:not(.in-game))
-    :is(desktop-nav-bar, mobile-nav-bar, play-page div.fixed)
+    play-page
+    div.fixed
     img[src*="OpenFrontLogo"] {
     object-fit: none;
     object-position: -9999px -9999px;
@@ -226,13 +222,15 @@
   }
 
   :where(body.christmas-theme:not(.in-game))
-    :is(desktop-nav-bar, mobile-nav-bar, play-page div.fixed)
+    play-page
+    div.fixed
     img[src*="OpenFrontLogo"]:hover {
     filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5)) brightness(1.08);
   }
 
   :where(:root:not(.reduce-motion) body.christmas-theme:not(.in-game))
-    :is(desktop-nav-bar, mobile-nav-bar, play-page div.fixed)
+    play-page
+    div.fixed
     img[src*="OpenFrontLogo"]:hover {
     animation: xmas-candy-shimmer 2.2s linear infinite;
   }
@@ -240,7 +238,8 @@
   /* Restore native logo bitmap in Forced Colors Mode (Windows High Contrast strips CSS gradients) */
   @media (forced-colors: active) {
     :where(body.christmas-theme:not(.in-game))
-      :is(desktop-nav-bar, mobile-nav-bar, play-page div.fixed)
+      play-page
+      div.fixed
       img[src*="OpenFrontLogo"] {
       object-fit: contain;
       object-position: center;
@@ -265,7 +264,7 @@
 
   /* Right-side top bar controls (release notes/notifications through Sign in) */
   :where(body.christmas-theme:not(.in-game))
-    :is(desktop-nav-bar, play-page div.fixed)
+    play-page
     :is(
       nav-utility-icons button,
       nav-utility-icons svg,
@@ -282,8 +281,7 @@
       nav-account-menu button:hover,
       nav-account-menu .nav-menu-item:hover,
       nav-utility-icons button:hover,
-      nav-utility-icons button:hover svg,
-      #hamburger-btn:hover
+      nav-utility-icons button:hover svg
     ) {
     color: var(--xmas-gold);
   }
@@ -302,8 +300,8 @@
     color: var(--xmas-snow);
   }
 
-  /* Footer Links & Language Selector */
-  :where(body.christmas-theme:not(.in-game)) page-footer footer a:hover {
+  /* Home legal links */
+  :where(body.christmas-theme:not(.in-game)) .gf-home-legal a:hover {
     color: var(--xmas-gold);
   }
 
@@ -1045,95 +1043,6 @@
     #christmas-snowflakes > .christmas-flake:nth-of-type(n + 13) {
       display: none;
     }
-  }
-
-  /* --- Christmas Lights Strip (Desktop Nav) & Icicles Strip (Mobile Top Bar) --- */
-  .christmas-lights-strip,
-  .christmas-icicles-strip {
-    display: none;
-  }
-
-  :where(body.christmas-theme:not(.in-game))
-    :is(.christmas-lights-strip, .christmas-icicles-strip) {
-    display: block;
-  }
-
-  :where(body.christmas-theme:not(.in-game)) .christmas-lights-strip::before,
-  :where(body.christmas-theme:not(.in-game)) .christmas-lights-strip::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -4px;
-    height: 26px;
-    background-repeat: repeat-x;
-    background-size: 332px 26px;
-    opacity: 0.9;
-    pointer-events: none;
-  }
-
-  :where(body.christmas-theme:not(.in-game)) .christmas-lights-strip::before {
-    background-image: var(--xmas-lights-classic-a);
-  }
-
-  :where(body.christmas-theme:not(.in-game)) .christmas-lights-strip::after {
-    background-image: var(--xmas-lights-classic-b);
-  }
-
-  :where(:root:not(.reduce-motion) body.christmas-theme:not(.in-game))
-    .christmas-lights-strip::before,
-  :where(:root:not(.reduce-motion) body.christmas-theme:not(.in-game))
-    .christmas-lights-strip::after {
-    animation: xmas-lights-twinkle 3.4s ease-in-out infinite;
-  }
-
-  :where(:root:not(.reduce-motion) body.christmas-theme:not(.in-game))
-    .christmas-lights-strip::after {
-    animation-delay: -1.7s;
-  }
-
-  :where(body.christmas-theme:not(.in-game)) .christmas-icicles-strip::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 26px;
-    background-image: var(--xmas-icicles-only);
-    background-repeat: repeat-x;
-    background-size: 560px 26px;
-    pointer-events: none;
-  }
-
-  /* --- Bottom Snow Layer (Snowbank Crest + Scalloped Eaves + Icicles on Footer) --- */
-  :where(body.christmas-theme:not(.in-game):not(.page-open))
-    .steam-wishlist-frame {
-    contain: paint;
-  }
-
-  :where(body.christmas-theme:not(.in-game):not(.page-open))
-    page-footer
-    footer {
-    /* How far the snow below sits above the footer (footerInset() reads it). */
-    --footer-overhang: 24px;
-    position: relative;
-    z-index: 55;
-  }
-
-  :where(body.christmas-theme:not(.in-game):not(.page-open))
-    page-footer
-    footer::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -24px;
-    height: 52px;
-    background-image: var(--xmas-footer-snow);
-    background-repeat: repeat-x;
-    background-size: 720px 52px;
-    pointer-events: none;
-    z-index: 60;
   }
 
   /* --- Easter Egg 2: Distant Santa Sleigh Flyby --- */

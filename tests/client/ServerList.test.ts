@@ -692,7 +692,7 @@ describe("backend reachability", () => {
  * player-initiated retries so they cannot drift: the desktop status bar's
  * Retry button (which renders its disabled state from the same two
  * conditions) and, on the web where there is no such button, a refused
- * multiplayer click (GameModeSelector.reportMultiplayerRefusal). The web
+ * multiplayer click (LobbyFlow.reportMultiplayerRefusal). The web
  * caller has nothing to disable, so it asks this instead.
  */
 describe("manualRetryAvailable", () => {

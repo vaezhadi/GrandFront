@@ -177,18 +177,18 @@ function userMe(
   };
 }
 
+// The clan tag now lives in localStorage (PlayerName.storedClanTag), where
+// the deleted <username-input> element used to keep it. Seeding storage is
+// the whole harness; the returned accessor lets tests assert the clear.
 function installClanSelection(tag: string | null) {
-  const input = document.createElement("div") as HTMLDivElement & {
-    getClanTag: () => string | null;
-    clearClanTag: ReturnType<typeof vi.fn>;
+  if (tag === null) {
+    localStorage.removeItem("clanTag");
+  } else {
+    localStorage.setItem("clanTag", tag);
+  }
+  return {
+    getClanTag: () => localStorage.getItem("clanTag"),
   };
-  input.setAttribute("data-test-username-input", "");
-  input.getClanTag = () => tag;
-  input.clearClanTag = vi.fn();
-  vi.spyOn(document, "querySelector").mockImplementation((selector) =>
-    selector === "username-input" ? input : null,
-  );
-  return input;
 }
 
 async function openAndJoin(mode: MatchmakingMode) {
@@ -210,6 +210,7 @@ async function openAndJoin(mode: MatchmakingMode) {
 describe("MatchmakingModal clan-aware joins", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    localStorage.removeItem("clanTag");
     sockets.length = 0;
     apiMocks.getUserMe.mockReset();
     apiMocks.invalidateUserMe.mockReset();
@@ -328,9 +329,7 @@ describe("MatchmakingModal clan-aware joins", () => {
     socket.serverClose(CloseCode.InvalidClan, CloseReason.InvalidClan);
 
     await vi.waitFor(() => expect(apiMocks.getUserMe).toHaveBeenCalledTimes(2));
-    await vi.waitFor(() =>
-      expect(input.clearClanTag).toHaveBeenCalledWith("ALLY"),
-    );
+    await vi.waitFor(() => expect(input.getClanTag()).toBe(""));
     expect(apiMocks.invalidateUserMe).toHaveBeenCalledOnce();
     expect(modal.isOpen()).toBe(false);
     expect(showMessage).toHaveBeenCalledOnce();
@@ -439,9 +438,7 @@ describe("MatchmakingModal clan-aware joins", () => {
       const { modal, socket } = await openAndJoin("2v2");
       socket.serverClose(1008, "invalid_clan");
 
-      await vi.waitFor(() =>
-        expect(input.clearClanTag).toHaveBeenCalledWith("ALLY"),
-      );
+      await vi.waitFor(() => expect(input.getClanTag()).toBe(""));
       expect(modal.isOpen()).toBe(false);
       expect(sockets).toHaveLength(1);
     });

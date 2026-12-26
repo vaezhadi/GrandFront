@@ -49,7 +49,13 @@ import {
   saveLobbyPreset,
 } from "./LobbyPresets";
 import { JoinLobbyEvent } from "./Main";
-import { fallbackPlayerName, ResolvedPlayerName } from "./PlayerName";
+import {
+  playerNameSeeded,
+  rerollCurrentPlayerName,
+  ResolvedPlayerName,
+  resolveCurrentPlayerName,
+  storedClanTag,
+} from "./PlayerName";
 import { downloadSavedGame } from "./SavedGamesApi";
 import { type BrowserPick, browserPickFrom } from "./scenario/BrowserPick";
 import "./scenario/CustomMapList";
@@ -68,7 +74,6 @@ import {
 import "./scenario/ScenarioPickerPanel";
 import type { ScenarioSelection } from "./scenario/ScenarioPickerPanel";
 import { lastUserMeResponse } from "./UserMeBroadcast";
-import { UsernameInput } from "./UsernameInput";
 import { UserSettings } from "./UserSettings";
 import {
   getBotsForCompactMap,
@@ -1343,20 +1348,17 @@ export class SinglePlayerModal extends BaseModal {
    *
    * The midgame ad is deliberately not part of this — see awaitMidgameAd.
    */
-  private async resolveNameAndCosmetics(
-    usernameInput: UsernameInput | null,
-  ): Promise<StartPreparation> {
-    const nameNow = () => usernameInput?.resolvedName() ?? fallbackPlayerName();
+  private async resolveNameAndCosmetics(): Promise<StartPreparation> {
+    const nameNow = () => resolveCurrentPlayerName();
 
     const prepared = await withDeadline(
       (async (): Promise<StartPreparation> => {
-        // Wait for the one-shot Steam name-seed to settle before reading
-        // getUsername(), so a fast single-player start uses the Steam persona
+        // Wait for the one-shot Steam name-seed to settle before resolving
+        // the name, so a fast single-player start uses the Steam persona
         // rather than the interim generated anon name.
-        await usernameInput?.whenSeeded();
+        await playerNameSeeded();
         // Name and badge from one resolution, as on the multiplayer join path.
-        const resolvedName =
-          usernameInput?.rerollIfAnonymized() ?? fallbackPlayerName();
+        const resolvedName = rerollCurrentPlayerName();
         const anonymized = new UserSettings().anonymizeToggle();
         // onOpen() prewarmed the caches this reads, so it normally resolves
         // without touching the network at all.
@@ -1410,15 +1412,12 @@ export class SinglePlayerModal extends BaseModal {
     );
   }
 
-  private resolveClanTag(
-    usernameInput: UsernameInput | null,
-    gameMode: GameMode,
-  ): string | null {
+  private resolveClanTag(gameMode: GameMode): string | null {
     const hide =
       this.userSettings.anonymizeToggle() &&
       (gameMode === GameMode.FFA ||
         this.userSettings.anonymizeHideClanTagInTeams());
-    return hide ? null : (usernameInput?.getClanTag() ?? null);
+    return hide ? null : storedClanTag();
   }
 
   private async startGame() {
@@ -1453,7 +1452,7 @@ export class SinglePlayerModal extends BaseModal {
       download === undefined || typeof download === "string" ? null : download;
     const useCustomMap =
       custom === null ? undefined : () => useScenarioMap(custom.bundle);
-    await this.launch(async ({ resolvedName, cosmetics }, usernameInput) => {
+    await this.launch(async ({ resolvedName, cosmetics }) => {
       console.log(
         custom === null
           ? `Starting single player game with map: ${this.selectedMap}${this.useRandomMap ? " (Randomly selected)" : ""}`
@@ -1469,7 +1468,7 @@ export class SinglePlayerModal extends BaseModal {
             {
               clientID,
               username: resolvedName.name,
-              clanTag: this.resolveClanTag(usernameInput, this.gameMode),
+              clanTag: this.resolveClanTag(this.gameMode),
               cosmetics,
             },
           ],
@@ -1551,7 +1550,7 @@ export class SinglePlayerModal extends BaseModal {
   private async startSavedGame(id: string, shared: boolean) {
     if (this.starting) return;
     try {
-      await this.launch(async ({ resolvedName, cosmetics }, usernameInput) => {
+      await this.launch(async ({ resolvedName, cosmetics }) => {
         const snapshot = await downloadSavedGame(id, shared);
         if (typeof snapshot === "string") {
           throw new SavedGameLoadError(
@@ -1592,10 +1591,7 @@ export class SinglePlayerModal extends BaseModal {
                 // the clientID its intents carry.
                 clientID: human.clientID,
                 username: resolvedName.name,
-                clanTag: this.resolveClanTag(
-                  usernameInput,
-                  header.gameConfig.gameMode,
-                ),
+                clanTag: this.resolveClanTag(header.gameConfig.gameMode),
                 cosmetics,
               },
             ],
@@ -1652,14 +1648,14 @@ export class SinglePlayerModal extends BaseModal {
     const attempt = this.startAttempt + 1;
     try {
       await this.launch(
-        async ({ resolvedName, cosmetics }, usernameInput) => {
+        async ({ resolvedName, cosmetics }) => {
           // It reads the snapshot on a worker (this page can't load the
           // engine).
           const { scenarioBundleGameStart } =
             await import("./scenario/ScenarioStart");
           return scenarioBundleGameStart(bundle, nationID, {
             username: resolvedName.name,
-            clanTag: this.resolveClanTag(usernameInput, GameMode.FFA),
+            clanTag: this.resolveClanTag(GameMode.FFA),
             cosmetics,
           });
         },
@@ -1688,10 +1684,7 @@ export class SinglePlayerModal extends BaseModal {
    * `beforeDispatch` runs only for the attempt that dispatches.
    */
   private async launch(
-    build: (
-      prepared: StartPreparation,
-      usernameInput: UsernameInput | null,
-    ) => Promise<JoinLobbyEvent>,
+    build: (prepared: StartPreparation) => Promise<JoinLobbyEvent>,
     beforeDispatch?: () => void,
   ): Promise<void> {
     // Everything past this point awaits something, some of it network-bound.
@@ -1701,7 +1694,7 @@ export class SinglePlayerModal extends BaseModal {
     const attempt = ++this.startAttempt;
     // The full-screen starting overlay, up from the click rather than at
     // prestart: it also covers Main's own awaits after the dispatch. On
-    // success GameRenderer hides it (a canPlay() refusal hides it in
+    // success GameRenderer hides it (a refused join hides it in
     // handleJoinLobby); an attempt that never dispatches reaches neither, so
     // onClose (or the finally below, for exits without a close) releases it.
     const startingModal = document.querySelector("game-starting-modal");
@@ -1710,14 +1703,10 @@ export class SinglePlayerModal extends BaseModal {
     this.overlayAttempt = attempt;
     overlay?.show();
     try {
-      const usernameInput = document.querySelector(
-        "username-input",
-      ) as UsernameInput | null;
-
       // Resolved before the dispatch rather than inside it, so every wait is
       // attributable to the busy button above, and bounded so none of them
       // can outlive it.
-      const prepared = await this.resolveNameAndCosmetics(usernameInput);
+      const prepared = await this.resolveNameAndCosmetics();
 
       // Retired while this was resolving — the modal was closed, and possibly
       // reopened and started again. The live attempt owns the start; this one
@@ -1738,7 +1727,7 @@ export class SinglePlayerModal extends BaseModal {
       // start.
       if (attempt !== this.startAttempt) return;
 
-      const detail = await build(prepared, usernameInput);
+      const detail = await build(prepared);
 
       // Building can wait on the network (a saved game's download).
       if (attempt !== this.startAttempt) return;
@@ -1761,7 +1750,7 @@ export class SinglePlayerModal extends BaseModal {
         }),
       );
       // The overlay is the join pipeline's now — GameRenderer or Main's
-      // canPlay() refusal hides it. Disowning it keeps the close below (and
+      // refused-join path hides it. Disowning it keeps the close below (and
       // any later onClose) from taking it down mid game-load.
       this.overlayAttempt = 0;
       this.close();

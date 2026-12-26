@@ -53,9 +53,7 @@ vi.mock("../src/client/LazyModals", async (importOriginal) => ({
 }));
 
 // Registers <detailed-view-modal> as a side effect and gives us the class
-// directly. This also pulls in GameModeSelector.ts (for
-// shouldBlockMultiplayerAction), which registers <game-mode-selector> too --
-// harmless, nothing in this file instantiates it.
+// directly. (Its multiplayer gate helpers live in LobbyFlow.ts.)
 import { DetailedGameViewModal } from "../src/client/components/DetailedGameViewModal";
 
 function lobby(gameID: string, publicGameType: PublicGameType): PublicGameInfo {
@@ -72,8 +70,8 @@ function lobby(gameID: string, publicGameType: PublicGameType): PublicGameInfo {
 }
 
 /**
- * The pure predicate is covered in GameModeSelectorGating.test.ts and the
- * homepage entry points are covered in GameModeSelectorGatingWiring.test.ts.
+ * The pure predicate is covered in LobbyFlowGating.test.ts and the lobby
+ * flow's own entry points are covered in LobbyFlowGatingWiring.test.ts.
  * Neither can see whether DetailedGameViewModal's join() -- a separate call
  * site reached from Solo -> Detailed View -> any lobby card -- actually
  * consults the gate. So this mounts the real component, drives it into a
@@ -255,7 +253,7 @@ describe("the multiplayer gate at DetailedGameViewModal's join()", () => {
  * must not, on either shell: every lobby this browser lists arrived over a
  * live game-server socket, and the outage signal tracks the separate
  * server-list API, whose health says nothing about that server. That is the
- * reachability rule at the top of GameModeSelector.ts, and Main's join funnel
+ * reachability rule at the top of LobbyFlow.ts, and Main's join funnel
  * already follows it -- these cards are where the very joins that funnel lets
  * through are produced, so refusing them one step earlier would contradict it.
  *

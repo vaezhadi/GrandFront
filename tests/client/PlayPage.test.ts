@@ -69,15 +69,32 @@ describe("play-page home stage", () => {
     expect(window.location.hash).toBe("#grandfront");
   });
 
-  it("keeps the compatibility mounts other code queries by tag name", async () => {
+  it("mounts the utility doors Navigation routes on, plus the boot-queried modals", async () => {
     await mount();
-    // <username-input> and <game-mode-selector> are reached across Main,
-    // the store, matchmaking and the scenario browser; they stay mounted
-    // (hidden) so those paths behave as they did under the old menu.
-    for (const tag of ["username-input", "game-mode-selector"]) {
-      const compat = el.querySelector(tag);
-      expect(compat, tag).not.toBeNull();
-      expect(compat!.className).toContain("hidden");
+    // The page doors the deleted nav bars carried: Navigation's delegation
+    // routes any `.nav-menu-item[data-page]` click, so the contract is the
+    // class + data-page pair.
+    for (const page of [
+      "page-item-store",
+      "page-inventory",
+      "page-leaderboard",
+      "page-clan",
+      "page-scenarios",
+    ]) {
+      expect(
+        el.querySelector(`.nav-menu-item[data-page="${page}"]`),
+        page,
+      ).not.toBeNull();
+    }
+    // The utility cluster and the version span Main renders into.
+    expect(el.querySelector("nav-utility-icons")).not.toBeNull();
+    expect(el.querySelector("nav-account-menu")).not.toBeNull();
+    expect(el.querySelector("lang-selector")).not.toBeNull();
+    expect(el.querySelector("#game-version")).not.toBeNull();
+    // The deleted identity/lobby elements are gone for good: the join paths
+    // resolve names and gates without touching the DOM.
+    for (const gone of ["username-input", "game-mode-selector"]) {
+      expect(el.querySelector(gone), gone).toBeNull();
     }
     // Main queries both of these at boot; they must stay mounted.
     expect(el.querySelector("token-login")).not.toBeNull();
@@ -88,8 +105,6 @@ describe("play-page home stage", () => {
     await mount();
     for (const gone of [
       "hamburger-btn",
-      "nav-utility-icons",
-      "nav-account-menu",
       "news-box",
       "streaming-now",
       "home-xp-booster",

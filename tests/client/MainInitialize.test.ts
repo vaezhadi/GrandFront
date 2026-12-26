@@ -12,9 +12,9 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { ClientEnv } from "../../src/client/ClientEnv";
 import type { DesktopSessionState } from "../../src/client/DesktopShell";
-import { GameModeSelector } from "../../src/client/GameModeSelector";
 import { loadModal } from "../../src/client/LazyModals";
 import { SendKickPlayerIntentEvent } from "../../src/client/LobbyEvents";
+import { lobbyFlowState } from "../../src/client/LobbyFlow";
 import { capturePagePin } from "../../src/client/PagePin";
 import { translateText } from "../../src/client/Utils";
 
@@ -43,8 +43,8 @@ vi.mock("../../src/client/Auth", async (importOriginal) => {
   };
 });
 
-// Same story for Api: <username-input> calls getUserMe from
-// connectedCallback, which runs while Main's import is still executing.
+// Same story for Api: components in Main's graph call getUserMe from their
+// connectedCallbacks, which run while Main's import is still executing.
 vi.mock("../../src/client/Api", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
@@ -54,8 +54,8 @@ vi.mock("../../src/client/Api", async (importOriginal) => {
   };
 });
 
-// Deterministic "version element not found" (Main.ts line 411) regardless of
-// whether the Lit nav bars have rendered their version spans yet.
+// Deterministic "version element not found" regardless of whether the home
+// page has rendered its version span yet.
 vi.mock("../../src/client/GameVersion", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, renderNavVersion: () => 0 };
@@ -237,10 +237,7 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
     const parsed = new DOMParser().parseFromString(html, "text/html");
     parsed.querySelectorAll("script").forEach((s) => s.remove());
     const bodyInner = parsed.body.innerHTML;
-    // A guaranteed-first <username-input> so Client.initialize() captures an
-    // element we can stub canPlay() on (play-page renders its own copy async,
-    // maybe, later — document order keeps ours the querySelector result).
-    document.body.innerHTML = `<username-input></username-input>${bodyInner}`;
+    document.body.innerHTML = bodyInner;
 
     localStorage.setItem(
       "achievements.pushed",
@@ -284,11 +281,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
   let joinModalOpenedDuringBootAuth = false;
 
   async function joinPublicLobbyDuringBootAuth(): Promise<void> {
-    const input = document.querySelector("username-input") as unknown as {
-      canPlay: () => boolean;
-    };
-    const canPlay = input.canPlay;
-    input.canPlay = () => true;
     await loadModal("join-lobby-modal");
     const joinModal = document.querySelector("join-lobby-modal") as unknown as {
       open: (args?: Record<string, unknown>) => void;
@@ -314,7 +306,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
       joinModalOpenedDuringBootAuth = false;
     } finally {
       open.mockRestore();
-      input.canPlay = canPlay;
     }
   }
 
@@ -413,28 +404,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
     closeSpy.mockRestore();
   });
 
-  it("reads the join-lobby detail and stops at the username gate", async () => {
-    const input = document.querySelector("username-input") as unknown as {
-      canPlay: () => boolean;
-    };
-    const canPlay = vi.fn(() => false);
-    input.canPlay = canPlay;
-    logSpy.mockClear();
-    const event = new CustomEvent("join-lobby", {
-      detail: { gameID: "AbCd1234" },
-      bubbles: true,
-      cancelable: true,
-    });
-    document.dispatchEvent(event);
-    await vi.waitFor(() => expect(canPlay).toHaveBeenCalled());
-    expect(event.defaultPrevented).toBe(true);
-    // Early return before the "joining lobby" log — nothing joined.
-    expect(logSpy).not.toHaveBeenCalledWith(
-      expect.stringContaining("joining lobby"),
-    );
-    expect(mocks.joinLobby).not.toHaveBeenCalled();
-  });
-
   it("forwards a kick-player DOM event to the game event bus", () => {
     const emitSpy = vi.spyOn(EventBus.prototype, "emit");
     document.dispatchEvent(
@@ -497,11 +466,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
       }),
       stop: () => true,
     });
-    const input = document.querySelector("username-input") as unknown as {
-      canPlay: () => boolean;
-    };
-    input.canPlay = () => true;
-
     try {
       document.dispatchEvent(
         new CustomEvent("join-lobby", {
@@ -607,12 +571,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
       // The pinned-page test above joins once and leaves the call on the
       // mock; every join-count claim below counts from zero.
       mocks.joinLobby.mockClear();
-      // Test 3 above left the username gate closed; every join below has to
-      // get past it to reach the gate under test.
-      const input = document.querySelector("username-input") as unknown as {
-        canPlay: () => boolean;
-      };
-      input.canPlay = () => true;
       messages = [];
       onMessage = (e: Event) => {
         messages.push((e as CustomEvent).detail?.message);
@@ -788,7 +746,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
       }),
       stop: () => true,
     });
-    (document.querySelector("username-input") as any).canPlay = () => true;
     try {
       history.replaceState(null, "", "/");
       document.dispatchEvent(
@@ -816,10 +773,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
       }),
       stop: () => true,
     });
-    const input = document.querySelector("username-input") as unknown as {
-      canPlay: () => boolean;
-    };
-    input.canPlay = () => true;
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
       document.dispatchEvent(
@@ -855,33 +808,13 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
   });
 
   describe("Matchmaking, join refusal, and Turnstile error handling", () => {
-    it("does not lock GameModeSelector when a matchmaking join is refused by username or blockedJoin", async () => {
-      const selector = document.querySelector(
-        "game-mode-selector",
-      ) as GameModeSelector;
-      const input = document.querySelector("username-input") as unknown as {
-        canPlay: () => boolean;
-      };
-      const prevCanPlay = input.canPlay;
+    it("does not retain the join lock when a matchmaking join is refused by blockedJoin", async () => {
       const prevDesktop = (window as { openfrontDesktop?: unknown })
         .openfrontDesktop;
 
       try {
-        // 1) Username refusal
-        input.canPlay = () => false;
-        const usernameEv = new CustomEvent("join-lobby", {
-          detail: { gameID: "mmRefuseUser1", source: "matchmaking" },
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-        });
-        document.dispatchEvent(usernameEv);
-        await vi.waitFor(() => expect(usernameEv.defaultPrevented).toBe(true));
-        expect(selector.inLobby).toBe(false);
-        expect(selector.joiningLobbyId).toBeNull();
-
-        // 2) blockedJoin refusal (Steam session signed out)
-        input.canPlay = () => true;
+        // blockedJoin refusal (Steam session signed out): the funnel refuses
+        // before the join begins, so LobbyFlow's joining lock must not stick.
         (window as { openfrontDesktop?: unknown }).openfrontDesktop = {
           steam: {},
         };
@@ -898,10 +831,9 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
         });
         document.dispatchEvent(blockedEv);
         await vi.waitFor(() => expect(blockedEv.defaultPrevented).toBe(true));
-        expect(selector.inLobby).toBe(false);
-        expect(selector.joiningLobbyId).toBeNull();
+        expect(lobbyFlowState().inLobby).toBe(false);
+        expect(lobbyFlowState().joiningLobbyId).toBeNull();
       } finally {
-        input.canPlay = prevCanPlay;
         if (prevDesktop === undefined) {
           delete (window as { openfrontDesktop?: unknown }).openfrontDesktop;
         } else {
@@ -912,7 +844,7 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
       }
     });
 
-    it("Matchmaking Back cancels pending join and unlocks GameModeSelector while prestart closeMenu() does not emit leave-lobby", async () => {
+    it("Matchmaking Back cancels pending join and unlocks the join state while prestart closeMenu() does not emit leave-lobby", async () => {
       await loadModal("matchmaking-modal");
       const modal = document.querySelector(
         "matchmaking-modal",
@@ -923,14 +855,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
         isOpen: () => boolean;
         updateComplete: Promise<unknown>;
       };
-      const selector = document.querySelector(
-        "game-mode-selector",
-      ) as GameModeSelector;
-      const input = document.querySelector("username-input") as unknown as {
-        canPlay: () => boolean;
-      };
-      input.canPlay = () => true;
-
       const realWs = globalThis.WebSocket;
       const realFetch = globalThis.fetch;
       const sockets: Array<{
@@ -993,10 +917,10 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
           }),
         });
 
-        await vi.waitFor(() => expect(selector.inLobby).toBe(true), {
+        await vi.waitFor(() => expect(lobbyFlowState().inLobby).toBe(true), {
           timeout: 3000,
         });
-        expect(selector.joiningLobbyId).toBe("mmBack1234");
+        expect(lobbyFlowState().joiningLobbyId).toBe("mmBack1234");
         expect(mocks.joinLobby).not.toHaveBeenCalled();
 
         const backLabel = translateText("common.back");
@@ -1008,8 +932,8 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
 
         expect(leaveEvents).toHaveLength(1);
         expect(window.location.pathname).toBe("/");
-        expect(selector.inLobby).toBe(false);
-        expect(selector.joiningLobbyId).toBeNull();
+        expect(lobbyFlowState().inLobby).toBe(false);
+        expect(lobbyFlowState().joiningLobbyId).toBeNull();
 
         resolveAuth(false);
         await new Promise((r) => setTimeout(r, 30));
@@ -1064,11 +988,6 @@ describe("Client.initialize() booted from Main.ts module scope", () => {
     it("routes Turnstile error alert through translateText with the error code", async () => {
       const prevGameEnv = (window as any).BOOTSTRAP_CONFIG.gameEnv;
       const prevTurnstile = (window as any).turnstile;
-      const input = document.querySelector("username-input") as unknown as {
-        canPlay: () => boolean;
-      };
-      input.canPlay = () => true;
-
       let errorCallback: ((code: string) => void) | undefined;
       (window as any).BOOTSTRAP_CONFIG.gameEnv = "prod";
       ClientEnv.reset();
